@@ -1106,6 +1106,7 @@ section > *,
   );
   background-size: 220% 100%;
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   animation:
     heroLuxuryShimmer 3.5s ease-in-out infinite,
@@ -2240,6 +2241,7 @@ section > *,
   line-height: 1.5;
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -2806,6 +2808,7 @@ section > *,
   margin-bottom: 14px;
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -7071,6 +7074,7 @@ html, body, #root, .begums-app-wrapper, main#main-content {
     margin: 2px 0 !important;
     display: -webkit-box !important;
     -webkit-line-clamp: 2 !important;
+    line-clamp: 2 !important;
     -webkit-box-orient: vertical !important;
     overflow: hidden !important;
     min-height: 35px !important;
@@ -7096,6 +7100,7 @@ html, body, #root, .begums-app-wrapper, main#main-content {
     margin-bottom: 6px !important;
     display: -webkit-box !important;
     -webkit-line-clamp: 2 !important;
+    line-clamp: 2 !important;
     -webkit-box-orient: vertical !important;
     overflow: hidden !important;
     min-height: 31px !important;
@@ -7308,6 +7313,7 @@ html, body, #root, .begums-app-wrapper, main#main-content {
     line-height: 1.35 !important;
     display: -webkit-box !important;
     -webkit-line-clamp: 3 !important;
+    line-clamp: 3 !important;
     -webkit-box-orient: vertical !important;
     overflow: hidden !important;
     color: var(--color-warm-cream) !important;
