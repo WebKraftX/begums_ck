@@ -28,7 +28,7 @@ export default function CheckoutModal({
 }) {
   const [formData, setFormData] = useState({
     name: 'Arjun Sharma',
-    phone: '+91 98450 12345',
+    phone: '+91 99165 78655',
     address: 'Flat 402, Prestige Hermitage, 12th Main, Indiranagar',
     postalCode: '560038',
     instructions: 'Ring calling bell 402, leave with security guard if unavailable.',

@@ -25,7 +25,7 @@ export default function Contact() {
     }
   };
 
-  const whatsappUrl = "https://wa.me/919845012345?text=Hello%20Begum's%20Kitchen,%20I%20would%20like%20to%20order%20for%20a%20Royal%20Dastarkhwan";
+  const whatsappUrl = "https://wa.me/919916578655?text=Hello%20Begum's%20Kitchen,%20I%20would%20like%20to%20order%20for%20a%20Royal%20Dastarkhwan";
 
   return (
     <section id="contact" className="begums-section contact-ordering-section section-divider-bottom">
@@ -68,7 +68,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <span className="contact-row-lbl">Direct Telephone</span>
-                  <a href="tel:+919845012345" className="contact-row-val">{BRAND_INFO.phone}</a>
+                  <a href="tel:+919916578655" className="contact-row-val">{BRAND_INFO.phone}</a>
                 </div>
               </div>
 
@@ -87,7 +87,7 @@ export default function Contact() {
                   <Clock size={17} />
                 </div>
                 <div>
-                  <span className="contact-row-lbl">Operating Hours</span>
+                  <span className="contact-row-lbl">Days</span>
                   <span className="contact-row-val">{BRAND_INFO.openingHours}</span>
                 </div>
               </div>
@@ -115,7 +115,7 @@ export default function Contact() {
               </a>
 
               <a
-                href="tel:+919845012345"
+                href="tel:+919916578655"
                 className="btn-royal-outline"
               >
                 <Phone size={16} />

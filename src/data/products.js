@@ -8,9 +8,9 @@ export const BRAND_INFO = {
   location: "Bangalore, India",
   founders: "Tahera Kirmani & Kumail Kirmani",
   since: "Heritage Heirloom Recipes",
-  phone: "+91 98450 12345", // Standard Bangalore concierge desk
+  phone: "+91 99165 78655", // Standard Bangalore concierge desk
   email: "dastarkhwan@begumskitchen.in",
-  openingHours: "Wed - Sun: 11:30 AM - 10:30 PM (Grand Sunday Dastarkhwan Dispatch)",
+  openingHours: "Cooked on order only · Pre-order based",
   poetry: {
     heritage: {
       couplet: "Na sirf zaaika, na sirf khushboo ka safar hai,\nYeh Begum ki rasoi se tehzeeb ka asar hai.\nJo ek dafa is dastarkhwan ka mehmaan hua,\nUske dil mein Hyderabad umr bhar basar hai.",

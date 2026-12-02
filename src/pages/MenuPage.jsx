@@ -46,35 +46,6 @@ function ChapterHeader({ title, subtitle, count, note }) {
         aria-hidden="true"
       />
 
-      {/* Large faint Mughal medallion (~180px, 5% opacity) slowly rotating (60s) + orbiting ✦ pair */}
-      <div
-        className="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[180px] w-[180px] -translate-x-1/2 -translate-y-1/2"
-        aria-hidden="true"
-      >
-        <svg
-          viewBox="0 0 180 180"
-          className="menu-medallion-spin-60s h-full w-full"
-        >
-          <g fill="none" stroke="#C9A24B" strokeOpacity="0.05" strokeWidth="1.1">
-            <circle cx="90" cy="90" r="80" />
-            <circle cx="90" cy="90" r="60" strokeDasharray="3 5" />
-            <polygon points="90,12 145,35 168,90 145,145 90,168 35,145 12,90 35,35" />
-            <polygon points="90,26 105,75 154,90 105,105 90,154 75,105 26,90 75,75" />
-            <circle cx="90" cy="90" r="20" />
-          </g>
-        </svg>
-
-        {/* Pair of tiny gold ✦ slowly orbiting the medallion */}
-        <div className="menu-orbit-60s absolute inset-0">
-          <span className="absolute -top-2 left-1/2 -translate-x-1/2 text-[12px] text-[#C9A24B]/45">
-            ✦
-          </span>
-          <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 text-[12px] text-[#C9A24B]/45">
-            ✦
-          </span>
-        </div>
-      </div>
-
       {/* Top Ornamental Gold Divider (~50% width) with palace-engraving curved flourishes */}
       <div
         className="mx-auto mb-5 flex w-full max-w-[540px] items-center justify-center gap-3 px-4"
@@ -117,17 +88,19 @@ function ChapterHeader({ title, subtitle, count, note }) {
         <span className="ornament-line-right h-px flex-1 bg-gradient-to-l from-transparent via-[#C9A24B]/55 to-[#C9A24B]/90" />
       </div>
 
-      {/* Category Name (Cormorant Garamond 600, 56px, blur-to-sharp rise + 6s gold shimmer) */}
+      {/* Category Name (Great Vibes cursive gold, fluid clamp) */}
       <h2
-        className="font-cormorant menu-chapter-title-rise gold-heading-glow text-[40px] font-semibold leading-[1.1] sm:text-[56px]"
-        style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
+        className="font-cursive-gold menu-chapter-title-rise inline-block leading-[1.25] pr-1"
+        style={{
+          fontSize: 'clamp(32px, 5.5vw, 64px)',
+        }}
       >
-        <span className="menu-chapter-title-shimmer-6s">{title}</span>
+        {title}
       </h2>
 
-      {/* Subtitle Quote: italic Cormorant, 20px, gold 85%, upward drift */}
+      {/* Subtitle Quote: italic Cormorant, 14px mobile / 20px desktop */}
       <p
-        className="font-cormorant menu-quote-drift mx-auto mt-2.5 max-w-[65ch] text-[18px] italic text-[#C9A24B]/85 sm:text-[20px]"
+        className="font-cormorant menu-quote-drift mx-auto mt-2 max-w-[90%] sm:max-w-[65ch] text-[14px] italic text-[#C9A24B]/85 sm:text-[20px]"
         style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
       >
         &ldquo;{subtitle}&rdquo;
@@ -144,9 +117,9 @@ function ChapterHeader({ title, subtitle, count, note }) {
         </p>
       )}
 
-      {/* Small gold line + "N DISHES" flanked by tiny ✦ (Cinzel 13px, 0.3em tracking) fading last */}
+      {/* Small gold line + "N DISHES" flanked by ✦ — hidden on mobile to keep compact */}
       <div
-        className={`mt-4 flex flex-col items-center gap-2 transition-opacity duration-500 delay-500 ${visible ? 'opacity-100' : 'opacity-0'
+        className={`mt-4 hidden sm:flex flex-col items-center gap-2 transition-opacity duration-500 delay-500 ${visible ? 'opacity-100' : 'opacity-0'
           }`}
       >
         <span
@@ -284,13 +257,23 @@ export default function MenuPage() {
       {/* Menu Page Header — bigger & bolder */}
       <header className="relative z-10 mx-auto max-w-7xl px-4 pt-10 pb-7 text-center sm:px-6 sm:pt-12">
         <p
-          className="font-cinzel mb-2.5 text-[13px] font-semibold uppercase tracking-[0.28em] text-[#C9A24B]"
+          className="font-cinzel mb-2.5 text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.22em] sm:tracking-[0.28em] text-[#C9A24B]"
           style={{ fontFamily: "'Cinzel', Georgia, serif" }}
         >
-          ✦ PRE-ORDER DASTARKHWAN ✦
+          ✦ PRE-ORDER · 24 HOURS BEFORE ✦
         </p>
-        <h1 className="font-display-gold gold-heading-glow text-[42px] leading-[1.08] sm:text-[58px] lg:text-[72px]">
-          The Royal Menu
+        <h1
+          className="font-cormorant gold-heading-glow font-semibold leading-[1.08] text-[#F5E6C8]"
+          style={{
+            fontFamily: "'Cormorant Garamond', Georgia, serif",
+            fontSize: 'clamp(34px, 6vw, 72px)',
+          }}
+        >
+          The{' '}
+          <span className="font-cursive-gold text-[1.18em] leading-[0.95] pr-1">
+            Royal
+          </span>{' '}
+          Menu
         </h1>
         <p
           className="font-cormorant mx-auto mt-3 max-w-[65ch] text-[18px] font-normal text-[#F5E6C8]/85 sm:text-[20px]"
@@ -364,39 +347,17 @@ export default function MenuPage() {
       </div>
 
       {/* Chapter Sections */}
-      <div className="relative z-10 mx-auto max-w-[1320px] px-4 pb-16 sm:px-6">
+      <div className="relative z-10 mx-auto max-w-[1320px] px-4 pb-20 sm:px-6 sm:pb-24">
         {CHAPTER_MENU.map((section, sectionIdx) => {
           const total = section.items.length;
           const remainder = total % 3;
 
           return (
             <React.Fragment key={section.id}>
-              {sectionIdx > 0 && (
-                /* Full-width ornamental separator with centered octagon/diamond motif */
-                <div className="flex w-full items-center justify-center gap-4 py-3" aria-hidden="true">
-                  <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#C9A24B]/30 to-[#C9A24B]/60" />
-                  <svg viewBox="0 0 28 28" className="h-6 w-6 shrink-0 text-[#C9A24B]/75" fill="none">
-                    <polygon
-                      points="9,2 19,2 26,9 26,19 19,26 9,26 2,19 2,9"
-                      stroke="currentColor"
-                      strokeWidth="1.2"
-                    />
-                    <polygon
-                      points="14,7 21,14 14,21 7,14"
-                      fill="currentColor"
-                      fillOpacity="0.35"
-                      stroke="currentColor"
-                      strokeWidth="1"
-                    />
-                  </svg>
-                  <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#C9A24B]/30 to-[#C9A24B]/60" />
-                </div>
-              )}
-
               <section
                 id={section.id}
                 ref={sectionIdx === 0 ? firstSectionRef : null}
-                className="scroll-mt-[165px] py-8 sm:py-[56px]"
+                className="scroll-mt-[165px] py-5 sm:py-[56px]"
               >
                 <ChapterHeader
                   title={section.title}
@@ -405,14 +366,14 @@ export default function MenuPage() {
                   note={section.sectionNote}
                 />
 
-                {/* Strict Uniform 3-Column Grid (max-w-1320px, 24px row gap, 32px col gap) */}
-                <div className="mx-auto grid max-w-[1320px] grid-cols-1 gap-x-8 gap-y-6 lg:grid-cols-6">
+                {/* 2-col compact mobile, 3-col tablet, uniform 3-col centered desktop */}
+                <div className="menu-items-grid mx-auto grid max-w-[1320px] grid-cols-2 gap-2.5 sm:gap-6 md:grid-cols-3 lg:grid-cols-6 lg:gap-x-8 lg:gap-y-6">
                   {section.items.map((dish, idx) => {
-                    let placementClass = 'lg:col-span-2';
+                    let placementClass = 'col-span-1 lg:col-span-2';
                     if (remainder === 1 && idx === total - 1) {
-                      placementClass = 'lg:col-span-2 lg:col-start-3';
+                      placementClass = 'col-span-1 lg:col-span-2 lg:col-start-3';
                     } else if (remainder === 2 && idx === total - 2) {
-                      placementClass = 'lg:col-span-2 lg:col-start-2';
+                      placementClass = 'col-span-1 lg:col-span-2 lg:col-start-2';
                     }
 
                     return (
@@ -428,16 +389,16 @@ export default function MenuPage() {
         })}
       </div>
 
-      {/* Floating Gold "⌂ Reserve on WhatsApp" Pill Bottom-Right */}
+      {/* Floating Gold "Reserve on WhatsApp" Pill Bottom-Right (compact 44px, no icon) */}
       {showFloatingWA && (
         <a
           href={waGeneralUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-cinzel fixed right-5 bottom-5 z-40 inline-flex items-center gap-2 rounded-full border border-[#C9A24B] bg-[#C9A24B] px-5 py-2.5 text-[14px] font-medium uppercase tracking-[0.16em] text-[#0A1128] shadow-[0_10px_28px_rgba(5,8,20,0.85),0_0_20px_rgba(201,162,75,0.35)] transition-transform duration-300 hover:-translate-y-0.5"
+          className="font-cinzel fixed right-4 bottom-4 z-40 inline-flex h-11 items-center justify-center rounded-full border border-[#C9A24B] bg-[#C9A24B] px-5 text-[12px] font-semibold uppercase tracking-[0.16em] text-[#0A1128] shadow-[0_8px_24px_rgba(5,8,20,0.85),0_0_16px_rgba(201,162,75,0.3)] transition-transform duration-300 hover:-translate-y-0.5"
           style={{ fontFamily: "'Cinzel', Georgia, serif" }}
         >
-          <span>⌂ Reserve on WhatsApp</span>
+          <span>Reserve on WhatsApp</span>
         </a>
       )}
     </div>

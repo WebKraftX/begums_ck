@@ -51,14 +51,15 @@ export default function MenuDishCard({ dish, colIndex = 0 }) {
   };
 
   const total = dish.price * count;
-  const waText = `Assalamu Alaikum Begum's Authentic Hyderabadi Kitchen,\nI would like to pre-order:\n• Dish: ${dish.name}\n• Quantity: ${count} (${dish.unit.replace('/', '')})\n• Total: ${formatINR(total)}\n\nPlease confirm availability (24 hours advance pre-order).`;
+  const waUnit = dish.unit ? ` (${dish.unit.replace('/', '')})` : '×';
+  const waText = `Assalamu Alaikum Begum's Authentic Hyderabadi Kitchen,\nI would like to pre-order:\n• Dish: ${dish.name}\n• Quantity: ${count}${waUnit}\n• Total: ${formatINR(total)}\n\nPlease confirm availability (24 hours advance pre-order).`;
   const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
 
   return (
     <article
       ref={cardRef}
       onClick={triggerClickGlow}
-      className={`group/card relative flex h-full cursor-pointer flex-col bg-transparent p-6 sm:p-7 transition-all duration-500 ease-out hover:-translate-y-1.5 ${
+      className={`group/card relative flex h-full cursor-pointer flex-col overflow-hidden bg-transparent p-3 sm:p-6 lg:p-7 transition-all duration-500 ease-out hover:-translate-y-1.5 ${
         visible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
       }`}
       style={{
@@ -114,8 +115,8 @@ export default function MenuDishCard({ dish, colIndex = 0 }) {
         aria-hidden="true"
       />
 
-      {/* Cusped Mughal Arch Image Top (~320px height) */}
-      <div className="relative mx-auto mt-2 mb-7 h-[320px] w-[264px] shrink-0">
+      {/* Cusped Mughal Arch Image Top (compact 130px mobile, 320px desktop) */}
+      <div className="relative mx-auto mt-1 mb-3.5 sm:mt-2 sm:mb-7 h-[130px] w-full max-w-[110px] sm:h-[260px] sm:max-w-[216px] lg:h-[320px] lg:max-w-[264px] shrink-0">
         {/* Top apex gold finial accent */}
         <span
           className="pointer-events-none absolute -top-3.5 left-1/2 z-20 -translate-x-1/2 text-[12px] text-[#C9A24B] transition-transform duration-500 group-hover/card:scale-125"
@@ -230,21 +231,22 @@ export default function MenuDishCard({ dish, colIndex = 0 }) {
           />
         </svg>
 
-        {/* Centered gold-outlined badge pill overlapping arch bottom edge (12px Cinzel) */}
+        {/* Centered gold-outlined badge pill overlapping arch bottom edge — cursive gold */}
         {dish.badge && (
           <span
-            className="font-cinzel absolute -bottom-3 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#C9A24B]/80 bg-[#0A1128]/95 px-3.5 py-0.5 text-[12px] font-semibold uppercase tracking-[0.16em] text-[#C9A24B] shadow-[0_4px_12px_rgba(7,12,28,0.9)]"
-            style={{ fontFamily: "'Cinzel', Georgia, serif" }}
+            className="absolute -bottom-2.5 sm:-bottom-3 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#C9A24B]/80 bg-[#0A1128]/95 px-2.5 py-0.5 sm:px-3.5 shadow-[0_4px_12px_rgba(7,12,28,0.9)]"
           >
-            {dish.badge}
+            <span className="font-cursive-gold text-[12px] sm:text-[16px] leading-none">
+              {dish.badge}
+            </span>
           </span>
         )}
       </div>
 
-      {/* Dish Name: Cormorant 600, 30px, cream — 2-line reserved height + hover underline draw */}
-      <div className="mb-2.5 flex min-h-[72px] items-start justify-center">
+      {/* Dish Name: Cormorant 600 — 15px 2-line clamp on mobile, 30px desktop */}
+      <div className="mb-1.5 sm:mb-2.5 flex min-h-[38px] sm:min-h-[72px] items-start justify-center">
         <h3
-          className="font-cormorant relative inline-block pb-1 text-center text-[30px] font-semibold leading-[1.2] text-[#F5E6C8]"
+          className="font-cormorant relative inline-block pb-0.5 sm:pb-1 line-clamp-2 sm:line-clamp-none text-center text-[15px] sm:text-[26px] lg:text-[30px] font-semibold leading-[1.2] text-[#F5E6C8]"
           style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
         >
           {dish.name}
@@ -255,48 +257,50 @@ export default function MenuDishCard({ dish, colIndex = 0 }) {
         </h3>
       </div>
 
-      {/* Description: 17px, line-height 1.4, max 2 lines, Jost 300, cream 65% */}
+      {/* Description: hidden on mobile for compact 2-col fit, 17px 2-line on desktop */}
       <p
-        className="font-jost mb-3 min-h-[48px] line-clamp-2 text-center text-[17px] font-light leading-[1.4] text-[#F5E6C8]/65"
+        className="hidden sm:block font-jost mb-3 min-h-[48px] line-clamp-2 text-center text-[16px] lg:text-[17px] font-light leading-[1.4] text-[#F5E6C8]/65"
         style={{ fontFamily: "'Jost', sans-serif" }}
         title={dish.description}
       >
         {dish.description}
       </p>
 
-      {/* Serves 6–8 note (12px Cinzel) */}
+      {/* Serves 6–8 note */}
       <p
-        className="font-cinzel mb-4 text-center text-[12px] uppercase tracking-[0.18em] text-[#C9A24B]/75"
+        className="font-cinzel mb-2 sm:mb-4 text-center text-[9.5px] sm:text-[12px] uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#C9A24B]/75"
         style={{ fontFamily: "'Cinzel', Georgia, serif" }}
       >
         Serves 6–8 guests
       </p>
 
       {/* Price Row + Full-Width Ghost Gold Button pinned to bottom */}
-      <div className="mt-auto border-t border-[#C9A24B]/20 pt-4">
-        <div className="mb-4 flex items-center justify-between gap-2">
-          {/* Gold price 28px + 14px Cinzel unit */}
+      <div className="mt-auto border-t border-[#C9A24B]/20 pt-2.5 sm:pt-4">
+        <div className="mb-2.5 sm:mb-4 flex flex-col items-center gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
+          {/* Gold price 14px mobile / 28px desktop + optional unit */}
           <div
             key={popKey}
-            className={`flex items-baseline gap-1 ${popKey > 0 ? 'price-pulse-once' : ''}`}
+            className={`flex items-baseline gap-0.5 sm:gap-1 ${popKey > 0 ? 'price-pulse-once' : ''}`}
           >
             <span
-              className="font-cinzel font-lining-nums text-[28px] font-semibold text-[#C9A24B]"
+              className="font-cinzel font-lining-nums text-[14px] sm:text-[24px] lg:text-[28px] font-semibold text-[#C9A24B]"
               style={{ fontFamily: "'Cinzel', Georgia, serif" }}
             >
               {formatINR(total)}
             </span>
-            <span
-              className="font-cinzel text-[14px] tracking-[0.08em] text-[#F5E6C8]/75"
-              style={{ fontFamily: "'Cinzel', Georgia, serif" }}
-            >
-              {count > 1 ? `(${count}×)` : dish.unit}
-            </span>
+            {(count > 1 || dish.unit) && (
+              <span
+                className="font-cinzel text-[9.5px] sm:text-[14px] tracking-[0.04em] sm:tracking-[0.08em] text-[#F5E6C8]/75"
+                style={{ fontFamily: "'Cinzel', Georgia, serif" }}
+              >
+                {count > 1 ? `(${count}×)` : dish.unit}
+              </span>
+            )}
           </div>
 
-          {/* Larger Stepper: 40px circles, 18px number */}
+          {/* Stepper: 26px circles on mobile (gap 6px), 40px on desktop */}
           <div
-            className="flex items-center gap-3"
+            className="flex items-center gap-1.5 sm:gap-3"
             role="group"
             aria-label={`Quantity for ${dish.name}`}
             onClick={(e) => e.stopPropagation()}
@@ -310,13 +314,13 @@ export default function MenuDishCard({ dish, colIndex = 0 }) {
               }}
               disabled={count <= 1}
               aria-label={`Decrease ${dish.name}`}
-              className="font-cinzel flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#C9A24B]/75 text-base text-[#C9A24B] transition-colors duration-300 hover:bg-[#C9A24B] hover:text-[#0A1128] disabled:cursor-not-allowed disabled:opacity-35"
+              className="font-cinzel flex h-[26px] w-[26px] sm:h-10 sm:w-10 cursor-pointer items-center justify-center rounded-full border border-[#C9A24B]/75 text-xs sm:text-base text-[#C9A24B] transition-colors duration-300 hover:bg-[#C9A24B] hover:text-[#0A1128] disabled:cursor-not-allowed disabled:opacity-35"
               style={{ fontFamily: "'Cinzel', Georgia, serif" }}
             >
               −
             </button>
             <span
-              className="font-cinzel font-lining-nums min-w-[22px] text-center text-[18px] font-semibold text-[#F5E6C8]"
+              className="font-cinzel font-lining-nums min-w-[14px] sm:min-w-[22px] text-center text-[13px] sm:text-[18px] font-semibold text-[#F5E6C8]"
               style={{ fontFamily: "'Cinzel', Georgia, serif" }}
             >
               {count}
@@ -330,7 +334,7 @@ export default function MenuDishCard({ dish, colIndex = 0 }) {
                 triggerClickGlow();
               }}
               aria-label={`Increase ${dish.name}`}
-              className="font-cinzel relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#C9A24B]/75 text-base text-[#C9A24B] transition-colors duration-300 hover:bg-[#C9A24B] hover:text-[#0A1128]"
+              className="font-cinzel relative flex h-[26px] w-[26px] sm:h-10 sm:w-10 cursor-pointer items-center justify-center rounded-full border border-[#C9A24B]/75 text-xs sm:text-base text-[#C9A24B] transition-colors duration-300 hover:bg-[#C9A24B] hover:text-[#0A1128]"
               style={{ fontFamily: "'Cinzel', Georgia, serif" }}
             >
               {rippleKey > 0 && (
@@ -345,7 +349,7 @@ export default function MenuDishCard({ dish, colIndex = 0 }) {
           </div>
         </div>
 
-        {/* Full-width ADD button: 15px, 0.25em tracking, L→R gold fill sweep + click ripple */}
+        {/* Full-width ADD button: 11px mobile, 8px x 10px compact padding */}
         <a
           href={waUrl}
           target="_blank"
@@ -354,7 +358,7 @@ export default function MenuDishCard({ dish, colIndex = 0 }) {
             setAddRippleKey((k) => k + 1);
             triggerClickGlow();
           }}
-          className="group/btn font-cinzel relative flex w-full items-center justify-center overflow-hidden rounded-[2px] border border-[#C9A24B]/65 bg-transparent px-4 py-3 text-[15px] font-semibold uppercase tracking-[0.25em] text-[#C9A24B] transition-colors duration-300 hover:border-[#C9A24B] hover:text-[#0A1128]"
+          className="group/btn font-cinzel relative flex w-full items-center justify-center overflow-hidden rounded-[2px] border border-[#C9A24B]/65 bg-transparent px-2.5 py-2 sm:px-4 sm:py-3 text-[11px] sm:text-[14px] lg:text-[15px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.25em] whitespace-nowrap text-[#C9A24B] transition-colors duration-300 hover:border-[#C9A24B] hover:text-[#0A1128]"
           style={{ fontFamily: "'Cinzel', Georgia, serif" }}
         >
           <span

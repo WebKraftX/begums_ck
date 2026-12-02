@@ -36,7 +36,7 @@ export default function SundaySpecials({ cart = [], onAddToCart }) {
   };
 
   const generateWhatsAppUrl = (dish, option) => {
-    const phone = '919845012345';
+    const phone = '919916578655';
     const message = `Hello Begum's Kitchen, I would like to pre-order for Sunday:\n\n` +
       `• Dish: ${dish.title}\n` +
       `• Portion: ${option.name} (${option.desc})\n` +
@@ -47,7 +47,7 @@ export default function SundaySpecials({ cart = [], onAddToCart }) {
   };
 
   const generateBannerWhatsAppUrl = () => {
-    const phone = '919845012345';
+    const phone = '919916578655';
     const message = `Hello Begum's Kitchen, I would like to reserve our family's Sunday Feast Pre-Order. Please confirm availability.`;
     return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
   };

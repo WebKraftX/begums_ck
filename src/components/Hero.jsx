@@ -45,7 +45,7 @@ export default function Hero({ onExploreMenu }) {
   const [prevIndex, setPrevIndex] = useState(null);
   const [isPaused, setIsPaused] = useState(false);
 
-  const whatsappUrl = "https://wa.me/919845012345?text=Hello%20Begum's%20Kitchen,%20I%20would%20like%20to%20order%20for%20a%20Royal%20Dastarkhwan";
+  const whatsappUrl = "https://wa.me/919916578655?text=Hello%20Begum's%20Kitchen,%20I%20would%20like%20to%20order%20for%20a%20Royal%20Dastarkhwan";
 
   useEffect(() => {
     HERO_DISHES.forEach((dish) => {

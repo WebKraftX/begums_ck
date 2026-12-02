@@ -142,20 +142,20 @@ export default function HomePage() {
       </section>
 
       {/* Signature of the Kitchen Strip */}
-      <section className="relative z-10 mx-auto max-w-7xl px-4 py-20 sm:px-8">
+      <section className="relative z-10 mx-auto max-w-7xl px-4 py-10 sm:px-8 sm:py-20">
         <SectionHeading
           flourish="Shahi Intikhaab"
           label="SIGNATURE OF THE KITCHEN"
         />
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="home-category-grid grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:gap-6">
           {categories.map((cat, idx) => (
             <RevealBlock key={cat.id} delay={idx * 100} className="h-full">
               <Link
                 to={`/menu#${cat.id}`}
-                className="royal-card-surface group flex h-full flex-col overflow-hidden rounded-sm border border-[#C9A24B]/25 bg-[#101A3A]/55 p-4 transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-[#C9A24B]/70 hover:shadow-[0_14px_34px_rgba(7,12,28,0.75),0_0_22px_rgba(201,162,75,0.18)]"
+                className="royal-card-surface group flex h-full flex-col overflow-hidden rounded-sm border border-[#C9A24B]/25 bg-[#101A3A]/55 p-2.5 sm:p-4 transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-[#C9A24B]/70 hover:shadow-[0_14px_34px_rgba(7,12,28,0.75),0_0_22px_rgba(201,162,75,0.18)]"
               >
-                <div className="relative mb-4 aspect-[4/5] w-full overflow-hidden rounded-sm border border-[#C9A24B]/25">
+                <div className="relative mb-2.5 sm:mb-4 h-[160px] sm:h-auto sm:aspect-[4/5] w-full overflow-hidden rounded-sm border border-[#C9A24B]/25">
                   <img
                     src={cat.image}
                     alt={cat.name}
@@ -169,41 +169,41 @@ export default function HomePage() {
                     aria-hidden="true"
                   />
                   <span
-                    className="font-cinzel home-badge-shimmer-6s absolute top-3 left-3 inline-flex items-center gap-1.5 border border-[#C9A24B] bg-[#0A1128]/75 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-[#F5E6C8] backdrop-blur-md"
+                    className="font-cinzel home-badge-shimmer-6s absolute top-2 left-2 sm:top-3 sm:left-3 inline-flex items-center gap-1 border border-[#C9A24B] bg-[#0A1128]/75 px-1.5 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#F5E6C8] backdrop-blur-md"
                     style={{ fontFamily: "'Cinzel', Georgia, serif" }}
                   >
                     {cat.id === 'dum-biryani' && (
-                      <RoyalCrown size={11} className="text-[#C9A24B]" />
+                      <RoyalCrown size={10} className="text-[#C9A24B]" />
                     )}
                     <span>{cat.badge}</span>
                   </span>
                 </div>
 
                 <h3
-                  className="font-cormorant mb-2 text-[30px] font-semibold leading-[1.2] text-[#F5E6C8] sm:text-[32px]"
+                  className="font-cormorant mb-1 sm:mb-2 text-[20px] font-semibold leading-[1.2] text-[#F5E6C8] sm:text-[30px]"
                   style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
                 >
                   {cat.name}
                 </h3>
                 <p
-                  className="font-jost mb-4 line-clamp-2 min-h-[48px] text-[15px] font-light leading-[1.55] text-[#F5E6C8]/70 sm:text-[16px]"
+                  className="font-jost mb-3 sm:mb-4 line-clamp-2 min-h-[36px] sm:min-h-[48px] text-[12.5px] font-light leading-[1.45] text-[#F5E6C8]/70 sm:text-[15px]"
                   style={{ fontFamily: "'Jost', sans-serif" }}
                 >
                   {cat.description}
                 </p>
 
-                <div className="mt-auto flex items-baseline justify-between border-t border-[#C9A24B]/20 pt-3.5">
+                <div className="mt-auto flex items-baseline justify-between gap-1 border-t border-[#C9A24B]/20 pt-2.5 sm:pt-3.5">
                   <span
-                    className="font-cinzel font-lining-nums text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C9A24B]"
+                    className="font-cinzel font-lining-nums text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#C9A24B]"
                     style={{ fontFamily: "'Cinzel', Georgia, serif" }}
                   >
                     {cat.count}{' '}
-                    <span className="text-[10px] font-normal text-[#F5E6C8]/75">
+                    <span className="text-[9px] sm:text-[10px] font-normal text-[#F5E6C8]/75">
                       {cat.count === 1 ? 'DISH' : 'DISHES'}
                     </span>
                   </span>
                   <span
-                    className="font-cinzel relative inline-flex items-center gap-1 pb-0.5 text-[12px] font-medium uppercase tracking-[0.18em] text-[#C9A24B]"
+                    className="font-cinzel relative inline-flex items-center gap-1 pb-0.5 text-[10px] sm:text-[12px] font-medium uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#C9A24B]"
                     style={{ fontFamily: "'Cinzel', Georgia, serif" }}
                   >
                     <span>VIEW MENU</span>
@@ -227,9 +227,9 @@ export default function HomePage() {
       </div>
 
       {/* Our Heritage — The Story of Begum's */}
-      <section className="relative z-10 mx-auto max-w-7xl px-4 py-20 sm:px-8">
+      <section className="relative z-10 mx-auto max-w-7xl px-4 py-10 sm:px-8 sm:py-20">
         {/* Centered Header */}
-        <RevealBlock className="mb-14 text-center">
+        <RevealBlock className="mb-8 sm:mb-14 text-center">
           <div className="mb-3 flex items-center justify-center gap-2 text-[#C9A24B]">
             <Crown size={15} />
             <span className="font-caps-gold text-[13px] font-semibold">OUR HERITAGE</span>
@@ -248,7 +248,7 @@ export default function HomePage() {
             <span className="h-px w-14 bg-gradient-to-l from-transparent to-[#C9A24B]/70" />
           </div>
 
-          <p className="mx-auto max-w-[65ch] text-[17px] font-normal leading-[1.8] text-[#F5E6C8]/85">
+          <p className="mx-auto max-w-[90%] sm:max-w-[65ch] text-[14px] sm:text-[17px] font-normal leading-[1.6] sm:leading-[1.8] text-[#F5E6C8]/85">
             Preserving the timeless culinary traditions of the Nizami Nawabs in Bangalore.
           </p>
 
@@ -256,7 +256,7 @@ export default function HomePage() {
         </RevealBlock>
 
         {/* 2-Column Layout: 3-Image Collage Left, Narrative + Glass Cards Right */}
-        <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-center gap-8 sm:gap-14 lg:grid-cols-12">
           {/* LEFT: 3-Image Collage */}
           <RevealBlock className="flex justify-center lg:col-span-5">
             <div className="relative mx-auto w-full max-w-[380px] py-6">
@@ -349,23 +349,27 @@ export default function HomePage() {
               The Legacy of Shahi Aghaaz
             </h3>
 
-            <p className="mb-[1.2em] max-w-[65ch] text-[17px] font-normal leading-[1.8] text-[#F5E6C8]/90">
+            <p className="mb-[1em] sm:mb-[1.2em] max-w-[65ch] text-[14px] sm:text-[17px] font-normal leading-[1.6] sm:leading-[1.8] text-[#F5E6C8]/90">
               In the heart of Bangalore, where traditions are timeless and flavours are legendary,{' '}
               <strong className="font-medium text-[#F5E6C8]">
                 Begum&apos;s Authentic Hyderabadi Kitchen
               </strong>{' '}
-              was born out of a passion to preserve the rich culinary heritage of the Nawabs. Our
-              recipes are sacred heirlooms passed down through generations—slow-cooked on sealed
-              Dum over fragrant charcoal embers, with patience and the finest hand-selected spices.
+              was born out of a passion to preserve the rich culinary heritage of the Nawabs.
+              <span className="sm:hidden"> …</span>
+              <span className="hidden sm:inline">
+                {' '}Our recipes are sacred heirlooms passed down through generations—slow-cooked on
+                sealed Dum over fragrant charcoal embers, with patience and the finest hand-selected
+                spices.
+              </span>
             </p>
 
-            <p className="mb-[1.2em] max-w-[65ch] text-[17px] font-normal leading-[1.8] text-[#F5E6C8]/90">
+            <p className="hidden sm:block mb-[1.2em] max-w-[65ch] text-[17px] font-normal leading-[1.8] text-[#F5E6C8]/90">
               Every dish we create is a tribute crafted with royal tehzeeb, bringing the grandeur of
               Hyderabad&apos;s princely dastarkhwans directly to your family table.
             </p>
 
             {/* Curator Card */}
-            <div className="rounded-lg border border-[#C9A24B]/25 border-l-2 border-l-[#C9A24B] bg-[#101A3A]/75 p-5 backdrop-blur-md">
+            <div className="rounded-lg border border-[#C9A24B]/25 border-l-2 border-l-[#C9A24B] bg-[#101A3A]/75 p-4 sm:p-5 backdrop-blur-md">
               <div className="mb-1.5 flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.22em] text-[#C9A24B]">
                 <Crown size={14} />
                 <span style={{ fontFamily: '"Cinzel", Georgia, serif' }}>

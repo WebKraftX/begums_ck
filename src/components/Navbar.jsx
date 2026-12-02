@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu as MenuIcon, X } from 'lucide-react';
 import RoyalCrown from './RoyalCrown';
+import { PHONE_DISPLAY } from '../data/menuData';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Home' },
@@ -51,7 +52,7 @@ export default function Navbar() {
     <div className="sticky top-0 z-50 w-full">
       {/* Embossed Antique-Gold Pre-Order Announcement Strip (~40px) with woven texture & flanking crowns */}
       <div
-        className="relative flex min-h-[40px] items-center justify-center overflow-hidden border-y border-[#6B4B14] px-3 py-2 text-center text-[12px] font-semibold uppercase tracking-[0.26em] text-[#F5E6C8]"
+        className="relative flex min-h-[40px] items-center justify-center overflow-hidden border-y border-[#6B4B14] px-3 py-2 text-center text-[10.5px] sm:text-[12px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.26em] text-[#F5E6C8]"
         style={{
           fontFamily: "'Cinzel', Georgia, serif",
           background:
@@ -69,15 +70,15 @@ export default function Navbar() {
           className="top-bar-shine-6s pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-[#F5E6C8]/70 to-transparent"
           aria-hidden="true"
         />
-        <span className="relative z-10 hidden items-center justify-center gap-3 sm:inline-flex">
+        <span className="relative z-10 hidden items-center justify-center gap-3 whitespace-nowrap sm:inline-flex">
           <RoyalCrown size={15} className="top-diamond-twinkle-a text-[#F5E6C8]" />
           <span>By Pre-order Only · Reserve 24 Hours Ahead</span>
           <RoyalCrown size={15} className="top-diamond-twinkle-b text-[#F5E6C8]" />
         </span>
-        <span className="relative z-10 inline-flex items-center justify-center gap-2.5 sm:hidden">
-          <RoyalCrown size={14} className="top-diamond-twinkle-a text-[#F5E6C8]" />
-          <span>Pre-order · 24 Hours Ahead</span>
-          <RoyalCrown size={14} className="top-diamond-twinkle-b text-[#F5E6C8]" />
+        <span className="relative z-10 inline-flex items-center justify-center gap-2 whitespace-nowrap sm:hidden">
+          <RoyalCrown size={12} className="top-diamond-twinkle-a text-[#F5E6C8]" />
+          <span>Pre-order · 24 Hrs Ahead</span>
+          <RoyalCrown size={12} className="top-diamond-twinkle-b text-[#F5E6C8]" />
         </span>
       </div>
 
@@ -194,50 +195,98 @@ export default function Navbar() {
         />
       </header>
 
-      {/* Mobile Full-Screen Navy Overlay */}
+      {/* Compact Floating Top-Right Mobile Panel */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-[60] flex flex-col bg-[#0A1128]/98 px-6 py-8 backdrop-blur-xl md:hidden"
+          className="mobile-backdrop-enter fixed inset-0 z-[60] flex items-start justify-end bg-[#050814]/70 pt-[104px] backdrop-blur-sm md:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation"
+          onClick={() => setMobileOpen(false)}
         >
-          <div className="flex items-center justify-between border-b border-[#C9A24B]/25 pb-4">
-            <span className="font-display-gold text-xl">Begum&apos;s</span>
-            <button
-              type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[#C9A24B]/40 text-[#C9A24B]"
-              onClick={() => setMobileOpen(false)}
-              aria-label="Close navigation menu"
-            >
-              <X size={20} />
-            </button>
-          </div>
-
-          <nav className="flex flex-1 flex-col items-center justify-center gap-8">
-            {NAV_ITEMS.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === '/'}
-                onClick={() => setMobileOpen(false)}
-                className={({ isActive }) =>
-                  `text-4xl font-semibold transition-colors ${isActive ? 'text-[#C9A24B]' : 'text-[#F5E6C8]'
-                  }`
-                }
-                style={{ fontFamily: '"Cormorant Garamond", Georgia, serif' }}
-              >
-                {item.label}
-              </NavLink>
-            ))}
-          </nav>
-
-          <p
-            className="text-center text-xs uppercase tracking-[0.25em] text-[#C9A24B]/80"
-            style={{ fontFamily: '"Cinzel", Georgia, serif' }}
+          <aside
+            className="mobile-drawer-enter relative flex w-[78%] max-w-[320px] flex-col rounded-bl-[16px] border-b border-l border-[#C9A24B]/50 bg-[#0A1128] px-5 pt-4 pb-5 shadow-[-14px_18px_38px_rgba(5,8,20,0.88)]"
+            onClick={(e) => e.stopPropagation()}
           >
-            100% Halal · Slow Dum · Pre-Order Only
-          </p>
+            {/* Top row: small logo (~36px) + close ✕, then thin gold hairline */}
+            <div className="flex items-center justify-between border-b border-[#C9A24B]/25 pb-3">
+              <img
+                src="/images/begums-logo.png"
+                alt="Begum's"
+                className="h-9 w-auto object-contain"
+              />
+              <button
+                type="button"
+                className="group inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-sm border border-[#C9A24B]/40 text-[#C9A24B] transition-colors hover:border-[#C9A24B] hover:bg-[#C9A24B]/10"
+                onClick={() => setMobileOpen(false)}
+                aria-label="Close navigation menu"
+              >
+                <X
+                  size={16}
+                  className="transition-transform duration-300 group-hover:rotate-90"
+                />
+              </button>
+            </div>
+
+            {/* Links immediately after (~12px gap): 16px normal sans, 14px spacing */}
+            <nav className="mt-3 flex flex-col gap-3.5" aria-label="Mobile links">
+              {NAV_ITEMS.map((item, idx) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.to === '/'}
+                  onClick={() => setMobileOpen(false)}
+                  className={({ isActive }) =>
+                    `mobile-drawer-link flex items-center gap-2 text-[16px] font-normal leading-snug transition-colors duration-200 ${
+                      isActive ? 'font-medium text-[#C9A24B]' : 'text-[#F5E6C8] hover:text-[#C9A24B]'
+                    }`
+                  }
+                  style={{
+                    fontFamily: "'Jost', sans-serif",
+                    '--mlink-delay': `${40 + idx * 40}ms`,
+                  }}
+                >
+                  {({ isActive }) => (
+                    <>
+                      {isActive && <RoyalCrown size={12} className="text-[#C9A24B]" />}
+                      <span>{item.label}</span>
+                    </>
+                  )}
+                </NavLink>
+              ))}
+            </nav>
+
+            {/* Small divider + compact footer */}
+            <div
+              className="mobile-drawer-link mt-4 border-t border-[#C9A24B]/20 pt-3.5"
+              style={{ '--mlink-delay': '200ms' }}
+            >
+              <p
+                className="text-center text-[12px] font-normal text-[#C9A24B]"
+                style={{ fontFamily: "'Jost', sans-serif" }}
+              >
+                Pre-order · 24 hours ahead
+              </p>
+
+              <div className="mt-3 flex items-center gap-2.5">
+                <Link
+                  to="/menu"
+                  onClick={() => setMobileOpen(false)}
+                  className="inline-flex flex-1 items-center justify-center rounded-full bg-[#C9A24B] px-3.5 py-2 text-[12px] font-medium text-[#0A1128]"
+                  style={{ fontFamily: "'Jost', sans-serif" }}
+                >
+                  View Menu
+                </Link>
+                <a
+                  href={`tel:${PHONE_DISPLAY.replace(/\s+/g, '')}`}
+                  className="inline-flex flex-1 items-center justify-center rounded-full border border-[#C9A24B]/60 px-3.5 py-2 text-[12px] font-medium text-[#C9A24B]"
+                  style={{ fontFamily: "'Jost', sans-serif" }}
+                >
+                  Call Us
+                </a>
+              </div>
+            </div>
+          </aside>
         </div>
       )}
     </div>

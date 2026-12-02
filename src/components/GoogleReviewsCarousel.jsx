@@ -110,9 +110,8 @@ function ReviewCard({ review, index, isBreathing }) {
 
   return (
     <article
-      className={`group relative flex flex-col rounded-[12px] border border-white/[0.08] bg-white/[0.03] p-6 backdrop-blur-sm transition-all duration-500 ease-out hover:-translate-y-1 hover:border-[#C9A24B]/30 hover:shadow-[0_14px_34px_rgba(5,8,20,0.55)] ${
-        review.offsetClass
-      } ${isBreathing ? '-translate-y-[2px] border-[#C9A24B]/20' : ''}`}
+      className={`group relative flex flex-col rounded-[12px] border border-white/[0.08] bg-white/[0.03] p-4 sm:p-6 backdrop-blur-sm transition-all duration-500 ease-out hover:-translate-y-1 hover:border-[#C9A24B]/30 hover:shadow-[0_14px_34px_rgba(5,8,20,0.55)] ${review.offsetClass
+        } ${isBreathing ? '-translate-y-[2px] border-[#C9A24B]/20' : ''}`}
     >
       {/* Subtle 8% gold quote watermark in bottom-right corner */}
       <span
@@ -157,7 +156,7 @@ function ReviewCard({ review, index, isBreathing }) {
               {review.name}
             </h3>
             <p
-              className="mt-1 truncate text-[13px] font-normal text-[#F5E6C8]/55"
+              className="mt-1 truncate text-[11px] sm:text-[13px] font-normal text-[#F5E6C8]/55"
               style={{ fontFamily: "'Jost', sans-serif" }}
             >
               {review.credential}
@@ -189,15 +188,14 @@ function ReviewCard({ review, index, isBreathing }) {
         ))}
       </div>
 
-      {/* Review Text: Jost 300, 16px, cream 85%, bold first phrase */}
+      {/* Review Text: Jost 300, 13.5px mobile / 16px desktop */}
       <div
-        className="relative z-10 text-[16px] font-light leading-[1.65] text-[#F5E6C8]/85"
+        className="relative z-10 text-[13.5px] sm:text-[16px] font-light leading-[1.6] sm:leading-[1.65] text-[#F5E6C8]/85"
         style={{ fontFamily: "'Jost', sans-serif" }}
       >
         <div
-          className={`overflow-hidden transition-[max-height] duration-400 ease-out ${
-            expanded || !isLong ? 'max-h-[320px]' : 'max-h-[106px]'
-          }`}
+          className={`overflow-hidden transition-[max-height] duration-400 ease-out ${expanded || !isLong ? 'max-h-[320px]' : 'max-h-[106px]'
+            }`}
         >
           <p>
             <strong className="font-medium text-[#F5E6C8]">
@@ -334,7 +332,7 @@ export default function GoogleReviewsCarousel() {
   return (
     <section
       ref={sectionRef}
-      className={`relative z-10 overflow-hidden py-12 ${inView ? 'is-visible' : ''}`}
+      className={`relative z-10 overflow-hidden py-8 sm:py-12 ${inView ? 'is-visible' : ''}`}
       aria-label="Google Reviews"
     >
       {/* 3% scattered tiny gold stars backdrop + soft radial glow center */}
@@ -376,13 +374,16 @@ export default function GoogleReviewsCarousel() {
               </span>
               <span>{ratingCount.toFixed(1)}</span>
             </span>
+            <span className="font-cursive-gold text-[22px] leading-none sm:text-[24px]">
+              rated
+            </span>
             <GoogleGLogo size={18} />
             <span className="h-4 w-px bg-white/15" aria-hidden="true" />
             <span
               className="text-[13px] font-normal text-[#F5E6C8]/80 sm:text-[14px]"
               style={{ fontFamily: "'Jost', sans-serif" }}
             >
-              Based on real reviews on Google
+              based on real reviews on Google
             </span>
           </div>
 
@@ -396,22 +397,30 @@ export default function GoogleReviewsCarousel() {
             <span className="ornament-line-right h-px flex-1 bg-gradient-to-l from-transparent to-[#C9A24B]/75" />
           </div>
 
-          {/* Word-by-word blur-rise entrance + gold gradient shimmer */}
+          {/* Word-by-word blur-rise entrance + "Guests" in cursive gold */}
           <h2
-            className="font-cormorant text-[34px] font-semibold sm:text-[44px]"
-            style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
+            className="font-cormorant font-semibold text-[#F5E6C8]"
+            style={{
+              fontFamily: "'Cormorant Garamond', Georgia, serif",
+              fontSize: 'clamp(28px, 5vw, 46px)',
+            }}
           >
             {['Words', 'from', 'Our', 'Guests'].map((word, idx) => (
               <span
                 key={word}
-                className={`inline-block transition-all duration-700 ease-out ${
-                  inView
-                    ? 'translate-y-0 opacity-100 blur-0'
-                    : 'translate-y-5 opacity-0 blur-[6px]'
-                }`}
+                className={`inline-block transition-all duration-700 ease-out ${inView
+                  ? 'translate-y-0 opacity-100 blur-0'
+                  : 'translate-y-5 opacity-0 blur-[6px]'
+                  }`}
                 style={{ transitionDelay: `${120 + idx * 90}ms` }}
               >
-                <span className="menu-chapter-title-shimmer-6s">{word}</span>
+                {word === 'Guests' ? (
+                  <span className="font-cursive-gold text-[1.18em] leading-[0.95] pr-1">
+                    {word}
+                  </span>
+                ) : (
+                  <span>{word}</span>
+                )}
                 {idx < 3 ? '\u00A0' : ''}
               </span>
             ))}
@@ -428,9 +437,8 @@ export default function GoogleReviewsCarousel() {
               return (
                 <span
                   key={stat.label}
-                  className={`inline-flex items-center gap-1.5 rounded-full border border-[#C9A24B]/25 bg-white/[0.03] px-3.5 py-1 text-[12px] font-normal text-[#F5E6C8]/80 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C9A24B]/50 hover:text-[#F5E6C8] ${
-                    inView ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
-                  }`}
+                  className={`inline-flex items-center gap-1.5 rounded-full border border-[#C9A24B]/25 bg-white/[0.03] px-3.5 py-1 text-[12px] font-normal text-[#F5E6C8]/80 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C9A24B]/50 hover:text-[#F5E6C8] ${inView ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
+                    }`}
                   style={{
                     fontFamily: "'Jost', sans-serif",
                     transitionDelay: stat.delay,
@@ -485,9 +493,8 @@ export default function GoogleReviewsCarousel() {
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
-          className={`overflow-hidden px-2 py-4 select-none sm:px-10 ${
-            isDragging ? 'cursor-grabbing' : 'cursor-grab'
-          }`}
+          className={`overflow-hidden px-2 py-4 select-none sm:px-10 ${isDragging ? 'cursor-grabbing' : 'cursor-grab'
+            }`}
         >
           <div
             className="reviews-track-vars flex items-start gap-6"
@@ -503,9 +510,8 @@ export default function GoogleReviewsCarousel() {
               (review, idx) => (
                 <div
                   key={`${review.id}-${idx}`}
-                  className={`w-full shrink-0 md:w-[calc(50%-12px)] xl:w-[calc(33.333%-16px)] ${
-                    idx % 2 === 0 ? 'review-card-fan-even' : 'review-card-fan-odd'
-                  }`}
+                  className={`w-full shrink-0 md:w-[calc(50%-12px)] xl:w-[calc(33.333%-16px)] ${idx % 2 === 0 ? 'review-card-fan-even' : 'review-card-fan-odd'
+                    }`}
                   style={{ '--fan-delay': `${(idx % 4) * 120}ms` }}
                 >
                   <ReviewCard
@@ -535,11 +541,10 @@ export default function GoogleReviewsCarousel() {
                 aria-selected={isActive}
                 aria-label={`Show review ${idx + 1}`}
                 onClick={() => setActiveIndex(idx)}
-                className={`h-2 cursor-pointer rounded-full transition-all duration-300 ${
-                  isActive
-                    ? 'w-7 bg-[#C9A24B] shadow-[0_0_10px_rgba(201,162,75,0.55)]'
-                    : 'w-2 bg-[#C9A24B]/30 hover:bg-[#C9A24B]/65'
-                }`}
+                className={`h-2 cursor-pointer rounded-full transition-all duration-300 ${isActive
+                  ? 'w-7 bg-[#C9A24B] shadow-[0_0_10px_rgba(201,162,75,0.55)]'
+                  : 'w-2 bg-[#C9A24B]/30 hover:bg-[#C9A24B]/65'
+                  }`}
               />
             );
           })}

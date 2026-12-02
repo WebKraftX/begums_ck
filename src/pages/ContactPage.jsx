@@ -1,5 +1,5 @@
 import React from 'react';
-import { Clock, MapPin, MessageCircle, Phone, Sparkles } from 'lucide-react';
+import { Clock, MessageCircle, Phone, Sparkles } from 'lucide-react';
 import { PHONE_DISPLAY, WHATSAPP_NUMBER } from '../data/menuData';
 import { GoldDivider, RevealBlock } from '../components/RoyalOrnaments';
 
@@ -12,7 +12,7 @@ export default function ContactPage() {
     <div className="relative z-10 mx-auto max-w-5xl px-4 py-16 sm:px-8 sm:py-20">
       <header className="mb-14 text-center">
         <p className="font-caps-gold mb-3 text-[13px] font-semibold">
-          ✦ ROYAL CONCIERGE ✦
+          ✦ PRE-ORDER &amp; CONTACT ✦
         </p>
         <h1 className="font-display-gold gold-heading-glow text-[32px] sm:text-[48px]">
           Reserve Your Handi
@@ -38,7 +38,7 @@ export default function ContactPage() {
                   className="mb-3 text-[34px] font-semibold text-[#F5E6C8]"
                   style={{ fontFamily: '"Cormorant Garamond", Georgia, serif' }}
                 >
-                  Speak with Begum&apos;s Concierge
+                  Order or Get in Touch
                 </h2>
                 <p className="max-w-[65ch] text-[17px] font-normal leading-[1.8] text-[#F5E6C8]/85">
                   Share your preferred dishes, kilogram weights, delivery neighbourhood, and
@@ -69,24 +69,8 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* Delivery Area, Timings & Pre-Order Instructions */}
+            {/* Days & Pre-Order Instructions */}
             <div className="space-y-6 border-t border-[#C9A24B]/20 pt-6 md:border-t-0 md:border-l md:pt-0 md:pl-8">
-              <div className="flex items-start gap-3">
-                <MapPin size={18} className="mt-1 shrink-0 text-[#C9A24B]" />
-                <div>
-                  <h3
-                    className="text-lg font-semibold text-[#F5E6C8]"
-                    style={{ fontFamily: '"Cormorant Garamond", Georgia, serif' }}
-                  >
-                    Delivery Area
-                  </h3>
-                  <p className="max-w-[65ch] text-[16px] font-normal leading-[1.8] text-[#F5E6C8]/85">
-                    Serving across Bangalore — Indiranagar, Koramangala, Frazer Town, Benson Town,
-                    CBD, Whitefield, HSR Layout &amp; Sadashivanagar in insulated thermal handis.
-                  </p>
-                </div>
-              </div>
-
               <div className="flex items-start gap-3">
                 <Clock size={18} className="mt-1 shrink-0 text-[#C9A24B]" />
                 <div>
@@ -94,10 +78,10 @@ export default function ContactPage() {
                     className="text-xl font-semibold text-[#F5E6C8]"
                     style={{ fontFamily: '"Cormorant Garamond", Georgia, serif' }}
                   >
-                    Kitchen &amp; Dispatch Timings
+                    Days
                   </h3>
                   <p className="text-[16px] font-normal leading-[1.8] text-[#F5E6C8]/85">
-                    Wednesday – Sunday · 11:30 AM – 10:30 PM
+                    Cooked on order only · Pre-order based
                   </p>
                 </div>
               </div>
@@ -109,7 +93,7 @@ export default function ContactPage() {
                     className="text-xl font-semibold text-[#F5E6C8]"
                     style={{ fontFamily: '"Cormorant Garamond", Georgia, serif' }}
                   >
-                    Pre-Order Instructions (24 Hours Ahead)
+                    Pre-Order Instructions
                   </h3>
                   <ul className="mt-1 max-w-[65ch] list-disc space-y-2 pl-4 text-[16px] font-normal leading-[1.8] text-[#F5E6C8]/85">
                     <li>Reserve at least 24 hours prior to your lunch or dinner slot.</li>

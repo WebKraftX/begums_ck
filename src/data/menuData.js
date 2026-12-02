@@ -1,5 +1,5 @@
-export const WHATSAPP_NUMBER = '919845012345';
-export const PHONE_DISPLAY = '+91 98450 12345';
+export const WHATSAPP_NUMBER = '919916578655';
+export const PHONE_DISPLAY = '+91 99165 78655';
 
 export const MENU_SECTIONS = [
   {
@@ -328,7 +328,7 @@ export const CHAPTER_MENU = [
         id: 'zafrani-kheer',
         name: 'Zafrani Kheer',
         price: 700,
-        unit: '/kg',
+        unit: '',
         description:
           'Slow-reduced milk, aged basmati, saffron, dry fruits and rose.',
         image: '/images/zafrani-kheer.jpg',
@@ -337,7 +337,7 @@ export const CHAPTER_MENU = [
         id: 'qubani-ka-meetha',
         name: 'Qubani ka Meetha',
         price: 1500,
-        unit: '/kg',
+        unit: '',
         description:
           "The Nizam's favourite — royal apricot stew crowned with malai.",
         image: '/images/qubani-ka-meetha.jpg',

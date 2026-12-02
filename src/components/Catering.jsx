@@ -40,7 +40,7 @@ export default function Catering() {
     };
   }, []);
 
-  const whatsappCateringUrl = "https://wa.me/919845012345?text=Hello%20Begum's%20Kitchen,%20I%20would%20like%20to%20enquire%20about%20catering%20and%20events";
+  const whatsappCateringUrl = "https://wa.me/919916578655?text=Hello%20Begum's%20Kitchen,%20I%20would%20like%20to%20enquire%20about%20catering%20and%20events";
 
   return (
     <section
@@ -162,9 +162,9 @@ export default function Catering() {
             </div>
           </div>
           <div className="concierge-strip-right">
-            <a href="tel:+919845012345" className="btn-royal-outline concierge-call-btn">
+            <a href="tel:+919916578655" className="btn-royal-outline concierge-call-btn">
               <Phone size={15} />
-              <span>Call +91 98450 12345</span>
+              <span>Call +91 99165 78655</span>
             </a>
           </div>
         </div>

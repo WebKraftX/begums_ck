@@ -58,7 +58,7 @@ const SHAHI_DISHES = [
 
 export default function ShahiAghaaz({ onAddToCart, cart = [] }) {
   const whatsappUrl = (dishName) =>
-    `https://wa.me/919845012345?text=Hello%20Begum's,%20I%20would%20like%20to%20order%20${encodeURIComponent(dishName)}%20from%20Shahi%20Aghaaz`;
+    `https://wa.me/919916578655?text=Hello%20Begum's,%20I%20would%20like%20to%20order%20${encodeURIComponent(dishName)}%20from%20Shahi%20Aghaaz`;
 
   return (
     <section id="shahi-aghaaz" className="begums-section shahi-aghaaz-section mughal-watermark-bg section-divider-bottom">

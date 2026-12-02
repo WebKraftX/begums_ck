@@ -25,7 +25,7 @@ export default function ProductCard({ product, onOpenDetails }) {
   const hasComplimentaryExtra = selectedKg >= 5;
 
   const whatsappMessage = `Hello Begum's Authentic Hyderabadi Kitchen, I would like to reserve:\n\n• Dish: ${name}\n• Weight: ${selectedKg} kg${hasComplimentaryExtra ? ' (+ ½ kg complimentary Shahi Extra)' : ''}\n• Estimated Total: ${formatPrice(totalPrice)}\n\nPlease confirm availability for my dastarkhwan.`;
-  const whatsappUrl = `https://wa.me/919845012345?text=${encodeURIComponent(whatsappMessage)}`;
+  const whatsappUrl = `https://wa.me/919916578655?text=${encodeURIComponent(whatsappMessage)}`;
 
   return (
     <article

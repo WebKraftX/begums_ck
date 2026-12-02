@@ -290,7 +290,7 @@ export default function HeroSection() {
 
   return (
     <section
-      className="relative min-h-[calc(100vh-114px)] flex items-center overflow-hidden bg-[#0A1128] py-12 lg:py-0"
+      className="relative lg:min-h-[calc(100vh-114px)] flex items-center overflow-hidden bg-[#0A1128] py-6 sm:py-10 lg:py-0"
       aria-label="Begum's Royal Hyderabadi Cuisine"
     >
       {/* Full-bleed atmospheric palace background with dark navy vignette */}
@@ -380,45 +380,32 @@ export default function HeroSection() {
         ))}
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-6 sm:px-10 lg:px-12 py-8 lg:py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-10 lg:px-12 py-4 sm:py-8 lg:py-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
           {/* LEFT TEXT BLOCK — Emotional, staggered royal typography */}
           <div className="relative lg:col-span-5 text-left">
-            {/* Large very faint outlined crown watermark (~400px, 3.5% opacity) drifting behind headline */}
-            <div
-              className="crown-watermark-drift pointer-events-none absolute -top-20 -left-16 -z-10 text-[#C9A24B]/[0.035]"
-              aria-hidden="true"
-            >
-              <RoyalCrown size={400} outlined={true} glow={false} />
-            </div>
-
-            {/* Small gold intro line — thin gold lines + letter-by-letter fade */}
-            <div className="mb-5 flex items-center gap-3">
+            {/* Small gold intro line — fluid clamp(), clean wrap at ·, "Nizam's Era" in cursive gold */}
+            <div className="mb-5">
               <p
-                className="font-cinzel text-[12px] sm:text-[13px] text-[#C9A24B] uppercase"
-                style={{ letterSpacing: '0.32em' }}
+                className="font-cinzel flex flex-wrap items-baseline gap-x-2 text-[#C9A24B] uppercase tracking-[0.14em] sm:tracking-[0.28em]"
+                style={{ fontSize: 'clamp(11px, 2.5vw, 14px)' }}
                 aria-label={INTRO_TEXT}
               >
-                {INTRO_TEXT.split('').map((char, idx) => (
-                  <span
-                    key={idx}
-                    className="hero-intro-letter"
-                    style={{ '--letter-delay': `${idx * 30}ms` }}
-                    aria-hidden="true"
-                  >
-                    {char === ' ' ? '\u00A0' : char}
-                  </span>
-                ))}
+                <span className="whitespace-nowrap">HYDERABAD ·</span>
+                <span className="whitespace-nowrap">SINCE THE</span>
+                <span className="font-cursive-gold inline-block whitespace-nowrap normal-case tracking-[0.04em] text-[1.45em] leading-[1.4] pt-1 pb-0.5">
+                  Nizam&apos;s Era
+                </span>
               </p>
             </div>
 
-            {/* Main headline — 3 staggered blur-to-sharp lines in Cormorant Garamond 600 */}
+            {/* Main headline — fluid clamp(34px, 8vw, 76px), "remembered." in Great Vibes gold gradient */}
             <h1
-              className="font-cormorant font-semibold text-[#F5E6C8] tracking-[-0.01em] max-w-[480px] mb-9"
+              className="font-cormorant font-semibold text-[#F5E6C8] tracking-[-0.01em] max-w-[480px] mb-8 sm:mb-9"
               style={{
                 fontFamily: "'Cormorant Garamond', Georgia, serif",
                 fontWeight: 600,
-                fontSize: 'clamp(52px, 6vw, 92px)',
+                fontSize: 'clamp(34px, 8vw, 76px)',
                 lineHeight: 1.05,
               }}
             >
@@ -440,7 +427,9 @@ export default function HeroSection() {
               >
                 Others are{' '}
                 <span className="relative inline-block">
-                  <span className="hero-remembered-shimmer-5s pr-1">remembered.</span>
+                  <span className="font-cursive-gold inline-block text-[1.18em] leading-[1.15] pt-1 pr-1">
+                    Remembered.
+                  </span>
                   <svg
                     viewBox="0 0 280 14"
                     fill="none"
@@ -459,8 +448,17 @@ export default function HeroSection() {
               </span>
             </h1>
 
-            {/* Emotional paragraph — subtle 20ms word-by-word stagger */}
-            <p className="font-jost font-normal text-[17px] sm:text-[18px] leading-[1.75] text-[#F5E6C8]/88 max-w-[44ch] mb-6">
+            {/* Emotional paragraph — crisp 1-line on mobile, full word-by-word on desktop */}
+            <p
+              className="sm:hidden font-jost font-normal leading-[1.55] text-[#F5E6C8]/88 mb-4"
+              style={{ fontSize: '14px' }}
+            >
+              The same sealed handi that once graced the royal daawat.
+            </p>
+            <p
+              className="hidden sm:block font-jost font-normal leading-[1.7] text-[#F5E6C8]/88 max-w-[44ch] mb-6"
+              style={{ fontSize: 'clamp(14px, 3.5vw, 18px)' }}
+            >
               {PARAGRAPH_WORDS.map((word, idx) => (
                 <span
                   key={idx}
@@ -475,12 +473,12 @@ export default function HeroSection() {
 
             {/* Clipped-corner royal bulk-order callout card */}
             <div
-              className="group/bulk relative max-w-[490px] mb-7 bulk-card-unfold transition-transform duration-300 hover:-translate-y-0.5"
+              className="group/bulk relative max-w-[490px] mb-5 sm:mb-7 bulk-card-unfold transition-transform duration-300 hover:-translate-y-0.5"
               style={{ '--bulk-delay': '1140ms' }}
             >
               {/* Clipped-corner background + 8s shimmer sweep */}
               <div
-                className="relative overflow-hidden px-5 py-4 transition-shadow duration-300 group-hover/bulk:shadow-[0_0_28px_rgba(201,162,75,0.22)]"
+                className="relative overflow-hidden px-4 py-3.5 sm:px-5 sm:py-4 transition-shadow duration-300 group-hover/bulk:shadow-[0_0_28px_rgba(201,162,75,0.22)]"
                 style={{
                   clipPath:
                     'polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px)',
@@ -614,7 +612,8 @@ export default function HeroSection() {
               <Link
                 to="/menu"
                 onClick={() => setBtnRippleKey((k) => k + 1)}
-                className="btn-gold-sheen btn-gold-breath-4s relative inline-flex items-center justify-center overflow-hidden whitespace-nowrap px-7 py-3.5 rounded-[3px] bg-[#C9A24B] text-[#0A1128] font-cinzel text-[13px] font-semibold tracking-[0.2em] uppercase transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#D8B45E]"
+                className="btn-gold-sheen btn-gold-breath-4s relative inline-flex items-center justify-center overflow-hidden whitespace-nowrap px-[clamp(18px,4vw,28px)] py-[clamp(11px,2.5vw,14px)] rounded-[3px] bg-[#C9A24B] text-[#0A1128] font-cinzel font-semibold tracking-[0.16em] sm:tracking-[0.2em] uppercase transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#D8B45E]"
+                style={{ fontSize: 'clamp(13px, 3vw, 15px)' }}
               >
                 {btnRippleKey > 0 && (
                   <span
@@ -627,7 +626,8 @@ export default function HeroSection() {
               </Link>
               <Link
                 to="/legacy"
-                className="group/story inline-flex items-center justify-center gap-1.5 whitespace-nowrap px-7 py-3.5 rounded-[3px] border border-[#C9A24B]/60 text-[#F5E6C8] font-cinzel text-[13px] tracking-[0.2em] uppercase transition-all duration-300 hover:border-[#C9A24B] hover:text-[#C9A24B] hover:bg-[#C9A24B]/10"
+                className="group/story inline-flex items-center justify-center gap-1.5 whitespace-nowrap px-[clamp(18px,4vw,28px)] py-[clamp(11px,2.5vw,14px)] rounded-[3px] border border-[#C9A24B]/60 text-[#F5E6C8] font-cinzel tracking-[0.16em] sm:tracking-[0.2em] uppercase transition-all duration-300 hover:border-[#C9A24B] hover:text-[#C9A24B] hover:bg-[#C9A24B]/10"
+                style={{ fontSize: 'clamp(13px, 3vw, 15px)' }}
               >
                 <span>Our Story</span>
                 <span className="inline-block transition-transform duration-300 group-hover/story:translate-x-1">
@@ -638,9 +638,9 @@ export default function HeroSection() {
           </div>
 
           {/* RIGHT SIDE — Layered Rotating Octagon Showcase */}
-          <div className="lg:col-span-7 flex flex-col items-center justify-center">
+          <div className="lg:col-span-7 flex flex-col items-center justify-center w-full max-w-full">
             <div
-              className={`relative flex items-center justify-center w-full max-w-[560px] py-8 hero-octagon-enter ${isPaused ? 'oct-cluster-hovered' : ''
+              className={`hero-carousel relative flex items-center justify-center w-full max-w-[560px] pt-4 pb-12 sm:py-8 overflow-hidden sm:overflow-visible hero-octagon-enter ${isPaused ? 'oct-cluster-hovered' : ''
                 }`}
               style={{ '--oct-delay': '850ms' }}
               onMouseEnter={() => setIsPaused(true)}
@@ -648,7 +648,7 @@ export default function HeroSection() {
             >
               {/* Ambient breathing gold radial glow (opacity 0.1 -> 0.16, 6s) */}
               <div
-                className="pointer-events-none absolute inset-0 m-auto w-[430px] h-[430px] rounded-full blur-3xl oct-ambient-breathe"
+                className="pointer-events-none absolute inset-0 m-auto w-[min(85vw,430px)] h-[min(85vw,430px)] rounded-full blur-3xl oct-ambient-breathe"
                 style={{
                   background: 'radial-gradient(circle, #C9A24B 0%, transparent 70%)',
                 }}
@@ -682,16 +682,16 @@ export default function HeroSection() {
 
               {/* Cluster wrapper */}
               <div className="relative flex items-center justify-center">
-                {/* Top-left overlapping satellite octagon — IN FRONT (z-20) with soft drop shadow */}
+                {/* Top-left overlapping satellite octagon — scaled & tucked inside mobile viewport */}
                 <div
-                  className="absolute -top-6 -left-6 sm:-top-8 sm:-left-10 z-20 sat-fall-left"
+                  className="absolute top-1 left-0 sm:-top-8 sm:-left-10 z-20 sat-fall-left"
                   style={{ filter: 'drop-shadow(0 16px 28px rgba(5,9,22,0.88))' }}
                 >
                   <div className="sat-float-7s">
                     <OctagonFrame
                       slides={TOP_LEFT_SATELLITE_SLIDES}
                       activeIndex={satSlide % TOP_LEFT_SATELLITE_SLIDES.length}
-                      className="w-[120px] h-[120px] sm:w-[155px] sm:h-[155px] lg:w-[180px] lg:h-[180px]"
+                      className="w-[72px] h-[72px] sm:w-[155px] sm:h-[155px] lg:w-[180px] lg:h-[180px]"
                       strokeDelay="1100ms"
                       gradientIdPrefix="satTopLeft"
                       outlineClassName="sat-land-glow-left"
@@ -699,12 +699,12 @@ export default function HeroSection() {
                   </div>
                 </div>
 
-                {/* Main center octagon (~440px) — image NEVER rotates */}
+                {/* Main center octagon (~440px desktop, min(78vw,310px) mobile so outer rings fit 92vw) */}
                 <div className="relative z-10">
                   <OctagonFrame
                     slides={MAIN_SLIDES}
                     activeIndex={activeSlide}
-                    className="w-[300px] h-[300px] sm:w-[380px] sm:h-[380px] lg:w-[440px] lg:h-[440px]"
+                    className="w-[min(78vw,310px)] h-[min(78vw,310px)] sm:w-[380px] sm:h-[380px] lg:w-[440px] lg:h-[440px]"
                     showOutline={true}
                     strokeDelay="900ms"
                     isHovered={isPaused}
@@ -751,87 +751,81 @@ export default function HeroSection() {
                     isHovered={isPaused}
                     gradientIdPrefix="octTightOuter"
                   />
+                </div>
 
-                  {/* Dish name pill + italic Cormorant subtitle + slide-change ember burst */}
-                  <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center">
-                    <div
-                      key={`burst-${activeSlide}`}
-                      className="pointer-events-none absolute -top-2 inset-x-0 h-8"
+                {/* Dish name pill + slide-change ember burst (z-30 ABOVE satellites so never clipped) */}
+                <div className="absolute bottom-2 sm:-bottom-5 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center w-[90%] sm:w-max">
+                  <div
+                    key={`burst-${activeSlide}`}
+                    className="pointer-events-none absolute -top-2 inset-x-0 h-8"
+                    aria-hidden="true"
+                  >
+                    {PILL_BURST_EMBERS.map((b, i) => (
+                      <span
+                        key={i}
+                        className="pill-ember-burst absolute top-2 h-1.5 w-1.5 rounded-full bg-[#E8C87A]"
+                        style={{
+                          left: b.left,
+                          boxShadow: '0 0 6px rgba(232,200,122,0.9)',
+                          '--burst-x': b.x,
+                          '--burst-y': b.y,
+                          '--burst-delay': b.delay,
+                        }}
+                      />
+                    ))}
+                  </div>
+                  <div
+                    key={`pill-${activeSlide}`}
+                    className="dish-pill-sweep relative flex items-center justify-center gap-2 sm:gap-2.5 px-3 sm:px-5 py-1.5 rounded-full bg-[#0A1128]/95 border border-[#C9A24B]/55 max-w-[90%] sm:max-w-none"
+                  >
+                    <span
+                      key={`star-l-${activeSlide}`}
+                      className="dish-star-spin text-[#C9A24B] text-[9px] sm:text-[10px] shrink-0"
                       aria-hidden="true"
                     >
-                      {PILL_BURST_EMBERS.map((b, i) => (
-                        <span
-                          key={i}
-                          className="pill-ember-burst absolute top-2 h-1.5 w-1.5 rounded-full bg-[#E8C87A]"
-                          style={{
-                            left: b.left,
-                            boxShadow: '0 0 6px rgba(232,200,122,0.9)',
-                            '--burst-x': b.x,
-                            '--burst-y': b.y,
-                            '--burst-delay': b.delay,
-                          }}
-                        />
-                      ))}
-                    </div>
-                    <div
-                      key={`pill-${activeSlide}`}
-                      className="dish-pill-sweep relative flex items-center gap-2.5 px-5 py-1.5 rounded-full bg-[#0A1128]/95 border border-[#C9A24B]/55 whitespace-nowrap"
-                    >
-                      <span
-                        key={`star-l-${activeSlide}`}
-                        className="dish-star-spin text-[#C9A24B] text-[10px]"
-                        aria-hidden="true"
-                      >
-                        ✦
-                      </span>
+                      ✦
+                    </span>
 
-                      <span className="relative inline-grid items-center justify-items-center overflow-hidden">
-                        {prevSlide !== null && prevSlide !== activeSlide && (
-                          <span
-                            key={`out-${prevSlide}-${activeSlide}`}
-                            className="col-start-1 row-start-1 font-cinzel text-[12px] sm:text-[14px] text-[#C9A24B] uppercase tracking-[0.2em] dish-name-out"
-                            aria-hidden="true"
-                          >
-                            {MAIN_SLIDES[prevSlide].name}
-                          </span>
-                        )}
+                    <span className="relative inline-grid items-center justify-items-center text-center">
+                      {prevSlide !== null && prevSlide !== activeSlide && (
                         <span
-                          key={`in-${activeSlide}`}
-                          className="col-start-1 row-start-1 font-cinzel text-[12px] sm:text-[14px] text-[#C9A24B] uppercase tracking-[0.2em] dish-name-in"
+                          key={`out-${prevSlide}-${activeSlide}`}
+                          className="col-start-1 row-start-1 font-cinzel text-[#C9A24B] uppercase tracking-[0.12em] sm:tracking-[0.2em] leading-snug dish-name-out"
+                          style={{ fontSize: 'clamp(12px, 3.8vw, 15px)' }}
+                          aria-hidden="true"
                         >
-                          {MAIN_SLIDES[activeSlide].name}
+                          {MAIN_SLIDES[prevSlide].name}
                         </span>
-                      </span>
-
+                      )}
                       <span
-                        key={`star-r-${activeSlide}`}
-                        className="dish-star-spin text-[#C9A24B] text-[10px]"
-                        aria-hidden="true"
+                        key={`in-${activeSlide}`}
+                        className="col-start-1 row-start-1 font-cinzel text-[#C9A24B] uppercase tracking-[0.12em] sm:tracking-[0.2em] leading-snug dish-name-in"
+                        style={{ fontSize: 'clamp(12px, 3.8vw, 15px)' }}
                       >
-                        ✦
+                        {MAIN_SLIDES[activeSlide].name}
                       </span>
-                    </div>
+                    </span>
 
-                    <p
-                      key={`sub-${activeSlide}`}
-                      className="mt-1.5 font-cormorant italic text-[14px] sm:text-[15px] text-[#F5E6C8]/80 tracking-[0.04em] whitespace-nowrap dish-subtitle-fade"
-                      style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
+                    <span
+                      key={`star-r-${activeSlide}`}
+                      className="dish-star-spin text-[#C9A24B] text-[9px] sm:text-[10px] shrink-0"
+                      aria-hidden="true"
                     >
-                      {MAIN_SLIDES[activeSlide].subtitle}
-                    </p>
+                      ✦
+                    </span>
                   </div>
                 </div>
 
-                {/* Bottom-right overlapping satellite octagon — IN FRONT (z-20) with soft drop shadow */}
+                {/* Bottom-right overlapping satellite octagon — kept inside mobile viewport */}
                 <div
-                  className="absolute -bottom-4 -right-4 sm:-bottom-6 sm:-right-8 z-20 sat-fall-right"
+                  className="absolute bottom-5 -right-4 sm:-bottom-6 sm:-right-8 z-20 sat-fall-right"
                   style={{ filter: 'drop-shadow(0 16px 28px rgba(5,9,22,0.88))' }}
                 >
                   <div className="sat-float-9s">
                     <OctagonFrame
                       slides={BOTTOM_RIGHT_SATELLITE_SLIDES}
                       activeIndex={satSlide % BOTTOM_RIGHT_SATELLITE_SLIDES.length}
-                      className="w-[96px] h-[96px] sm:w-[120px] sm:h-[120px] lg:w-[140px] lg:h-[140px]"
+                      className="w-[68px] h-[68px] sm:w-[120px] sm:h-[120px] lg:w-[140px] lg:h-[140px]"
                       strokeDelay="1250ms"
                       gradientIdPrefix="satBottomRight"
                       outlineClassName="sat-land-glow-right"

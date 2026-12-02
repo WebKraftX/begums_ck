@@ -20,10 +20,7 @@ export default function Footer() {
                 className="h-12 w-auto rounded-sm object-contain"
               />
             </Link>
-            <p
-              className="mt-2 text-[13px] font-medium uppercase tracking-[0.24em] text-[#C9A24B]"
-              style={{ fontFamily: '"Cinzel", Georgia, serif' }}
-            >
+            <p className="font-cursive-gold mt-2 pl-1 text-[26px] leading-snug">
               Authentic Hyderabadi Kitchen
             </p>
             <p className="mt-4 max-w-[65ch] text-[16px] font-normal leading-[1.8] text-[#F5E6C8]/85">
@@ -83,57 +80,59 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Contact & Hours */}
+          {/* Contact & Days */}
           <div className="lg:col-span-3">
             <h3
               className="mb-4 text-[13px] font-semibold uppercase tracking-[0.3em] text-[#C9A24B]"
               style={{ fontFamily: '"Cinzel", Georgia, serif' }}
             >
-              Contact &amp; Hours
+              Contact &amp; Days
             </h3>
-            <div className="space-y-4 text-[16px] font-normal text-[#F5E6C8]/85">
+            <div className="space-y-2.5 text-[14px] sm:text-[15px] font-normal text-[#F5E6C8]/85">
               <p>
-                <span className="block text-[13px] font-medium uppercase tracking-[0.2em] text-[#C9A24B]">
-                  Concierge Phone
+                <span className="block text-[11px] font-medium uppercase tracking-[0.14em] text-[#C9A24B]">
+                  Phone
                 </span>
                 <a href={`tel:${PHONE_DISPLAY.replace(/\s+/g, '')}`} className="hover:text-[#C9A24B]">
                   {PHONE_DISPLAY}
                 </a>
               </p>
               <p>
-                <span className="block text-[13px] font-medium uppercase tracking-[0.2em] text-[#C9A24B]">
-                  WhatsApp Reservations
+                <span className="block text-[11px] font-medium uppercase tracking-[0.14em] text-[#C9A24B]">
+                  WhatsApp
                 </span>
                 <a
-                  href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                  href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                    "Assalamu Alaikum Begum's Authentic Hyderabadi Kitchen, I would like to pre-order."
+                  )}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="underline decoration-[#C9A24B]/50 underline-offset-4 hover:text-[#C9A24B]"
                 >
-                  Message Royal Concierge
+                  Message us on WhatsApp
                 </a>
               </p>
               <p>
-                <span className="block text-[13px] font-medium uppercase tracking-[0.2em] text-[#C9A24B]">
-                  Dispatch Hours
+                <span className="block text-[11px] font-medium uppercase tracking-[0.14em] text-[#C9A24B]">
+                  Days
                 </span>
-                Wed – Sun · 11:30 AM – 10:30 PM
+                Cooked on order only
                 <br />
-                <span className="text-[14px] text-[#F5E6C8]/80">
-                  Reserve 24 hours in advance · Bangalore
+                <span className="text-[13px] text-[#F5E6C8]/75">
+                  Pre-order · 24 hours ahead
                 </span>
               </p>
             </div>
           </div>
         </div>
 
-        <GoldDivider className="my-8" />
+        <GoldDivider className="my-7" />
 
         <p
-          className="text-center text-[13px] font-medium uppercase tracking-[0.22em] text-[#F5E6C8]/70"
-          style={{ fontFamily: '"Cinzel", Georgia, serif' }}
+          className="text-center text-[12px] font-normal text-[#F5E6C8]/70"
+          style={{ fontFamily: "'Jost', sans-serif" }}
         >
-          © Begum&apos;s Authentic Hyderabadi Kitchen.
+          © Begum&apos;s Authentic Hyderabadi Kitchen
         </p>
       </div>
     </footer>
