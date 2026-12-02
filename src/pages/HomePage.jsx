@@ -239,7 +239,7 @@ export default function HomePage() {
             className="text-[32px] font-semibold text-[#F5E6C8] sm:text-[46px]"
             style={{ fontFamily: '"Cormorant Garamond", Georgia, serif' }}
           >
-            The Story of <span className="gold-heading-glow text-[#C9A24B]">Begum&apos;s</span>
+            The Story of <span className="text-gold-gradient inline-block">Begum&apos;s</span>
           </h2>
 
           <div className="my-4 flex items-center justify-center gap-4">
@@ -343,7 +343,7 @@ export default function HomePage() {
           {/* RIGHT: Narrative + Curator Card + Urdu Couplet Card */}
           <RevealBlock delay={100} className="space-y-5 lg:col-span-7">
             <h3
-              className="gold-heading-glow text-[34px] font-semibold italic text-[#C9A24B]"
+              className="text-gold-gradient inline-block text-[34px] font-semibold italic"
               style={{ fontFamily: '"Cormorant Garamond", Georgia, serif' }}
             >
               The Legacy of Shahi Aghaaz

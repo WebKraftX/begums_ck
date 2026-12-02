@@ -374,11 +374,12 @@ export default function GoogleReviewsCarousel() {
               </span>
               <span>{ratingCount.toFixed(1)}</span>
             </span>
-            <span className="font-cursive-gold text-[22px] leading-none sm:text-[24px]">
+            <span
+              className="text-[14px] font-medium tracking-[0.04em] text-[#C9A24B] sm:text-[15px]"
+              style={{ fontFamily: "'Jost', sans-serif" }}
+            >
               rated
             </span>
-            <GoogleGLogo size={18} />
-            <span className="h-4 w-px bg-white/15" aria-hidden="true" />
             <span
               className="text-[13px] font-normal text-[#F5E6C8]/80 sm:text-[14px]"
               style={{ fontFamily: "'Jost', sans-serif" }}

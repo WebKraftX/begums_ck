@@ -98,9 +98,9 @@ function ChapterHeader({ title, subtitle, count, note }) {
         {title}
       </h2>
 
-      {/* Subtitle Quote: italic Cormorant, 14px mobile / 20px desktop */}
+      {/* Subtitle Quote: italic Cormorant, 17px mobile / 22px desktop */}
       <p
-        className="font-cormorant menu-quote-drift mx-auto mt-2 max-w-[90%] sm:max-w-[65ch] text-[14px] italic text-[#C9A24B]/85 sm:text-[20px]"
+        className="font-cormorant menu-quote-drift mx-auto mt-2 max-w-[95%] sm:max-w-[65ch] text-[17px] italic text-[#C9A24B]/90 sm:text-[22px]"
         style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
       >
         &ldquo;{subtitle}&rdquo;

@@ -234,9 +234,9 @@ export default function MenuDishCard({ dish, colIndex = 0 }) {
         {/* Centered gold-outlined badge pill overlapping arch bottom edge — cursive gold */}
         {dish.badge && (
           <span
-            className="absolute -bottom-2.5 sm:-bottom-3 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#C9A24B]/80 bg-[#0A1128]/95 px-2.5 py-0.5 sm:px-3.5 shadow-[0_4px_12px_rgba(7,12,28,0.9)]"
+            className="absolute -bottom-2.5 sm:-bottom-3 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#C9A24B]/80 bg-[#0A1128]/95 px-3 py-0.5 sm:px-4 shadow-[0_4px_12px_rgba(7,12,28,0.9)]"
           >
-            <span className="font-cursive-gold text-[12px] sm:text-[16px] leading-none">
+            <span className="font-cursive-gold text-[15px] sm:text-[18px] leading-[1.15] pr-0.5">
               {dish.badge}
             </span>
           </span>
@@ -268,7 +268,7 @@ export default function MenuDishCard({ dish, colIndex = 0 }) {
 
       {/* Serves 6–8 note */}
       <p
-        className="font-cinzel mb-2 sm:mb-4 text-center text-[9.5px] sm:text-[12px] uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#C9A24B]/75"
+        className="font-cinzel mb-2 sm:mb-4 text-center text-[11px] sm:text-[13px] uppercase tracking-[0.1em] sm:tracking-[0.18em] text-[#C9A24B]/80"
         style={{ fontFamily: "'Cinzel', Georgia, serif" }}
       >
         Serves 6–8 guests

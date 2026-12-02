@@ -54,8 +54,6 @@ const PARAGRAPH_WORDS =
 
 const TRUST_CHIPS = ['100% Halal', 'Slow Dum', 'Pre-order Only']
 
-const BULK_TITLE_WORDS = 'BULK ORDERS · 10 TO 500 GUESTS'.split(' ')
-
 const FALLING_EMBERS = [
   { left: '4%', size: 2.5, dur: '6.2s', delay: '0s', sway: '16px' },
   { left: '10%', size: 3.5, dur: '10.5s', delay: '-3s', sway: '-14px' },
@@ -387,13 +385,13 @@ export default function HeroSection() {
             {/* Small gold intro line — fluid clamp(), clean wrap at ·, "Nizam's Era" in cursive gold */}
             <div className="mb-5">
               <p
-                className="font-cinzel flex flex-wrap items-baseline gap-x-2 text-[#C9A24B] uppercase tracking-[0.14em] sm:tracking-[0.28em]"
-                style={{ fontSize: 'clamp(11px, 2.5vw, 14px)' }}
+                className="font-cinzel flex flex-wrap items-baseline gap-x-2 text-[#C9A24B] uppercase tracking-[0.1em] sm:tracking-[0.22em]"
+                style={{ fontSize: 'clamp(13px, 3.3vw, 16px)' }}
                 aria-label={INTRO_TEXT}
               >
                 <span className="whitespace-nowrap">HYDERABAD ·</span>
                 <span className="whitespace-nowrap">SINCE THE</span>
-                <span className="font-cursive-gold inline-block whitespace-nowrap normal-case tracking-[0.04em] text-[1.45em] leading-[1.4] pt-1 pb-0.5">
+                <span className="font-cursive-gold inline-block whitespace-nowrap normal-case tracking-[0.04em] text-[1.65em] leading-[1.4] pt-1 pb-0.5">
                   Nizam&apos;s Era
                 </span>
               </p>
@@ -544,25 +542,13 @@ export default function HeroSection() {
                   </div>
 
                   <div className="flex-1 min-w-0">
-                    <p className="font-jost font-medium text-[17px] sm:text-[18px] leading-[1.35] text-[#F5E6C8]">
+                    <p
+                      className="font-cormorant font-semibold text-[20px] sm:text-[22px] leading-[1.25] text-[#F5E6C8]"
+                      style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
+                    >
                       Hosting a family daawat, wedding, or party?
                     </p>
-                    <p
-                      className="font-cinzel font-semibold text-[17px] sm:text-[20px] leading-[1.3] tracking-[0.12em] mt-1"
-                      style={{ fontFamily: "'Cinzel', Georgia, serif" }}
-                    >
-                      {BULK_TITLE_WORDS.map((word, idx) => (
-                        <span
-                          key={idx}
-                          className="hero-word-fade hero-callout-gold-shimmer"
-                          style={{ '--word-delay': `${1250 + idx * 55}ms` }}
-                        >
-                          {word}
-                          {idx < BULK_TITLE_WORDS.length - 1 ? '\u00A0' : ''}
-                        </span>
-                      ))}
-                    </p>
-                    <div className="mt-2 flex flex-wrap items-end justify-between gap-2">
+                    <div className="mt-1.5 flex flex-wrap items-end justify-between gap-2">
                       <p
                         className="font-cormorant italic text-[16px] leading-[1.3] text-[#F5E6C8]/70"
                         style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
