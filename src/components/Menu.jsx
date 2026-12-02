@@ -1,58 +1,44 @@
 import React, { useState, useMemo } from 'react';
-import { Crown, Sparkles, Flame, Utensils, Heart, Search, X } from 'lucide-react';
-import { CATEGORIES, BRAND_INFO } from '../data/products';
+import { Crown, Sparkles, Search, X } from 'lucide-react';
+import { MENU } from '../data/menuData';
 import ProductCard from './ProductCard';
 
-const categoryIconMap = {
-  Crown: <Crown size={16} />,
-  Sparkles: <Sparkles size={16} />,
-  Flame: <Flame size={16} />,
-  Utensils: <Utensils size={16} />,
-  Heart: <Heart size={16} />
-};
-
 export default function Menu({
-  products,
   cart,
   onAddToCart,
   onUpdateQuantity,
   onOpenDetails
 }) {
   const [activeCategory, setActiveCategory] = useState('all');
-  const [dietFilter, setDietFilter] = useState('all'); // 'all', 'veg', 'non-veg'
   const [searchQuery, setSearchQuery] = useState('');
 
-  // Filter products based on category, diet, and search query
-  const filteredProducts = useMemo(() => {
-    return products.filter((product) => {
-      // Category match
-      let categoryMatch = true;
-      if (activeCategory === 'sunday-specials') {
-        categoryMatch = product.isSundaySpecial === true;
-      } else if (activeCategory !== 'all') {
-        categoryMatch = product.category === activeCategory;
-      }
+  const filteredSections = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
 
-      // Diet match
-      let dietMatch = true;
-      if (dietFilter === 'veg') dietMatch = product.isVeg === true;
-      if (dietFilter === 'non-veg') dietMatch = product.isVeg === false;
+    return MENU.filter(
+      (section) => activeCategory === 'all' || section.id === activeCategory
+    )
+      .map((section) => {
+        const filteredGroups = section.groups
+          .map((group) => {
+            const items = group.items.filter((item) => {
+              if (!query) return true;
+              return (
+                item.name.toLowerCase().includes(query) ||
+                item.desc.toLowerCase().includes(query) ||
+                group.type.toLowerCase().includes(query) ||
+                section.label.toLowerCase().includes(query) ||
+                section.sub.toLowerCase().includes(query)
+              );
+            });
+            return { ...group, items };
+          })
+          .filter((group) => group.items.length > 0);
 
-      // Search match
-      const query = searchQuery.trim().toLowerCase();
-      let searchMatch = true;
-      if (query) {
-        const inName = product.name.toLowerCase().includes(query);
-        const inDesc = product.description.toLowerCase().includes(query);
-        const inIng = product.ingredients
-          ? product.ingredients.some((ing) => ing.toLowerCase().includes(query))
-          : false;
-        searchMatch = inName || inDesc || inIng;
-      }
-
-      return categoryMatch && dietMatch && searchMatch;
-    });
-  }, [products, activeCategory, dietFilter, searchQuery]);
+        return { ...section, groups: filteredGroups };
+      })
+      .filter((section) => section.groups.length > 0);
+  }, [activeCategory, searchQuery]);
 
   return (
     <section id="menu" className="begums-section begums-menu-section section-divider-bottom">
@@ -72,20 +58,19 @@ export default function Menu({
             <span className="divider-line" />
           </div>
           <p className="section-subtitle-compact">
-            Every dish is prepared using heirloom royal recipes from Hyderabad. Order generous kilogram
-            family portions for your home dastarkhwan, delivered steaming hot across Bangalore.
+            Every dish is prepared using heirloom royal recipes from Hyderabad. Reserve generous kilogram
+            handis for your home dastarkhwan, delivered steaming hot across Bangalore.
           </p>
         </div>
 
-        {/* Search & Dietary Filters Bar */}
+        {/* Search Bar */}
         <div className="royal-filter-controls">
-          {/* Search Box */}
           <div className="royal-search-wrapper">
             <Search size={18} className="search-icon" />
             <input
               type="text"
               className="royal-search-input"
-              placeholder="Search biryani, shami kebab, pepper chops, qubani..."
+              placeholder="Search biryani, palwa chosh, nihari, maragh, qubani..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               aria-label="Search dishes"
@@ -101,94 +86,121 @@ export default function Menu({
               </button>
             )}
           </div>
-
-          {/* Dietary Filter Pills */}
-          <div className="diet-filter-pills" role="radiogroup" aria-label="Dietary preferences">
-            <button
-              type="button"
-              className={`diet-pill ${dietFilter === 'all' ? 'pill-active' : ''}`}
-              onClick={() => setDietFilter('all')}
-            >
-              All Royal Dishes
-            </button>
-            <button
-              type="button"
-              className={`diet-pill pill-veg ${dietFilter === 'veg' ? 'pill-active' : ''}`}
-              onClick={() => setDietFilter('veg')}
-            >
-              <span className="veg-dot" /> Pure Veg
-            </button>
-            <button
-              type="button"
-              className={`diet-pill pill-nonveg ${dietFilter === 'non-veg' ? 'pill-active' : ''}`}
-              onClick={() => setDietFilter('non-veg')}
-            >
-              <span className="nonveg-dot" /> Non-Veg
-            </button>
-          </div>
         </div>
 
         {/* Category Navigation Tabs */}
         <div className="royal-category-nav" role="tablist">
-          {CATEGORIES.map((cat) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeCategory === 'all'}
+            className={`cat-tab-btn ${activeCategory === 'all' ? 'cat-active' : ''}`}
+            onClick={() => setActiveCategory('all')}
+          >
+            <span className="cat-icon-wrap">
+              <Crown size={15} />
+            </span>
+            <span className="cat-label">All Offerings</span>
+          </button>
+
+          {MENU.map((cat) => (
             <button
               key={cat.id}
+              type="button"
               role="tab"
               aria-selected={activeCategory === cat.id}
-              className={`cat-tab-btn ${activeCategory === cat.id ? 'cat-active' : ''} ${cat.isSpecial ? 'cat-special' : ''}`}
+              className={`cat-tab-btn ${activeCategory === cat.id ? 'cat-active' : ''}`}
               onClick={() => setActiveCategory(cat.id)}
             >
-              <span className="cat-icon-wrap">
-                {categoryIconMap[cat.icon] || <Sparkles size={16} />}
-              </span>
+              <span className="cat-arabic" dir="rtl" lang="ar">{cat.arabic}</span>
               <span className="cat-label">{cat.label}</span>
+              <span className="cat-sub">({cat.sub})</span>
             </button>
           ))}
         </div>
 
-        {/* Mehfil-E-Khaas Couplet Banner if active */}
-        {activeCategory === 'mehfil-e-khaas' && (
-          <div className="urdu-couplet-card mehfil-couplet-box">
-            <div className="urdu-couplet-text">
-              "Qubani ki meethas bhi adaah se mili,<br />
-              Har luqme mein mehfil ki nazaakat mili.<br />
-              Aakhir mein jo yeh meetha zubaan ko chhoo gaya,<br />
-              Toh daawat ko mukammal si ibaadat mili."
-            </div>
-            <div className="urdu-couplet-source">— Mehfil-E-Khaas</div>
-          </div>
-        )}
+        {/* Categorized Menu Sections & Groups */}
+        {filteredSections.length > 0 ? (
+          <div className="menu-sections-stack">
+            {filteredSections.map((section, sectionIdx) => (
+              <React.Fragment key={section.id}>
+                {sectionIdx > 0 && (
+                  <div className="gold-decorative-divider menu-section-gold-divider" aria-hidden="true">
+                    <span className="divider-line" />
+                    <span className="divider-emblem">❖</span>
+                    <span className="divider-line" />
+                  </div>
+                )}
 
-        {/* Products Grid */}
-        {filteredProducts.length > 0 ? (
-          <div className="royal-products-grid">
-            {filteredProducts.map((product) => {
-              const cartItem = cart.find((item) => item.id === product.id);
-              return (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  cartItem={cartItem}
-                  onAddToCart={onAddToCart}
-                  onUpdateQuantity={onUpdateQuantity}
-                  onOpenDetails={onOpenDetails}
-                />
-              );
-            })}
+                <div className="menu-category-section">
+                  {/* Large Amiri Arabic Word Above Heading + Section-Level Banner Image */}
+                  <div className="menu-section-header-block">
+                    <div className="menu-section-arabic-amiri" dir="rtl" lang="ar">
+                      {section.arabic}
+                    </div>
+
+                    <div className="menu-section-banner">
+                      <img
+                        src={section.bannerImage}
+                        alt={`${section.label} (${section.sub})`}
+                        className="menu-section-banner-img"
+                        loading="lazy"
+                      />
+                      <div className="menu-section-banner-overlay" />
+                      <div className="menu-section-banner-content">
+                        <h3 className="menu-category-heading font-royal">
+                          {section.label} <span className="menu-category-sub">({section.sub})</span>
+                        </h3>
+                        <p className="menu-category-tagline">{section.tagline}</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {section.groups.map((group) => (
+                    <div key={`${section.id}-${group.type}`} className="menu-group-block">
+                      <div className="menu-group-header">
+                        <h4 className="menu-group-title font-royal">{group.type}</h4>
+                        {group.comboNote && (
+                          <div className="menu-group-combo-note">
+                            <Sparkles size={13} className="text-gold" />
+                            <span>{group.comboNote}</span>
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="royal-products-grid">
+                        {group.items.map((product) => {
+                          const cartItem = cart.find((item) => item.id === product.id);
+                          return (
+                            <ProductCard
+                              key={product.id}
+                              product={product}
+                              cartItem={cartItem}
+                              onAddToCart={onAddToCart}
+                              onUpdateQuantity={onUpdateQuantity}
+                              onOpenDetails={onOpenDetails}
+                            />
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </React.Fragment>
+            ))}
           </div>
         ) : (
           <div className="royal-no-results">
             <Crown size={48} className="no-results-icon" />
             <h3 className="no-results-title font-royal">No Royal Delicacies Found</h3>
             <p className="no-results-desc">
-              We couldn't find any dishes matching "{searchQuery}". Try selecting "All Royal Dishes" or clearing the search.
+              We couldn't find any dishes matching "{searchQuery}". Try selecting "All Offerings" or clearing the search.
             </p>
             <button
               type="button"
               className="btn-gold"
               onClick={() => {
                 setActiveCategory('all');
-                setDietFilter('all');
                 setSearchQuery('');
               }}
             >

@@ -1,6 +1,6 @@
 import React from 'react';
-import { X, Star, Users, Flame, ShieldCheck, Plus, Minus, Crown, Check } from 'lucide-react';
-import { formatPrice, handleImageError } from '../utils/helpers';
+import { X, Star, Users, ShieldCheck, Plus, Minus, Crown, Check } from 'lucide-react';
+import { formatPrice } from '../utils/helpers';
 
 export default function ProductModal({
   product,
@@ -29,25 +29,40 @@ export default function ProductModal({
         </button>
 
         <div className="product-modal-grid">
-          <div className="modal-image-wrap">
-            <img
-              src={product.image}
-              alt={product.name}
-              className="modal-product-img"
-              onError={handleImageError}
-            />
-            <div className={`modal-diet-badge ${product.isVeg ? 'diet-veg' : 'diet-nonveg'}`}>
-              <span className="dot-inner" />
-              <span>{product.isVeg ? 'Vegetarian' : 'Non-Vegetarian'}</span>
+          {product.image && (
+            <div className="modal-image-wrap">
+              <img
+                src={product.image}
+                alt={product.name}
+                className="modal-product-img"
+              />
+              <div className={`modal-diet-badge ${product.isVeg ? 'diet-veg' : 'diet-nonveg'}`}>
+                <span className="dot-inner" />
+                <span>{product.isVeg ? 'Vegetarian' : 'Non-Vegetarian'}</span>
+              </div>
+              {product.badge && (
+                <span className="modal-badge-float">
+                  <Crown size={12} /> {product.badge}
+                </span>
+              )}
             </div>
-            {product.badge && (
-              <span className="modal-badge-float">
-                <Crown size={12} /> {product.badge}
-              </span>
-            )}
-          </div>
+          )}
 
           <div className="modal-info-col">
+            {!product.image && (
+              <div className="modal-badges-bar">
+                <div className={`modal-diet-badge ${product.isVeg ? 'diet-veg' : 'diet-nonveg'}`}>
+                  <span className="dot-inner" />
+                  <span>{product.isVeg ? 'Vegetarian' : 'Non-Vegetarian'}</span>
+                </div>
+                {product.badge && (
+                  <span className="modal-badge-float">
+                    <Crown size={12} /> {product.badge}
+                  </span>
+                )}
+              </div>
+            )}
+
             <div className="modal-meta-row">
               <span className="modal-serves-pill">
                 <Users size={14} className="text-gold" />
@@ -65,7 +80,7 @@ export default function ProductModal({
               <span className="modal-product-subtitle font-serif">{product.subtitle}</span>
             )}
 
-            <p className="modal-product-desc">{product.description}</p>
+            <p className="modal-product-desc">{product.desc || product.description}</p>
 
             {/* Ingredients */}
             {product.ingredients && product.ingredients.length > 0 && (

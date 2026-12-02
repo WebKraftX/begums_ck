@@ -27,7 +27,7 @@ export const BRAND_INFO = {
   },
   pillars: [
     { id: 'royal', label: 'ROYAL', desc: 'Preserving the culinary heritage of the Nawabs' },
-    { id: 'premium', label: 'PREMIUM', desc: 'Handpicked royal spices, saffron & purest ghee' },
+    { id: 'premium', label: 'PREMIUM', desc: 'Handpicked royal spices, saffron & aged basmati' },
     { id: 'traditional', label: 'TRADITIONAL', desc: 'Authentic slow-cooking on Dum in sealed handis' },
     { id: 'mehmaan', label: 'MEHMAAN', desc: 'Heirloom hospitality passed down generations' }
   ]
@@ -61,8 +61,7 @@ export const PRODUCTS = [
     isSundaySpecial: true,
     sundayHighlight: 'Pre-order for Sunday Dastarkhwan Handi',
     description: 'Slow-cooked tender mutton layers of fragrant basmati rice, saffron & royal spices.',
-    ingredients: ['Prime Tender Mutton', 'Aged Basmati Rice', 'Kashmiri Saffron', 'Shahi Garam Masala', 'Pure Desi Ghee', 'Fried Birista Onions'],
-    image: '/images/menu-mutton-biryani.jpg',
+    ingredients: ['Prime Tender Mutton', 'Aged Basmati Rice', 'Kashmiri Saffron', 'Shahi Garam Masala', 'Whole Potli Spices', 'Fried Birista Onions'],
     badge: 'Royal Signature'
   },
   {
@@ -83,8 +82,7 @@ export const PRODUCTS = [
     isSundaySpecial: true,
     sundayHighlight: 'Weekend Family Feast Handi',
     description: 'Juicy chicken, marinated in authentic spices & cooked on Dum to perfection.',
-    ingredients: ['Juicy Farm Chicken', 'Finest Aged Basmati', 'Hyderabadi Potli Masala', 'Mint & Coriander', 'Desi Ghee'],
-    image: '/images/chicken-biryani.jpg',
+    ingredients: ['Juicy Farm Chicken', 'Finest Aged Basmati', 'Hyderabadi Potli Masala', 'Mint & Coriander', 'Kashmiri Saffron'],
     badge: 'Popular'
   },
   {
@@ -105,7 +103,6 @@ export const PRODUCTS = [
     isSundaySpecial: false,
     description: 'A medley of fresh vegetables cooked with aromatic spices & topped with fragrant rice.',
     ingredients: ['Garden Fresh Vegetables', 'French Beans & Carrots', 'Green Peas', 'Aged Basmati', 'Saffron Infusion'],
-    image: '/images/menu-veg-biryani.jpg',
     badge: 'Shahi Veg'
   },
   {
@@ -126,8 +123,7 @@ export const PRODUCTS = [
     isSundaySpecial: true,
     sundayHighlight: 'Vegetarian Royal Handi',
     description: 'Soft cubes of paneer cooked with rich spices & layered with premium basmati rice.',
-    ingredients: ['Fresh Malai Paneer Cubes', 'Aged Basmati Rice', 'Saffron & Kewra Essence', 'Royal Mughlai Gravy', 'Pure Ghee'],
-    image: '/images/menu-paneer-biryani.jpg',
+    ingredients: ['Fresh Malai Paneer Cubes', 'Aged Basmati Rice', 'Saffron & Kewra Essence', 'Royal Mughlai Gravy', 'Roasted Cashews'],
     badge: 'Vegetarian Delight'
   },
   {
@@ -148,7 +144,6 @@ export const PRODUCTS = [
     isSundaySpecial: false,
     description: 'Baby potatoes simmered in royal spices & layered with fragrant rice.',
     ingredients: ['Tender Baby Potatoes', 'Hyderabadi Roasted Masala', 'Aged Long Grain Basmati', 'Caramelized Onions'],
-    image: '/images/menu-dum-aloo-biryani.jpg',
     badge: 'Traditional'
   },
 
@@ -172,7 +167,6 @@ export const PRODUCTS = [
     sundayHighlight: 'Sunday Party Platter',
     description: 'Succulent chicken marinated overnight with royal spices and grilled to perfection.',
     ingredients: ['Succulent Chicken Breast & Thigh', 'Secret Royal Nizami Spice Rub', 'Lemon & Mint Glaze', 'Charcoal Grilled'],
-    image: '/images/begums-chicken-kebab.jpg',
     badge: 'House Special'
   },
   {
@@ -193,7 +187,6 @@ export const PRODUCTS = [
     isSundaySpecial: false,
     description: 'Tender chicken tossed in aromatic peppers & bold Hyderabadi spices.',
     ingredients: ['Tender Chicken Pieces', 'Crushed Black Pepper', 'Green Chilies', 'Curry Leaves', 'Crisp Capsicum'],
-    image: '/images/menu-chilli-chicken.jpg',
     badge: 'Spicy Delight'
   },
   {
@@ -215,7 +208,6 @@ export const PRODUCTS = [
     sundayHighlight: 'Sunday Dastarkhwan Cut',
     description: 'Premium mutton chops infused with crushed black pepper, slow roasted.',
     ingredients: ['Prime Rib Mutton Chops', 'Freshly Milled Malabar Peppercorns', 'Ginger Garlic Infusion', 'Slow Fire Roasted'],
-    image: '/images/begums-pepper-chops.jpg',
     badge: 'Chef Signature'
   },
   {
@@ -236,8 +228,7 @@ export const PRODUCTS = [
     isSundaySpecial: true,
     sundayHighlight: 'Royal Sunday Favorite',
     description: 'A royal delicacy of minced mutton & lentils, blended with secret spices, shallow fried.',
-    ingredients: ['Finely Minced Boneless Mutton', 'Bengal Gram Lentils (Chana Dal)', 'Rare Royal Spices', 'Shallow Fried in Pure Ghee'],
-    image: '/images/begums-shami-kebab.jpg',
+    ingredients: ['Finely Minced Boneless Mutton', 'Bengal Gram Lentils (Chana Dal)', 'Rare Royal Spices', 'Slow-Seared to Perfection'],
     badge: 'Nizami Heirloom'
   },
   {
@@ -259,7 +250,6 @@ export const PRODUCTS = [
     sundayHighlight: 'Legendary Hyderabad Talaawa',
     description: 'Tender boneless mutton pan-fried with royal spices for a rich, caramelized flavour.',
     ingredients: ['Boneless Button Mutton Morsels', 'Stone-ground Coriander & Cumin', 'Green Chilies', 'Curry Leaves', 'Caramelized Onion Reduction'],
-    image: '/images/begums-talawa-gosh.jpg',
     badge: 'Cult Classic'
   },
 
@@ -283,7 +273,6 @@ export const PRODUCTS = [
     sundayHighlight: 'Complimentary on 2kg+ Biryani Pre-orders',
     description: 'Traditional spicy and nutty gravy made with roasted peanuts, sesame seeds, coconut, and simmered bhavnagri long peppers.',
     ingredients: ['Bhavnagri Peppers', 'Roasted Peanuts & White Sesame', 'Desiccated Coconut', 'Tamarind Pulp', 'Mustard Seeds & Curry Leaves'],
-    image: '/images/menu-mirchi-salan.jpg',
     badge: 'Essential Side'
   },
   {
@@ -305,7 +294,6 @@ export const PRODUCTS = [
     sundayHighlight: 'Freshly Churned for Sunday',
     description: 'Cool, creamy and refreshing yogurt chutney with herbs.',
     ingredients: ['Thick Cultured Curd', 'Finely Diced Shallots', 'Fresh Mint & Coriander', 'Roasted Cumin Powder', 'Black Salt'],
-    image: '/images/menu-dahi-chutney.jpg',
     badge: 'Cooling Classic'
   },
   {
@@ -326,7 +314,6 @@ export const PRODUCTS = [
     isSundaySpecial: false,
     description: 'Baby brinjals slow-cooked in a rich, aromatic masala.',
     ingredients: ['Tender Purple Baby Brinjals', 'Peanut & Sesame Masala Paste', 'Tamarind Juice', 'Nizami Spices', 'Curry Leaves Tempering'],
-    image: '/images/menu-baghara-baingan.jpg',
     badge: 'Royal Vegetarian'
   },
 
@@ -350,7 +337,6 @@ export const PRODUCTS = [
     sundayHighlight: 'Crown of the Sunday Daawat',
     description: 'A royal delicacy of luscious apricots slow-cooked in syrup.',
     ingredients: ['Sun-dried Apricots (Khubani)', 'Raw Sugar Syrup', 'Apricot Kernel Almonds', 'Rich Clotted Fresh Malai'],
-    image: '/images/begums-qubani-meetha.jpg',
     badge: 'Royal Heirloom'
   },
   {
@@ -372,7 +358,6 @@ export const PRODUCTS = [
     sundayHighlight: 'Handcrafted Saffron Pudding',
     description: 'Silky smooth rice pudding flavoured with saffron & rose.',
     ingredients: ['Stone-ground Basmati Rice', 'Full Cream Milk', 'Pure Kashmiri Saffron Strands', 'Cardamom & Rose Water', 'Silver Vark & Pistachio Slices'],
-    image: '/images/begums-zaafrani-firni.jpg',
     badge: 'Royal Favorite'
   }
 ];
@@ -396,7 +381,7 @@ export const ART_OF_DUM_PILLARS = [
   {
     step: '03',
     title: 'ROYAL INGREDIENTS',
-    description: 'Handpicked spices, saffron, dried fruits and the purest ghee.',
+    description: 'Handpicked spices, saffron, dried fruits and aged basmati.',
     icon: 'Sparkles',
     highlight: '100% authentic potli'
   },
@@ -417,7 +402,7 @@ export const SUNDAY_SPECIALS = [
     category: 'sunday-specials',
     tag: 'Sunday Dawn Special',
     desc: 'Tender goat trotters slow-simmered for 12 hours with whole spices, aromatics, and rich bone broth. Served with freshly baked tandoori taftoon roti.',
-    image: '/images/sunday-paya-photo.jpg',
+    image: '/images/mutton-nihari.jpg',
     basePrice: 280,
     options: [
       { id: 'single', name: 'Single Combo', desc: '1 Pc Paya With Soup + 1 Large Taftoon Roti', price: 280 },
@@ -433,7 +418,7 @@ export const SUNDAY_SPECIALS = [
     category: 'sunday-specials',
     tag: 'Nizami Breakfast',
     desc: 'Slow-cooked prime mutton shank in velvety, spiced marrow stew finished with cardamom, mace, and royal saffron. Served alongside crisp tandoori roti.',
-    image: '/images/sunday-nihari-photo.jpg',
+    image: '/images/mutton-nihari.jpg',
     basePrice: 349,
     options: [
       { id: 'nihari-combo', name: 'Nihari & Roti Combo', desc: 'Mutton Nihari Stew with Bone Marrow + Fresh Tandoori Roti', price: 349 }
@@ -444,8 +429,8 @@ export const SUNDAY_SPECIALS = [
     title: 'Hyderabadi Mutton Biryani',
     category: 'sunday-specials',
     tag: 'Charcoal Dum',
-    desc: 'Tender marinated prime mutton layered with aged basmati, pure desi ghee, and royal saffron, sealed with dough and slow-cooked over wood and charcoal embers.',
-    image: '/images/sunday-mutton-biryani-studio.jpg',
+    desc: 'Tender marinated prime mutton layered with aged basmati and royal saffron, sealed with dough and slow-cooked over wood and charcoal embers.',
+    image: '/images/mutton-biryani.jpg',
     basePrice: 249,
     options: [
       { id: 'mb-1pc', name: '1 Piece Feast', desc: '1 Succulent Mutton Piece + Saffron Basmati Rice', price: 249 },
@@ -459,7 +444,7 @@ export const SUNDAY_SPECIALS = [
     category: 'sunday-specials',
     tag: 'Family Table Classic',
     desc: 'Tender farm chicken marinated overnight in curd, mint, and royal spices, layered with aged basmati and golden fried birista onions on authentic Dum.',
-    image: '/images/sunday-chicken-biryani-studio.jpg',
+    image: '/images/chicken-biryani.jpg',
     basePrice: 199,
     options: [
       { id: 'cb-1pc', name: '1 Piece Feast', desc: '1 Juicy Chicken Cut + Saffron Basmati Rice', price: 199 },
@@ -474,7 +459,7 @@ export const SUNDAY_SPECIALS = [
     isDessert: true,
     tag: 'Royal Dessert',
     desc: 'Authentic Hyderabadi delicacy of slow-stewed dried apricots cooked to a luscious compote, finished with blanched almonds and fresh clotted cream.',
-    image: '/images/sunday-qubani-studio.jpg',
+    image: '/images/qubani-ka-meetha.jpg',
     basePrice: 150,
     options: [
       { id: 'single', name: 'Royal Serving', desc: 'Stewed Apricot Compote with Almond Slivers & Malai', price: 150 }
@@ -487,7 +472,7 @@ export const SUNDAY_SPECIALS = [
     isDessert: true,
     tag: 'Royal Dessert',
     desc: 'Traditional slow-cooked ground rice and creamy milk dessert infused with pure Kashmiri saffron threads, green cardamom, and toasted pistachios.',
-    image: '/images/sunday-zaafrani-studio.jpg',
+    image: '/images/zafrani-kheer.jpg',
     basePrice: 150,
     options: [
       { id: 'single', name: 'Royal Serving', desc: 'Kashmiri Saffron Rice Pudding with Pistachios', price: 150 }
@@ -514,30 +499,51 @@ export const BANGALORE_DELIVERY_HUBS = [
 export const ROYAL_REVIEWS = [
   {
     id: 'rev-1',
-    author: 'Syed Farhan Razvi',
-    locality: 'Frazer Town, Bangalore',
+    author: 'Mahan Singh Sekhon',
     rating: 5,
-    dish: 'Mutton Biryani (1kg Handi) & Shami Kebab',
-    text: "As someone born and raised in Hyderabad, I was sceptical about finding true Dum biryani in Bangalore. Begum's is the real deal. The meat fell apart, the saffron aroma hit the room the moment we cut the dough seal, and the Shami kebab has that melt-in-mouth texture.",
-    date: 'Last Sunday'
+    source: 'via Google',
+    headline: 'I felt like a nawab eating this.',
+    text: 'Nihari excellent, deeply nourishing, salan top-notch.',
   },
   {
     id: 'rev-2',
-    author: 'Ayesha & Kumail Qureshi',
-    locality: 'Indiranagar, Bangalore',
+    author: 'Santosh Kumar Dhanewar',
     rating: 5,
-    dish: 'Sunday Shahi Dastarkhwan Special',
-    text: 'We hosted 12 guests for Sunday lunch and ordered two 1kg handis of Mutton Biryani along with Button Talaawa Gosh and Qubani Ka Meetha. Every guest was blown away. Truly royal Nizami hospitality delivered at home!',
-    date: '2 weeks ago'
+    source: 'via Google',
+    headline: 'Freshly cooked to order — taste the care in every dish.',
+    text: 'Authentic homely Hyderabadi food.',
   },
   {
     id: 'rev-3',
-    author: 'Vikramaditya Rao',
-    locality: 'Koramangala, Bangalore',
+    author: 'Bipin Gajbhiye',
     rating: 5,
-    dish: 'Chicken Biryani & Mutton Pepper Chops',
-    text: 'The 1kg serving size is so refreshing compared to standard restaurant single-plates. 6 of us ate lavishly. The Pepper Chops have an incredible peppery punch and the Basmati rice grain length was remarkable.',
-    date: '3 days ago'
+    source: 'via Google',
+    headline: 'Homely and health conscious.',
+    text: 'Paya less spicy, less oily, nicely cooked.',
+  },
+  {
+    id: 'rev-4',
+    author: 'MD SC',
+    rating: 5,
+    source: 'via Google',
+    headline: 'Soft as butter — it just melts.',
+    text: 'Parcel delivered on time 14 km away, zara se hutke.',
+  },
+  {
+    id: 'rev-5',
+    author: 'Roopa R',
+    rating: 5,
+    source: 'via Google',
+    headline: 'Do not think — just order!',
+    text: 'Delicious biryani, hari mirch ka salan too yum.',
+  },
+  {
+    id: 'rev-6',
+    author: 'Biryani Guest',
+    rating: 5,
+    source: 'via Google',
+    headline: 'Just like proper home-style biryani.',
+    text: 'Not oily, balanced spices, tender meat.',
   }
 ];
 
@@ -551,8 +557,8 @@ export const WHY_CHOOSE_BEGUMS = [
   },
   {
     id: 'why-2',
-    title: 'Finest Aged Basmati & Pure Ghee',
-    description: 'We use exclusively 2-year aged slender basmati rice, handpicked royal spices, and purest desi ghee without artificial flavours.',
+    title: 'Finest Aged Basmati & Royal Spices',
+    description: 'We use exclusively 2-year aged slender basmati rice and handpicked royal spices without artificial flavours.',
     icon: 'Sparkles',
     tag: 'Pure Ingredients'
   },

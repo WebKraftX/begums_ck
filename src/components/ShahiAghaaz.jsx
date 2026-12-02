@@ -1,82 +1,60 @@
-import React, { useState } from 'react';
-import { Crown, Plus, Check, Utensils, MessageCircle } from 'lucide-react';
+import React from 'react';
+import { Crown, Plus, Check, MessageCircle } from 'lucide-react';
 
 const SHAHI_DISHES = [
   {
-    id: 'starter-chicken-kebab',
+    id: 'chicken-kebab',
     name: 'CHICKEN KEBAB',
     tag: 'House Special',
-    description: 'Succulent chicken marinated overnight with royal spices and grilled to perfection.',
-    price: 1400,
-    priceLabel: '₹1,400',
+    description: 'Overnight saffron-spice marinade, flame-grilled on charcoal.',
+    price: 1600,
+    priceLabel: '₹1,600',
     unit: '/kg',
     portion: 'Serves 8-10 pax',
     servesNote: '1 kg Platter • Serves 8-10 pax',
-    portionAlt: 'Also ₹690/pax',
-    image: '/images/begums-chicken-kebab.jpg',
+    portionAlt: 'Charcoal-grilled skewers',
+    image: '/images/chicken-kebab.jpg',
   },
   {
-    id: 'starter-chilli-chicken',
+    id: 'chilli-chicken-dry',
     name: 'CHILLI CHICKEN DRY',
     tag: 'Spicy Delight',
-    description: 'Tender chicken tossed in aromatic peppers & bold Hyderabadi spices.',
-    price: 1400,
-    priceLabel: '₹1,400',
+    description: 'Wok-tossed in bold Hyderabadi peppers & aromatic spices.',
+    price: 1600,
+    priceLabel: '₹1,600',
     unit: '/kg',
     portion: 'Serves 8-10 pax',
     servesNote: '1 kg Platter • Serves 8-10 pax',
     portionAlt: 'Special Wok-tossed',
-    image: '/images/shahi-chilli-chicken.jpg',
+    image: '/images/chilli-chicken-dry.jpg',
   },
   {
-    id: 'starter-pepper-chops',
-    name: 'MUTTON PEPPER CHOPS',
-    tag: 'Chef Signature',
-    description: 'Premium mutton chops infused with crushed black pepper, slow roasted.',
-    price: 2400,
-    priceLabel: '₹2,400',
+    id: 'pepper-mutton-chops',
+    name: 'PEPPER MUTTON CHOPS',
+    tag: "Chef's Crown",
+    description: 'Crushed black pepper & smoked spices, slow-roasted.',
+    price: 2900,
+    priceLabel: '₹2,900',
     unit: '/kg',
     portion: 'Serves 8-10 pax',
     servesNote: '1 kg Platter • Serves 8-10 pax',
-    portionAlt: 'Also ₹450/serve',
-    image: '/images/begums-pepper-chops.jpg',
+    portionAlt: 'Slow-roasted chops',
+    image: '/images/pepper-mutton-chops.jpg',
   },
   {
-    id: 'starter-shami-kebab',
-    name: 'MUTTON SHAMI KEBAB (BONELESS)',
+    id: 'boneless-palwa-chosh',
+    name: 'BONELESS PALWA CHOSH',
     tag: 'Nizami Heirloom',
-    description: 'A royal delicacy of minced mutton & lentils, blended with secret spices, shallow fried.',
-    price: 2800,
-    priceLabel: '₹2,800',
+    description: 'A rare Nizami heirloom — rich boneless mutton, the old royal way.',
+    price: 2900,
+    priceLabel: '₹2,900',
     unit: '/kg',
     portion: 'Serves 8-10 pax',
     servesNote: '1 kg Platter • Serves 8-10 pax',
-    portionAlt: 'Also ₹325/serve',
-    image: '/images/begums-shami-kebab.jpg',
+    portionAlt: 'Old royal recipe',
+    image: '/images/boneless-talawa-gosh.jpg',
   },
 ];
-
-function DishImage({ src, alt }) {
-  const [hasError, setHasError] = useState(false);
-
-  if (hasError) {
-    return (
-      <div className="shahi-image-placeholder" aria-label={alt}>
-        <Utensils size={28} className="placeholder-gold-icon" />
-      </div>
-    );
-  }
-
-  return (
-    <img
-      src={src}
-      alt={alt}
-      className="shahi-dish-img"
-      onError={() => setHasError(true)}
-      loading="lazy"
-    />
-  );
-}
 
 export default function ShahiAghaaz({ onAddToCart, cart = [] }) {
   const whatsappUrl = (dishName) =>
@@ -117,9 +95,14 @@ export default function ShahiAghaaz({ onAddToCart, cart = [] }) {
             const inCart = cart.find((item) => item.id === dish.id);
             return (
               <div key={dish.id} className="shahi-dish-card reveal">
-                {/* Left: AI-generated moody food image (rounded-xl, ~150px) */}
+                {/* Left: Royal Hyderabadi Food Photography */}
                 <div className="shahi-dish-image-wrapper">
-                  <DishImage src={dish.image} alt={dish.name} />
+                  <img
+                    src={dish.image}
+                    alt={dish.name}
+                    className="shahi-dish-img"
+                    loading="lazy"
+                  />
                   <span className="shahi-dish-tag">{dish.tag}</span>
                 </div>
 

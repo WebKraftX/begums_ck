@@ -2563,9 +2563,9 @@ section > *,
 /* Small Gold Diamond Icon that sparkles once in card corner on entrance */
 .card-corner-sparkle {
   position: absolute;
-  top: 10px;
-  right: 12px;
-  font-size: 13px;
+  top: 7px;
+  right: 9px;
+  font-size: 11px;
   color: #D4AF37;
   opacity: 0;
   transform: scale(0.2) rotate(0deg);
@@ -2612,7 +2612,8 @@ section > *,
 .menu-card-media {
   position: relative;
   width: 100%;
-  height: 192px; /* h-48 */
+  aspect-ratio: 4 / 5;
+  height: auto;
   max-width: 100%;
   border-radius: 12px; /* rounded-xl */
   overflow: hidden;
@@ -2628,7 +2629,8 @@ section > *,
 }
 
 .menu-card.menu-card-dessert .menu-card-media {
-  height: 192px;
+  aspect-ratio: 4 / 5;
+  height: auto;
 }
 
 .menu-card-img {
@@ -2714,6 +2716,282 @@ section > *,
   border-radius: var(--radius-sm);
   z-index: 2;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* Section Banner + Large Amiri Arabic Word + Gold Divider */
+.menu-section-header-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.menu-section-arabic-amiri {
+  font-family: 'Amiri', Georgia, serif;
+  font-size: clamp(2.4rem, 5vw, 3.3rem);
+  font-weight: 700;
+  color: var(--color-bright-gold);
+  text-align: center;
+  line-height: 1.25;
+  text-shadow: 0 2px 16px rgba(212, 169, 78, 0.3);
+}
+
+.menu-section-banner {
+  position: relative;
+  height: 165px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 169, 78, 0.3);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 640px) {
+  .menu-section-banner {
+    height: 135px;
+  }
+}
+
+.menu-section-banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.menu-section-banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(95deg, rgba(10, 17, 40, 0.94) 0%, rgba(10, 17, 40, 0.76) 58%, rgba(10, 17, 40, 0.42) 100%);
+}
+
+.menu-section-banner-content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 18px 26px;
+}
+
+.menu-section-gold-divider {
+  margin: 6px auto;
+  max-width: 280px;
+}
+
+/* Card Quote Badge, Serves, Price, kg Selector & Reserve CTA */
+.card-quote-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 4px 0 6px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: rgba(212, 169, 78, 0.12);
+  border: 1px solid rgba(212, 169, 78, 0.32);
+  color: var(--color-bright-gold);
+  font-size: 0.72rem;
+  font-style: italic;
+  line-height: 1.3;
+}
+
+.card-serves-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.74rem;
+  color: var(--color-antique-gold);
+  margin-bottom: 10px;
+}
+
+.card-price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  margin-bottom: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(212, 169, 78, 0.16);
+}
+
+.card-selected-total {
+  font-size: 0.74rem;
+  color: var(--color-warm-cream);
+}
+
+.card-selected-total strong {
+  color: var(--color-bright-gold);
+}
+
+.card-kg-selector {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.kg-pill-btn {
+  padding: 5px 4px;
+  border-radius: 6px;
+  border: 1px solid rgba(212, 169, 78, 0.25);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--color-warm-cream);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.kg-pill-btn:hover {
+  border-color: var(--color-bright-gold);
+  color: var(--color-bright-gold);
+}
+
+.kg-pill-btn.active {
+  background: var(--color-bright-gold);
+  border-color: var(--color-bright-gold);
+  color: #07132F;
+  box-shadow: 0 2px 10px rgba(212, 169, 78, 0.3);
+}
+
+.card-extra-note {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+  margin-bottom: 10px;
+  line-height: 1.3;
+  transition: color 0.2s ease;
+}
+
+.card-extra-note.is-unlocked {
+  color: var(--color-bright-gold);
+  font-weight: 600;
+}
+
+.btn-reserve-handi {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 9px 14px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #d4a94e 0%, #f5d07e 50%, #c59738 100%);
+  color: #07132F;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 14px rgba(212, 169, 78, 0.25);
+}
+
+.btn-reserve-handi:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(212, 169, 78, 0.4);
+}
+
+/* Categorized Menu Sections & Groups */
+.cat-arabic {
+  font-size: 1rem;
+  color: var(--color-bright-gold);
+  line-height: 1;
+}
+
+.cat-sub {
+  font-size: 0.75rem;
+  opacity: 0.75;
+}
+
+.menu-sections-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 42px;
+}
+
+.menu-category-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.menu-category-banner {
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(212, 169, 78, 0.22);
+  border-left: 3px solid var(--color-bright-gold);
+}
+
+.menu-category-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.menu-category-arabic {
+  font-size: 1.75rem;
+  color: var(--color-bright-gold);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.menu-category-heading {
+  font-size: 1.25rem;
+  color: var(--color-white);
+  margin-bottom: 2px;
+}
+
+.menu-category-sub {
+  font-size: 0.9rem;
+  color: var(--color-antique-gold);
+  font-weight: 400;
+}
+
+.menu-category-tagline {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.menu-group-block {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.menu-group-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(212, 169, 78, 0.16);
+}
+
+.menu-group-title {
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-bright-gold);
+}
+
+.menu-group-combo-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background: rgba(212, 169, 78, 0.12);
+  border: 1px solid rgba(212, 169, 78, 0.35);
+  color: var(--color-warm-cream);
+  font-size: 0.78rem;
+  font-weight: 500;
 }
 
 /* Small Gold ✦ Ornament Centered Between Image and Name */
@@ -4327,12 +4605,60 @@ section > *,
     grid-template-columns: repeat(2, 1fr);
     gap: 20px;
   }
-  .reviews-cards-grid > :nth-child(3) {
-    grid-column: span 2;
-    max-width: 560px;
-    margin: 0 auto;
-    width: 100%;
-  }
+}
+
+.review-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.review-google-source {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--color-antique-gold);
+  background: rgba(212, 169, 78, 0.1);
+  border: 1px solid rgba(212, 169, 78, 0.25);
+  padding: 2px 8px;
+  border-radius: 9999px;
+}
+
+.review-headline-quote {
+  font-size: 1.02rem;
+  color: var(--color-white);
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+.review-detail-note {
+  font-size: 0.84rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.reviews-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.reviews-google-btn,
+.reviews-maps-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
 }
 
 @media (min-width: 1024px) {
@@ -5407,7 +5733,7 @@ section > *,
   position: relative;
   border-radius: var(--radius-sm);
   overflow: hidden;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4 / 5;
 }
 
 .modal-product-img {
@@ -5415,6 +5741,15 @@ section > *,
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+.modal-badges-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-right: 34px;
 }
 
 .modal-diet-badge {
@@ -5425,9 +5760,32 @@ section > *,
   border-radius: var(--radius-sm);
   padding: 3px 8px;
   font-size: 0.725rem;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 5px;
+}
+
+.modal-diet-badge .dot-inner {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.modal-badge-float {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(10, 17, 40, 0.9);
+  border: 1px solid rgba(212, 169, 78, 0.45);
+  color: var(--color-bright-gold);
+  border-radius: var(--radius-sm);
+  padding: 3px 8px;
+  font-size: 0.725rem;
+  font-weight: 600;
 }
 
 .modal-diet-badge.diet-veg {
@@ -6974,15 +7332,15 @@ html, body, #root, .begums-app-wrapper, main#main-content {
     box-sizing: border-box !important;
   }
 
-  /* IMAGE SHAPE RULE: Wide banner food images (16:10 aspect ratio), keeps desktop banner look */
+  /* IMAGE SHAPE RULE: 4:5 portrait cards on mobile matching 3:4 photography */
   .menu-card-media,
   .sunday-media,
   .shahi-dish-image-wrapper {
-    aspect-ratio: 16 / 10 !important;
+    aspect-ratio: 4 / 5 !important;
     width: 100% !important;
     height: auto !important;
-    min-height: 94px !important;
-    max-height: 115px !important;
+    min-height: 130px !important;
+    max-height: 190px !important;
     border-radius: 10px !important;
     overflow: hidden !important;
     position: relative !important;
@@ -6991,7 +7349,7 @@ html, body, #root, .begums-app-wrapper, main#main-content {
 
   .menu-card.menu-card-dessert .menu-card-media,
   .sunday-media.sunday-media-dessert {
-    aspect-ratio: 16 / 10 !important;
+    aspect-ratio: 4 / 5 !important;
     height: auto !important;
   }
 

@@ -9,7 +9,7 @@ import {
   Check
 } from 'lucide-react';
 import { SUNDAY_SPECIALS, BRAND_INFO } from '../data/products';
-import { formatPrice, handleImageError } from '../utils/helpers';
+import { formatPrice } from '../utils/helpers';
 
 export default function SundaySpecials({ cart = [], onAddToCart }) {
   // Track selected portion option per dish (keyed by dish id)
@@ -105,16 +105,17 @@ export default function SundaySpecials({ cart = [], onAddToCart }) {
                 style={{ animationDelay: `${index * 80}ms` }}
               >
                 {/* Compact, Controlled Image Container */}
-                <div className={`sunday-media ${dish.isDessert ? 'sunday-media-dessert' : ''}`}>
-                  <img
-                    src={dish.image}
-                    alt={dish.title}
-                    className="sunday-img"
-                    onError={handleImageError}
-                    loading="lazy"
-                  />
-                  {dish.tag && <span className="sunday-tag">{dish.tag}</span>}
-                </div>
+                {dish.image && (
+                  <div className={`sunday-media ${dish.isDessert ? 'sunday-media-dessert' : ''}`}>
+                    <img
+                      src={dish.image}
+                      alt={dish.title}
+                      className="sunday-img"
+                      loading="lazy"
+                    />
+                    {dish.tag && <span className="sunday-tag">{dish.tag}</span>}
+                  </div>
+                )}
 
                 {/* Card Content with Clean Layout */}
                 <div className="sunday-content">

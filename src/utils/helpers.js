@@ -7,11 +7,3 @@ export const formatPrice = (price) => {
     maximumFractionDigits: 0,
   }).format(price);
 };
-
-export const FALLBACK_FOOD_IMAGE = '/images/begums-dum-biryani.jpg';
-
-export const handleImageError = (e) => {
-  if (e.target.src !== FALLBACK_FOOD_IMAGE && !e.target.src.includes('begums-dum-biryani.jpg')) {
-    e.target.src = FALLBACK_FOOD_IMAGE;
-  }
-};

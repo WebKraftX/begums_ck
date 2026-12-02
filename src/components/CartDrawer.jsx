@@ -12,7 +12,7 @@ import {
   ShieldCheck,
   Check
 } from 'lucide-react';
-import { formatPrice, handleImageError } from '../utils/helpers';
+import { formatPrice } from '../utils/helpers';
 
 const FREE_DELIVERY_THRESHOLD = 1400; // 1 kg handi threshold
 
@@ -127,13 +127,13 @@ export default function CartDrawer({
             <div className="cart-items-list">
               {cart.map((item) => (
                 <div key={item.id} className="cart-item-row">
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    className="cart-item-thumb"
-                    onError={handleImageError}
-                  />
-
+                  {item.image && (
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      className="cart-item-thumb"
+                    />
+                  )}
                   <div className="cart-item-details">
                     <div className="item-name-top">
                       <h4 className="item-title font-royal">{item.name}</h4>

@@ -1,166 +1,245 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { ShoppingBag, Menu as MenuIcon, X, Sparkles, Phone } from 'lucide-react';
-import { formatPrice } from '../utils/helpers';
+import React, { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Menu as MenuIcon, X } from 'lucide-react';
+import RoyalCrown from './RoyalCrown';
 
-export default function Navbar({
-  cartItemsCount = 0,
-  cartSubtotal = 0,
-  onOpenCart
-}) {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isCartBouncing, setIsCartBouncing] = useState(false);
+const NAV_ITEMS = [
+  { to: '/', label: 'Home' },
+  { to: '/menu', label: 'Menu' },
+  { to: '/legacy', label: 'Our Legacy' },
+  { to: '/contact', label: 'Contact' },
+];
 
-  const prevCountRef = useRef(cartItemsCount);
-  const prevSubtotalRef = useRef(cartSubtotal);
+const NAV_SPARKLES = [
+  { left: '9%', top: '26%', size: 2, dur: '3.4s', delay: '0s' },
+  { left: '22%', top: '68%', size: 2.5, dur: '4.1s', delay: '1.1s' },
+  { left: '36%', top: '34%', size: 2, dur: '3.8s', delay: '0.5s' },
+  { left: '51%', top: '62%', size: 2.5, dur: '4.4s', delay: '1.8s' },
+  { left: '64%', top: '28%', size: 2, dur: '3.6s', delay: '0.9s' },
+  { left: '78%', top: '70%', size: 2.5, dur: '4.2s', delay: '2.2s' },
+  { left: '91%', top: '36%', size: 2, dur: '3.9s', delay: '1.4s' },
+];
 
-  // Quick bounce animation when count or price updates
+export default function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const location = useLocation();
+
   useEffect(() => {
-    if (prevCountRef.current !== cartItemsCount || prevSubtotalRef.current !== cartSubtotal) {
-      setIsCartBouncing(true);
-      prevCountRef.current = cartItemsCount;
-      prevSubtotalRef.current = cartSubtotal;
-      const timer = setTimeout(() => setIsCartBouncing(false), 420);
-      return () => clearTimeout(timer);
-    }
-  }, [cartItemsCount, cartSubtotal]);
+    setMobileOpen(false);
+  }, [location.pathname]);
 
-  // Track scroll position to shift from transparent to darker with subtle shadow
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 50);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const navLinks = [
-    { label: 'Our Heritage', href: '#heritage' },
-    { label: 'Shahi Aghaaz', href: '#shahi-aghaaz' },
-    { label: 'Signature Menu', href: '#menu' },
-    { label: 'Sunday Specials', href: '#sunday-specials', isSpecial: true },
-    { label: "Why Begum's", href: '#why-us' },
-    { label: 'Catering', href: '#catering' },
-    { label: 'Reviews', href: '#reviews' },
-    { label: 'Contact', href: '#contact' },
-  ];
-
-  const handleLinkClick = (e, href) => {
-    e.preventDefault();
-    setMobileMenuOpen(false);
-    const targetElement = document.querySelector(href);
-    if (targetElement) {
-      targetElement.scrollIntoView({ behavior: 'smooth' });
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
     }
-  };
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileOpen]);
 
   return (
-    <header className={`begums-navbar ${isScrolled ? 'navbar-scrolled' : ''}`}>
-      <div className="container navbar-container">
-        {/* Left: Brand Logo */}
-        <a
-          href="#hero"
-          className="navbar-brand-link"
-          onClick={(e) => handleLinkClick(e, '#hero')}
-          aria-label="Begum's Authentic Hyderabadi Kitchen Home"
-        >
-          <img
-            src="/images/begums-logo.png"
-            alt="Begum's Authentic Hyderabadi Kitchen"
-            className="navbar-logo-img"
-          />
-        </a>
-
-        {/* Center: Desktop Navigation Links */}
-        <nav className="navbar-nav-desktop" aria-label="Main Navigation">
-          <ul className="nav-links-row">
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  className={`nav-link-anchor ${link.isSpecial ? 'nav-link-special' : ''}`}
-                  onClick={(e) => handleLinkClick(e, link.href)}
-                >
-                  {link.isSpecial && <Sparkles size={13} className="special-sparkle-icon" />}
-                  <span>{link.label}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        {/* Right: Cart Button with Pop Bounce, Pulsing Order Now Button, & Mobile Hamburger */}
-        <div className="navbar-actions-group">
-          {/* Cart Pill with Pop Bounce on Price/Count Update */}
-          <button
-            type="button"
-            className={`navbar-cart-pill ${isCartBouncing ? 'cart-pill-pop' : ''}`}
-            onClick={onOpenCart}
-            aria-label={`Open Cart with ${cartItemsCount} items, total ${formatPrice(cartSubtotal)}`}
-          >
-            <div className="cart-icon-wrap">
-              <ShoppingBag size={17} />
-              {cartItemsCount > 0 && (
-                <span className="cart-counter-bubble">{cartItemsCount}</span>
-              )}
-            </div>
-            <span className="cart-amount-text">{formatPrice(cartSubtotal)}</span>
-          </button>
-
-          {/* Primary Gold Order Now Button with Subtle Glow Pulse & Hover Lift */}
-          <button
-            type="button"
-            className="btn-gold nav-order-btn"
-            onClick={(e) => handleLinkClick(e, '#menu')}
-          >
-            Order Now
-          </button>
-
-          {/* Mobile Hamburger Button */}
-          <button
-            type="button"
-            className="navbar-mobile-toggle"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle navigation menu"
-          >
-            {mobileMenuOpen ? <X size={22} /> : <MenuIcon size={22} />}
-          </button>
-        </div>
+    <div className="sticky top-0 z-50 w-full">
+      {/* Embossed Antique-Gold Pre-Order Announcement Strip (~40px) with woven texture & flanking crowns */}
+      <div
+        className="relative flex min-h-[40px] items-center justify-center overflow-hidden border-y border-[#6B4B14] px-3 py-2 text-center text-[12px] font-semibold uppercase tracking-[0.26em] text-[#F5E6C8]"
+        style={{
+          fontFamily: "'Cinzel', Georgia, serif",
+          background:
+            'linear-gradient(90deg, #3D2A0C 0%, #7C5A1E 30%, #A88032 50%, #7C5A1E 70%, #3D2A0C 100%)',
+          textShadow: '0 1px 3px rgba(7, 12, 28, 0.9)',
+        }}
+      >
+        {/* Woven gujri gold pattern texture */}
+        <div
+          className="announcement-woven-tex pointer-events-none absolute inset-0"
+          aria-hidden="true"
+        />
+        {/* Slow 6s diagonal light sweep across the embossed gold band */}
+        <div
+          className="top-bar-shine-6s pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-[#F5E6C8]/70 to-transparent"
+          aria-hidden="true"
+        />
+        <span className="relative z-10 hidden items-center justify-center gap-3 sm:inline-flex">
+          <RoyalCrown size={15} className="top-diamond-twinkle-a text-[#F5E6C8]" />
+          <span>By Pre-order Only · Reserve 24 Hours Ahead</span>
+          <RoyalCrown size={15} className="top-diamond-twinkle-b text-[#F5E6C8]" />
+        </span>
+        <span className="relative z-10 inline-flex items-center justify-center gap-2.5 sm:hidden">
+          <RoyalCrown size={14} className="top-diamond-twinkle-a text-[#F5E6C8]" />
+          <span>Pre-order · 24 Hours Ahead</span>
+          <RoyalCrown size={14} className="top-diamond-twinkle-b text-[#F5E6C8]" />
+        </span>
       </div>
 
-      {/* Smooth Drop-Down Mobile Drawer */}
-      <div className={`navbar-mobile-drawer ${mobileMenuOpen ? 'drawer-open' : ''}`}>
-        <ul className="mobile-nav-list">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className={`mobile-nav-link ${link.isSpecial ? 'mobile-special' : ''}`}
-                onClick={(e) => handleLinkClick(e, link.href)}
-              >
-                <span>{link.label}</span>
-                {link.isSpecial && <Sparkles size={14} className="text-gold" />}
-              </a>
-            </li>
+      {/* Rich Deep Navy Gradient Navbar + 4% Gold Jali Texture + Sprinkled Particles */}
+      <header
+        className={`relative overflow-hidden transition-all duration-300 ${scrolled
+          ? 'py-3 backdrop-blur-xl shadow-[0_6px_28px_rgba(7,12,28,0.8)]'
+          : 'py-4 backdrop-blur-md'
+          }`}
+        style={{
+          background: scrolled
+            ? 'linear-gradient(180deg, rgba(16,26,58,0.97) 0%, rgba(7,12,28,0.99) 100%)'
+            : 'linear-gradient(180deg, rgba(18,28,64,0.90) 0%, rgba(7,12,28,0.96) 100%)',
+        }}
+      >
+        {/* 4% Gold Jali Texture */}
+        <div
+          className="nav-jali-4 pointer-events-none absolute inset-0 z-0"
+          aria-hidden="true"
+        />
+
+        {/* Light sprinkle of twinkling particles along the nav/top edge */}
+        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+          {NAV_SPARKLES.map((sp, i) => (
+            <span
+              key={i}
+              className="oct-star-twinkle absolute rounded-full bg-[#E8C87A]/70"
+              style={{
+                left: sp.left,
+                top: sp.top,
+                width: `${sp.size}px`,
+                height: `${sp.size}px`,
+                boxShadow: '0 0 6px rgba(232,200,122,0.7)',
+                '--twinkle-dur': sp.dur,
+                '--twinkle-delay': sp.delay,
+              }}
+            />
           ))}
-        </ul>
+        </div>
 
-        <div className="mobile-drawer-bottom">
+        <div className="relative z-10 mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-8">
+          {/* Brand Left: Logo with subtle 6s breathing gold halo */}
+          <Link
+            to="/"
+            className="relative flex items-center"
+            aria-label="Begum's Authentic Hyderabadi Kitchen Home"
+          >
+            <span
+              className="logo-glow-breathe-6s pointer-events-none absolute -inset-3 rounded-full blur-xl"
+              style={{
+                background: 'radial-gradient(circle, #C9A24B 0%, transparent 70%)',
+              }}
+              aria-hidden="true"
+            />
+            <img
+              src="/images/begums-logo.png"
+              alt="Begum's Authentic Hyderabadi Kitchen"
+              className="relative h-10 w-auto object-contain sm:h-12"
+            />
+          </Link>
+
+          {/* Desktop Links Right (15px) — hover drops a small crown above the word */}
+          <nav className="hidden items-center gap-8 md:flex" aria-label="Primary Navigation">
+            {NAV_ITEMS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === '/'}
+                className={({ isActive }) =>
+                  `group/nav relative pt-2 pb-2.5 text-[15px] font-semibold uppercase tracking-[0.24em] transition-colors duration-[250ms] ${isActive
+                    ? 'text-[#C9A24B]'
+                    : 'text-[#F5E6C8]/85 hover:text-[#C9A24B]'
+                  }`
+                }
+                style={{ fontFamily: "'Cinzel', Georgia, serif" }}
+              >
+                {({ isActive }) => (
+                  <>
+                    {/* Small crown dropping in above word on hover (200ms bounce) */}
+                    <span
+                      className="pointer-events-none absolute -top-1.5 left-1/2 -translate-x-1/2 -translate-y-2 opacity-0 transition-all duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/nav:translate-y-0 group-hover/nav:opacity-100"
+                      aria-hidden="true"
+                    >
+                      <RoyalCrown size={11} className="text-[#C9A24B]" />
+                    </span>
+                    <span>{item.label}</span>
+                    {isActive && (
+                      <span
+                        className="absolute bottom-0 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[#C9A24B]"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </>
+                )}
+              </NavLink>
+            ))}
+          </nav>
+
+          {/* Mobile Hamburger */}
           <button
             type="button"
-            className="btn-gold btn-block"
-            onClick={(e) => handleLinkClick(e, '#menu')}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[#C9A24B]/40 text-[#C9A24B] md:hidden"
+            onClick={() => setMobileOpen(true)}
+            aria-label="Open navigation menu"
           >
-            Order Now
+            <MenuIcon size={20} />
           </button>
-          <a
-            href="tel:+919845012345"
-            className="mobile-call-link"
-          >
-            <Phone size={14} /> +91 98450 12345 (Concierge)
-          </a>
         </div>
-      </div>
-    </header>
+
+        {/* Ornamental repeating Mughal railing motif line (4px, gold 35%) */}
+        <div
+          className="nav-mughal-railing pointer-events-none absolute inset-x-0 bottom-0"
+          aria-hidden="true"
+        />
+      </header>
+
+      {/* Mobile Full-Screen Navy Overlay */}
+      {mobileOpen && (
+        <div
+          className="fixed inset-0 z-[60] flex flex-col bg-[#0A1128]/98 px-6 py-8 backdrop-blur-xl md:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile Navigation"
+        >
+          <div className="flex items-center justify-between border-b border-[#C9A24B]/25 pb-4">
+            <span className="font-display-gold text-xl">Begum&apos;s</span>
+            <button
+              type="button"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[#C9A24B]/40 text-[#C9A24B]"
+              onClick={() => setMobileOpen(false)}
+              aria-label="Close navigation menu"
+            >
+              <X size={20} />
+            </button>
+          </div>
+
+          <nav className="flex flex-1 flex-col items-center justify-center gap-8">
+            {NAV_ITEMS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === '/'}
+                onClick={() => setMobileOpen(false)}
+                className={({ isActive }) =>
+                  `text-4xl font-semibold transition-colors ${isActive ? 'text-[#C9A24B]' : 'text-[#F5E6C8]'
+                  }`
+                }
+                style={{ fontFamily: '"Cormorant Garamond", Georgia, serif' }}
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
+
+          <p
+            className="text-center text-xs uppercase tracking-[0.25em] text-[#C9A24B]/80"
+            style={{ fontFamily: '"Cinzel", Georgia, serif' }}
+          >
+            100% Halal · Slow Dum · Pre-Order Only
+          </p>
+        </div>
+      )}
+    </div>
   );
 }

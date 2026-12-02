@@ -1,43 +1,42 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowRight, MessageCircle, Crown, ShieldCheck, Sparkles } from 'lucide-react';
-import { handleImageError } from '../utils/helpers';
 
 const HERO_DISHES = [
   {
-    id: 'mutton-biryani',
-    title: 'Shahi Mutton Dum Biryani',
-    portion: '1 kg Handi • Serves 5–6 pax',
-    price: '₹2,800',
+    id: 'mutton-dum-biryani',
+    title: 'Mutton Dum Biryani',
+    portion: '1 kg Handi • Includes Raita, Salan & Kheer',
+    price: '₹2,700',
     tag: 'Royal Signature',
     image: '/images/mutton-biryani.jpg',
-    alt: "Begum's Royal Mutton Dum Biryani slow cooked in hammered copper handi"
+    alt: "Begum's Royal Mutton Dum Biryani in hammered copper deg with saffron strands"
   },
   {
-    id: 'chicken-biryani',
-    title: 'Shahi Chicken Dum Biryani',
-    portion: '1 kg Handi • Serves 5–6 pax',
-    price: '₹1,400',
-    tag: 'Family Favourite',
+    id: 'chicken-dum-biryani',
+    title: 'Chicken Dum Biryani',
+    portion: '1 kg Handi • Includes Raita, Salan & Kheer',
+    price: '₹1,200',
+    tag: 'Feast Favourite',
     image: '/images/chicken-biryani.jpg',
-    alt: "Begum's Chicken Dum Biryani with caramelized onions and saffron rice"
+    alt: "Begum's Chicken Dum Biryani with saffron rice layers, raita and mirchi salan"
   },
   {
-    id: 'pepper-chops',
-    title: 'Mutton Pepper Chops',
+    id: 'pepper-mutton-chops',
+    title: 'Pepper Mutton Chops',
     portion: '1 kg Platter • Serves 8–10 pax',
-    price: '₹2,400',
-    tag: 'Chef Signature',
-    image: '/images/begums-pepper-chops.jpg',
-    alt: 'Mutton Pepper Chops roasted to perfection with Malabar peppercorns'
+    price: '₹2,900',
+    tag: "Chef's Crown",
+    image: '/images/pepper-mutton-chops.jpg',
+    alt: 'Crusted black-pepper mutton chops on antique brass rack'
   },
   {
     id: 'mutton-nihari',
-    title: 'Hyderabadi Mutton Nihari',
-    portion: 'Tender Marrow Stew + Taftoon Roti',
-    price: '₹349',
-    tag: 'Nizami Breakfast',
+    title: 'Mutton Nihari',
+    portion: '1 kg Handi • Overnight Marrow Stew',
+    price: '₹3,500',
+    tag: 'Royal Signature',
     image: '/images/mutton-nihari.jpg',
-    alt: 'Velvety Mutton Nihari shank stew with ginger juliennes and lemon'
+    alt: 'Slow-simmered Hyderabadi Mutton Nihari in ornate copper handi'
   }
 ];
 
@@ -48,7 +47,6 @@ export default function Hero({ onExploreMenu }) {
 
   const whatsappUrl = "https://wa.me/919845012345?text=Hello%20Begum's%20Kitchen,%20I%20would%20like%20to%20order%20for%20a%20Royal%20Dastarkhwan";
 
-  // Preload all hero images so transitions are instant & buttery
   useEffect(() => {
     HERO_DISHES.forEach((dish) => {
       const img = new Image();
@@ -56,14 +54,12 @@ export default function Hero({ onExploreMenu }) {
     });
   }, []);
 
-  // Safe slide transition preserving previous index for smooth crossfade
   const goToSlide = (nextIndex) => {
     if (nextIndex === activeIndex) return;
     setPrevIndex(activeIndex);
     setActiveIndex(nextIndex);
   };
 
-  // Auto-slide every 4 seconds, pause on hover
   useEffect(() => {
     if (isPaused) return;
     const interval = setInterval(() => {
@@ -78,7 +74,6 @@ export default function Hero({ onExploreMenu }) {
 
   return (
     <section id="hero" className="begums-hero-section mughal-watermark-bg section-divider-bottom">
-      {/* Blurred Radial Glows: Warm Gold (8-10% opacity) behind Hero */}
       <div className="radial-glow glow-gold-hero-primary blur-3xl" aria-hidden="true" />
       <div className="radial-glow glow-gold-hero-secondary blur-3xl" aria-hidden="true" />
 
@@ -91,27 +86,23 @@ export default function Hero({ onExploreMenu }) {
               <span>Bangalore's Royal Cloud Kitchen</span>
             </div>
 
-            {/* Clean rise-in entrance under 1s; Luxury gold shimmer + soft glow on 'of Hyderabad' */}
             <h1 className="hero-headline hero-heading-entrance">
               <span className="hero-heading-white">Royal Flavours</span>
               <br />
               <span className="hero-gold-shimmer-wrap">
                 <span className="hero-gold-shimmer-text">of Hyderabad</span>
-                {/* 3 tiny twinkling gold sparkles */}
                 <span className="gold-sparkle sparkle-top" aria-hidden="true">✦</span>
                 <span className="gold-sparkle sparkle-mid" aria-hidden="true">✦</span>
                 <span className="gold-sparkle sparkle-bot" aria-hidden="true">✦</span>
               </span>
             </h1>
 
-            {/* Mobile-only thin gold divider ornament */}
             <div className="gold-decorative-divider hero-mobile-divider" aria-hidden="true">
               <span className="divider-line" />
               <span className="divider-emblem">❖</span>
               <span className="divider-line" />
             </div>
 
-            {/* Mobile-only subtle floating gold diamond particles */}
             <span className="hero-mobile-particle hero-mobile-particle-1" aria-hidden="true">✦</span>
             <span className="hero-mobile-particle hero-mobile-particle-2" aria-hidden="true">✦</span>
             <span className="hero-mobile-particle hero-mobile-particle-3" aria-hidden="true">✦</span>
@@ -148,7 +139,6 @@ export default function Hero({ onExploreMenu }) {
               </a>
             </div>
 
-            {/* Trust Chips Below */}
             <div className="hero-highlights hero-highlights-fade">
               <div className="highlight-item">
                 <span className="highlight-dot" />
@@ -172,7 +162,6 @@ export default function Hero({ onExploreMenu }) {
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
             >
-              {/* Arch-Top Mughal Frame with Simultaneous 650ms Crossfade */}
               <div className="hero-arch-frame">
                 {HERO_DISHES.map((dish, idx) => {
                   const isActive = idx === activeIndex;
@@ -187,7 +176,6 @@ export default function Hero({ onExploreMenu }) {
                         src={dish.image}
                         alt={dish.alt}
                         className="hero-carousel-img"
-                        onError={handleImageError}
                         loading="eager"
                       />
                       <div className="hero-slide-overlay" />
@@ -195,7 +183,6 @@ export default function Hero({ onExploreMenu }) {
                   );
                 })}
 
-                {/* Chef Signature Badge: Gentle continuous 3s pulse glow */}
                 <div className="hero-arch-top-badge chef-signature-pulse">
                   <Sparkles size={13} className="text-gold" />
                   <span key={`tag-${activeDish.id}`} className="dish-sync-text">
@@ -203,7 +190,6 @@ export default function Hero({ onExploreMenu }) {
                   </span>
                 </div>
 
-                {/* Gold Dot Indicators (Active = wider gold pill, clickable) */}
                 <div className="hero-carousel-dots" role="tablist" aria-label="Hero carousel navigation">
                   {HERO_DISHES.map((dish, idx) => {
                     const isActive = idx === activeIndex;
@@ -222,7 +208,6 @@ export default function Hero({ onExploreMenu }) {
                 </div>
               </div>
 
-              {/* Floating Glassmorphism Price/Dish Badge Card: Synced with slide, positioned cleanly with NO overlap */}
               <div
                 className="hero-floating-badge hero-floating-badge-spring"
                 onMouseEnter={() => setIsPaused(true)}

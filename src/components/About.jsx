@@ -1,6 +1,5 @@
 import React from 'react';
 import { Crown, Sparkles } from 'lucide-react';
-import { handleImageError } from '../utils/helpers';
 
 export default function About() {
   return (
@@ -66,9 +65,9 @@ export default function About() {
           </div>
         </div>
 
-        {/* 2-Column Responsive Layout: 3-Image Collage on LEFT, Narrative on RIGHT */}
+        {/* 2-Column Responsive Layout: Heritage Architectural Frame on LEFT, Narrative on RIGHT */}
         <div className="heritage-story-grid">
-          {/* LEFT: 3-Image Collage with Floating Gold Sparkles & Ken Burns Loop */}
+          {/* LEFT: Charminar Architectural Frame with Floating Gold Sparkles & Ken Burns Loop */}
           <div className="heritage-collage-pane reveal">
             <div className="heritage-collage-wrapper">
               {/* Floating Gold ✦ Sparkles with Gentle Bob Animation */}
@@ -83,7 +82,6 @@ export default function About() {
                   src="/images/charminar-dusk.jpg"
                   alt="Historic Charminar in Hyderabad at dusk with warm golden lantern illuminations"
                   className="collage-main-img ken-burns-loop"
-                  onError={handleImageError}
                   loading="lazy"
                 />
                 <div className="collage-vignette-overlay" />
@@ -93,30 +91,16 @@ export default function About() {
                 </div>
               </div>
 
-              {/* SMALL IMAGE 1: Royal Dum Biryani Handi Steam close-up (overlapping bottom-left, -3deg) */}
+              {/* SMALL IMAGE: Royal Candlelit Banquet Dastarkhwan */}
               <div className="collage-thumb-bottom-left">
                 <img
-                  src="/images/biryani-handi-steam.jpg"
-                  alt="Authentic Royal Hyderabadi Dum Biryani handi close-up with aromatic steam"
+                  src="/images/banquet-legacy.jpg"
+                  alt="Royal Hyderabadi candlelit dastarkhwan banquet with copper handis and brass lanterns"
                   className="collage-thumb-img ken-burns-loop"
-                  onError={handleImageError}
                   loading="lazy"
                 />
                 <div className="thumb-vignette-overlay" />
-                <span className="thumb-badge-tag">Shahi Dum Biryani</span>
-              </div>
-
-              {/* SMALL IMAGE 2: Chef's hands serving dum biryani / kebabs on brass plate (overlapping top-right, 3deg) */}
-              <div className="collage-thumb-top-right">
-                <img
-                  src="/images/chef-serving-kebabs.jpg"
-                  alt="Royal chef hands serving shahi seekh and shami kebabs on vintage brass platter"
-                  className="collage-thumb-img ken-burns-loop"
-                  onError={handleImageError}
-                  loading="lazy"
-                />
-                <div className="thumb-vignette-overlay" />
-                <span className="thumb-badge-tag">Heirloom Kebabs</span>
+                <span className="thumb-badge-tag">Royal Dastarkhwan</span>
               </div>
             </div>
           </div>
