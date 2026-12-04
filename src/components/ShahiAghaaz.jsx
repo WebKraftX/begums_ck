@@ -41,19 +41,6 @@ const SHAHI_DISHES = [
     portionAlt: 'Slow-roasted chops',
     image: '/images/pepper-mutton-chops.jpg',
   },
-  {
-    id: 'boneless-palwa-chosh',
-    name: 'BONELESS PALWA CHOSH',
-    tag: 'Nizami Heirloom',
-    description: 'A rare Nizami heirloom — rich boneless mutton, the old royal way.',
-    price: 2900,
-    priceLabel: '₹2,900',
-    unit: '/kg',
-    portion: 'Serves 8-10 pax',
-    servesNote: '1 kg Platter • Serves 8-10 pax',
-    portionAlt: 'Old royal recipe',
-    image: '/images/boneless-talawa-gosh.jpg',
-  },
 ];
 
 export default function ShahiAghaaz({ onAddToCart, cart = [] }) {

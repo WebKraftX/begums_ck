@@ -70,7 +70,7 @@ export default function Menu({
             <input
               type="text"
               className="royal-search-input"
-              placeholder="Search biryani, palwa chosh, nihari, maragh, qubani..."
+              placeholder="Search biryani, nihari, maragh, qubani..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               aria-label="Search dishes"

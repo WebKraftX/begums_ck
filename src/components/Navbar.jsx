@@ -65,20 +65,15 @@ export default function Navbar() {
           className="announcement-woven-tex pointer-events-none absolute inset-0"
           aria-hidden="true"
         />
-        {/* Slow 6s diagonal light sweep across the embossed gold band */}
-        <div
-          className="top-bar-shine-6s pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-[#F5E6C8]/70 to-transparent"
-          aria-hidden="true"
-        />
         <span className="relative z-10 hidden items-center justify-center gap-3 whitespace-nowrap sm:inline-flex">
-          <RoyalCrown size={15} className="top-diamond-twinkle-a text-[#F5E6C8]" />
+          <RoyalCrown size={15} className="text-[#F5E6C8]" />
           <span>By Pre-order Only · Reserve 24 Hours Ahead</span>
-          <RoyalCrown size={15} className="top-diamond-twinkle-b text-[#F5E6C8]" />
+          <RoyalCrown size={15} className="text-[#F5E6C8]" />
         </span>
         <span className="relative z-10 inline-flex items-center justify-center gap-2 whitespace-nowrap sm:hidden">
-          <RoyalCrown size={12} className="top-diamond-twinkle-a text-[#F5E6C8]" />
+          <RoyalCrown size={12} className="text-[#F5E6C8]" />
           <span>Pre-order · 24 Hrs Ahead</span>
-          <RoyalCrown size={12} className="top-diamond-twinkle-b text-[#F5E6C8]" />
+          <RoyalCrown size={12} className="text-[#F5E6C8]" />
         </span>
       </div>
 
@@ -100,39 +95,13 @@ export default function Navbar() {
           aria-hidden="true"
         />
 
-        {/* Light sprinkle of twinkling particles along the nav/top edge */}
-        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
-          {NAV_SPARKLES.map((sp, i) => (
-            <span
-              key={i}
-              className="oct-star-twinkle absolute rounded-full bg-[#E8C87A]/70"
-              style={{
-                left: sp.left,
-                top: sp.top,
-                width: `${sp.size}px`,
-                height: `${sp.size}px`,
-                boxShadow: '0 0 6px rgba(232,200,122,0.7)',
-                '--twinkle-dur': sp.dur,
-                '--twinkle-delay': sp.delay,
-              }}
-            />
-          ))}
-        </div>
-
         <div className="relative z-10 mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-8">
-          {/* Brand Left: Logo with subtle 6s breathing gold halo */}
+          {/* Brand Left: Logo */}
           <Link
             to="/"
             className="relative flex items-center"
             aria-label="Begum's Authentic Hyderabadi Kitchen Home"
           >
-            <span
-              className="logo-glow-breathe-6s pointer-events-none absolute -inset-3 rounded-full blur-xl"
-              style={{
-                background: 'radial-gradient(circle, #C9A24B 0%, transparent 70%)',
-              }}
-              aria-hidden="true"
-            />
             <img
               src="/images/begums-logo.png"
               alt="Begum's Authentic Hyderabadi Kitchen"

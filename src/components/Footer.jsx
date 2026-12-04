@@ -41,7 +41,7 @@ export default function Footer() {
               className="mb-4 text-[13px] font-semibold uppercase tracking-[0.3em] text-[#C9A24B]"
               style={{ fontFamily: '"Cinzel", Georgia, serif' }}
             >
-              Royal Menu Summary
+              Begum&apos;s Menu Summary
             </h3>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               <div>

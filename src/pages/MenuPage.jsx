@@ -1,18 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Phone } from 'lucide-react';
 import { CHAPTER_MENU, WHATSAPP_NUMBER } from '../data/menuData';
 import MenuDishCard from '../components/MenuDishCard';
 import RoyalCrown from '../components/RoyalCrown';
 
-const MENU_DUST_PARTICLES = [
-  { left: '10%', top: '22%', dur: '14s', delay: '0s' },
-  { left: '28%', top: '58%', dur: '17s', delay: '2.5s' },
-  { left: '47%', top: '32%', dur: '16s', delay: '1.2s' },
-  { left: '66%', top: '68%', dur: '15s', delay: '3.1s' },
-  { left: '82%', top: '38%', dur: '18s', delay: '0.8s' },
-  { left: '90%', top: '76%', dur: '15.5s', delay: '3.8s' },
-];
-
-function ChapterHeader({ title, subtitle, count, note }) {
+function BulkOrderStrip({ waUrl }) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
 
@@ -29,68 +22,90 @@ function ChapterHeader({ title, subtitle, count, note }) {
           observer.disconnect();
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.1 }
     );
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
   return (
-    <div ref={ref} className={`relative mb-9 py-4 text-center ${visible ? 'is-visible' : ''}`}>
-      {/* Soft gold radial glow behind category header (opacity ~6%, breathing 6s loop) */}
-      <div
-        className="menu-header-glow-6s pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[230px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl"
-        style={{
-          background: 'radial-gradient(circle, rgba(201,162,75,0.9) 0%, transparent 70%)',
-        }}
-        aria-hidden="true"
-      />
+    <section
+      ref={ref}
+      aria-label="Bulk and Party Orders"
+      className={`menu-bulk-strip menu-bulk-reveal relative z-10 w-full ${
+        visible ? 'is-visible' : ''
+      }`}
+    >
+      {/* One-time subtle gold shimmer along the top border */}
+      <span className="menu-bulk-border-shimmer" aria-hidden="true" />
 
-      {/* Top Ornamental Gold Divider (~50% width) with palace-engraving curved flourishes */}
-      <div
-        className="mx-auto mb-5 flex w-full max-w-[540px] items-center justify-center gap-3 px-4"
-        aria-hidden="true"
-      >
-        <span className="ornament-line-left h-px flex-1 bg-gradient-to-r from-transparent via-[#C9A24B]/55 to-[#C9A24B]/90" />
-        <svg viewBox="0 0 36 16" className="h-4 w-9 shrink-0 text-[#C9A24B]/80" fill="none">
-          <path
-            d="M34 8 C 24 8, 18 2, 2 4"
-            stroke="currentColor"
-            strokeWidth="1"
-            strokeLinecap="round"
-          />
-          <path
-            d="M34 8 C 24 8, 18 14, 2 12"
-            stroke="currentColor"
-            strokeWidth="0.7"
-            strokeOpacity="0.55"
-            strokeLinecap="round"
-          />
-        </svg>
-        <span className="text-base text-[#C9A24B]">
-          <RoyalCrown size={18} hoverTilt={true} className="crown-drop-enter" />
-        </span>
-        <svg viewBox="0 0 36 16" className="h-4 w-9 shrink-0 text-[#C9A24B]/80" fill="none">
-          <path
-            d="M2 8 C 12 8, 18 2, 34 4"
-            stroke="currentColor"
-            strokeWidth="1"
-            strokeLinecap="round"
-          />
-          <path
-            d="M2 8 C 12 8, 18 14, 34 12"
-            stroke="currentColor"
-            strokeWidth="0.7"
-            strokeOpacity="0.55"
-            strokeLinecap="round"
-          />
-        </svg>
-        <span className="ornament-line-right h-px flex-1 bg-gradient-to-l from-transparent via-[#C9A24B]/55 to-[#C9A24B]/90" />
+      <div className="relative z-10 mx-auto flex max-w-[1320px] flex-col items-start justify-between gap-4 px-4 py-4 sm:px-6 sm:py-5 lg:flex-row lg:items-center lg:gap-8">
+        {/* Left: Crown + Heading + Subtitle */}
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-2.5">
+            <RoyalCrown size={18} className="shrink-0 text-[#D4A94A]" glow={false} />
+            <h3
+              className="font-cormorant text-[22px] sm:text-[26px] font-semibold leading-tight text-[#E8C87A]"
+              style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
+            >
+              Your Celebrations Made Royal
+            </h3>
+          </div>
+          <p
+            className="mt-1 text-[13.5px] sm:text-[14.5px] font-light leading-[1.5] text-[#EAD9C2]/85"
+            style={{ fontFamily: "'Jost', sans-serif" }}
+          >
+            Family gatherings, birthdays, festivals, weddings or office parties — order by the handi and let Begum&apos;s take care of your entire feast.
+          </p>
+        </div>
+
+        {/* Right: CTA + WhatsApp/Call + Trust Line */}
+        <div className="flex w-full shrink-0 flex-col items-start gap-2 lg:w-auto lg:items-end">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Link
+              to="/contact"
+              className="menu-bulk-cta-glow font-cinzel inline-flex items-center justify-center rounded-[6px] border border-[#D4A94A]/80 bg-[#0A1128]/55 px-4 py-2 text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.14em] text-[#E8C87A] transition-all duration-300 hover:-translate-y-[1px] hover:border-[#E8C87A] hover:bg-[#D4A94A] hover:text-[#0B0E17]"
+              style={{ fontFamily: "'Cinzel', Georgia, serif" }}
+            >
+              Plan Your Bulk Order
+            </Link>
+            <a
+              href={waUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-cinzel inline-flex items-center justify-center rounded-[6px] border border-[#C9A24B]/35 px-3 py-2 text-[11px] font-medium uppercase tracking-[0.12em] text-[#EAD9C2]/90 transition-colors duration-300 hover:border-[#C9A24B] hover:text-[#E8C87A]"
+              style={{ fontFamily: "'Cinzel', Georgia, serif" }}
+            >
+              WhatsApp
+            </a>
+            <a
+              href="tel:+919916578655"
+              className="inline-flex items-center gap-1.5 rounded-[6px] border border-[#C9A24B]/35 px-3 py-2 text-[11px] font-medium uppercase tracking-[0.12em] text-[#EAD9C2]/90 transition-colors duration-300 hover:border-[#C9A24B] hover:text-[#E8C87A]"
+              style={{ fontFamily: "'Cinzel', Georgia, serif" }}
+              aria-label="Call Begum's for bulk orders"
+            >
+              <Phone size={12} className="text-[#D4A94A]" aria-hidden="true" />
+              <span>Call</span>
+            </a>
+          </div>
+          <p
+            className="text-[11px] sm:text-[12px] font-normal tracking-[0.04em] text-[#C9A24B]/85"
+            style={{ fontFamily: "'Jost', sans-serif" }}
+          >
+            Serves 10–500 guests · pre-order · Cooked fresh in small batches
+          </p>
+        </div>
       </div>
+    </section>
+  );
+}
 
+function ChapterHeader({ title, subtitle, count, note }) {
+  return (
+    <div className="relative mb-9 py-4 text-center">
       {/* Category Name (Great Vibes cursive gold, fluid clamp) */}
       <h2
-        className="font-cursive-gold menu-chapter-title-rise inline-block leading-[1.25] pr-1"
+        className="font-cursive-gold inline-block leading-[1.25] pr-1"
         style={{
           fontSize: 'clamp(32px, 5.5vw, 64px)',
         }}
@@ -98,9 +113,12 @@ function ChapterHeader({ title, subtitle, count, note }) {
         {title}
       </h2>
 
-      {/* Subtitle Quote: italic Cormorant, 17px mobile / 22px desktop */}
+      {/* Thin single gold divider */}
+      <div className="divider" aria-hidden="true" />
+
+      {/* Subtitle Quote: italic Cormorant, rose-cream */}
       <p
-        className="font-cormorant menu-quote-drift mx-auto mt-2 max-w-[95%] sm:max-w-[65ch] text-[17px] italic text-[#C9A24B]/90 sm:text-[22px]"
+        className="font-cormorant quote mx-auto mt-2 max-w-[95%] sm:max-w-[65ch] text-[17px] italic sm:text-[22px]"
         style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
       >
         &ldquo;{subtitle}&rdquo;
@@ -109,38 +127,22 @@ function ChapterHeader({ title, subtitle, count, note }) {
       {/* Optional Section Combo Note */}
       {note && (
         <p
-          className={`font-cinzel mx-auto mt-3.5 inline-block rounded-sm border border-[#C9A24B]/35 bg-[#0A1128]/80 px-4 py-1.5 text-[12px] font-medium tracking-[0.16em] text-[#C9A24B] transition-opacity duration-500 delay-300 ${visible ? 'opacity-100' : 'opacity-0'
-            }`}
+          className="font-cinzel mx-auto mt-3.5 inline-block rounded-sm border border-[#C9A24B]/35 bg-[#162242] px-4 py-1.5 text-[12px] font-medium tracking-[0.16em] text-[#C9A24B]"
           style={{ fontFamily: "'Cinzel', Georgia, serif" }}
         >
           {note}
         </p>
       )}
 
-      {/* Small gold line + "N DISHES" flanked by ✦ — hidden on mobile to keep compact */}
-      <div
-        className={`mt-4 hidden sm:flex flex-col items-center gap-2 transition-opacity duration-500 delay-500 ${visible ? 'opacity-100' : 'opacity-0'
-          }`}
+      {/* Dish count */}
+      <p
+        className="font-cinzel mt-3 hidden sm:inline-flex items-center gap-2.5 text-[13px] font-medium uppercase tracking-[0.3em] text-[#C9A24B]"
+        style={{ fontFamily: "'Cinzel', Georgia, serif" }}
       >
-        <span
-          className="h-px w-20 bg-gradient-to-r from-transparent via-[#C9A24B]/65 to-transparent"
-          aria-hidden="true"
-        />
-        <p
-          className="font-cinzel inline-flex items-center gap-2.5 text-[13px] font-medium uppercase tracking-[0.3em] text-[#C9A24B]"
-          style={{ fontFamily: "'Cinzel', Georgia, serif" }}
-        >
-          <span className="text-[12px] text-[#C9A24B]/75" aria-hidden="true">
-            ✦
-          </span>
-          <span>
-            {count} {count === 1 ? 'DISH' : 'DISHES'}
-          </span>
-          <span className="text-[12px] text-[#C9A24B]/75" aria-hidden="true">
-            ✦
-          </span>
-        </p>
-      </div>
+        <span>
+          {count} {count === 1 ? 'DISH' : 'DISHES'}
+        </span>
+      </p>
     </div>
   );
 }
@@ -209,58 +211,14 @@ export default function MenuPage() {
   )}`;
 
   return (
-    <div
-      className="relative z-10 min-h-screen overflow-x-clip"
-      style={{
-        background: 'radial-gradient(ellipse at 50% 0%, #0d1530 0%, #050814 75%)',
-      }}
-    >
-      {/* Layer 1: Faint Mughal jali / interlocking octagon-star lattice (4.5% opacity) */}
-      <div
-        className="menu-jali-pattern pointer-events-none fixed inset-0 z-0"
-        aria-hidden="true"
-      />
-
-      {/* Layer 2: Soft gold radial glows (4% opacity) drifting slowly (30s) */}
-      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-        <div
-          className="menu-glow-drift-30s absolute -top-24 left-1/4 h-[520px] w-[520px] rounded-full blur-3xl"
-          style={{
-            background: 'radial-gradient(circle, rgba(201,162,75,0.04) 0%, transparent 70%)',
-          }}
-        />
-        <div
-          className="menu-glow-drift-30s absolute top-1/2 right-1/5 h-[480px] w-[480px] rounded-full blur-3xl"
-          style={{
-            animationDelay: '-14s',
-            background: 'radial-gradient(circle, rgba(201,162,75,0.04) 0%, transparent 70%)',
-          }}
-        />
-      </div>
-
-      {/* Layer 3: 6 dimmer 2px gold dust particles drifting upward */}
-      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-        {MENU_DUST_PARTICLES.map((p, idx) => (
-          <span
-            key={idx}
-            className="menu-dust-particle absolute h-[2px] w-[2px] rounded-full bg-[#E8C87A]/70"
-            style={{
-              left: p.left,
-              top: p.top,
-              '--dust-dur': p.dur,
-              '--dust-delay': p.delay,
-            }}
-          />
-        ))}
-      </div>
-
+    <div className="menu-section relative z-10 min-h-screen overflow-x-clip">
       {/* Menu Page Header — bigger & bolder */}
       <header className="relative z-10 mx-auto max-w-7xl px-4 pt-10 pb-7 text-center sm:px-6 sm:pt-12">
         <p
           className="font-cinzel mb-2.5 text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.22em] sm:tracking-[0.28em] text-[#C9A24B]"
           style={{ fontFamily: "'Cinzel', Georgia, serif" }}
         >
-          ✦ PRE-ORDER · 24 HOURS BEFORE ✦
+          PRE-ORDER · 24 HOURS BEFORE
         </p>
         <h1
           className="font-cormorant gold-heading-glow font-semibold leading-[1.08] text-[#F5E6C8]"
@@ -326,7 +284,6 @@ export default function MenuPage() {
                       }`}
                     style={{ fontFamily: "'Cinzel', Georgia, serif" }}
                   >
-                    {isActive && <span className="text-[12px]">✦</span>}
                     <span>{cat.navLabel}</span>
                   </button>
                 </React.Fragment>
@@ -345,6 +302,9 @@ export default function MenuPage() {
           </nav>
         </div>
       </div>
+
+      {/* Slim Bulk & Party Orders Strip right below category tabs */}
+      <BulkOrderStrip waUrl={waGeneralUrl} />
 
       {/* Chapter Sections */}
       <div className="relative z-10 mx-auto max-w-[1320px] px-4 pb-20 sm:px-6 sm:pb-24">

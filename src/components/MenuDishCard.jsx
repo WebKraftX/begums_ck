@@ -7,16 +7,13 @@ const ARCH_CLIP_PATH_D =
 const ARCH_STROKE_PATH_D =
   'M 3,100 L 3,40 C 3,28 10,21 18,20 C 22,12 30,8 37,10 C 42,4 50,1.5 50,1.5 C 50,1.5 58,4 63,10 C 70,8 78,12 82,20 C 90,21 97,28 97,40 L 97,100 Z';
 
-export default function MenuDishCard({ dish, colIndex = 0 }) {
+export default function MenuDishCard({ dish }) {
   const [count, setCount] = useState(1);
   const [popKey, setPopKey] = useState(0);
   const [rippleKey, setRippleKey] = useState(0);
   const [addRippleKey, setAddRippleKey] = useState(0);
-  const [clickFlashKey, setClickFlashKey] = useState(0);
-  const [isFlashing, setIsFlashing] = useState(false);
   const [visible, setVisible] = useState(false);
   const cardRef = useRef(null);
-  const flashTimerRef = useRef(null);
   const uid = useId().replace(/:/g, '');
   const clipId = `mughalArch-${uid}`;
   const gradId = `mughalGrad-${uid}`;
@@ -39,16 +36,8 @@ export default function MenuDishCard({ dish, colIndex = 0 }) {
     observer.observe(el);
     return () => {
       observer.disconnect();
-      if (flashTimerRef.current) clearTimeout(flashTimerRef.current);
     };
   }, []);
-
-  const triggerClickGlow = () => {
-    setClickFlashKey((k) => k + 1);
-    setIsFlashing(true);
-    if (flashTimerRef.current) clearTimeout(flashTimerRef.current);
-    flashTimerRef.current = setTimeout(() => setIsFlashing(false), 250);
-  };
 
   const total = dish.price * count;
   const waUnit = dish.unit ? ` (${dish.unit.replace('/', '')})` : '×';
@@ -58,68 +47,16 @@ export default function MenuDishCard({ dish, colIndex = 0 }) {
   return (
     <article
       ref={cardRef}
-      onClick={triggerClickGlow}
-      className={`group/card relative flex h-full cursor-pointer flex-col overflow-hidden bg-transparent p-3 sm:p-6 lg:p-7 transition-all duration-500 ease-out hover:-translate-y-1.5 ${
-        visible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
+      className={`menu-card group/card relative flex h-full flex-col overflow-hidden p-3 sm:p-6 lg:p-7 transition-[opacity,transform] duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[2px] ${
+        visible ? 'translate-y-0 opacity-100' : 'translate-y-[12px] opacity-0'
       }`}
-      style={{
-        transitionDelay: visible ? `${colIndex * 90}ms` : '0ms',
-        boxShadow: isFlashing ? '0 0 25px rgba(201,162,75,0.5)' : undefined,
-        clipPath:
-          'polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px)',
-      }}
     >
-      {/* Slim 1px gold 20% cut-corner card border (brightens to 60% on hover, 100% on click flash) */}
-      <svg
-        viewBox="0 0 380 600"
-        preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-0 h-full w-full transition-all duration-300 group-hover/card:drop-shadow-[0_0_12px_rgba(201,162,75,0.28)]"
-        aria-hidden="true"
-      >
-        <polygon
-          points="10,0.5 370,0.5 379.5,10 379.5,590 370,599.5 10,599.5 0.5,590 0.5,10"
-          fill="none"
-          stroke={isFlashing ? '#E8C87A' : '#C9A24B'}
-          strokeOpacity={isFlashing ? '1' : '0.2'}
-          strokeWidth={isFlashing ? '1.6' : '1'}
-          vectorEffect="non-scaling-stroke"
-          className="transition-all duration-250 group-hover/card:stroke-opacity-60"
-        />
-        {/* One-time gold line trace on hover */}
-        <polygon
-          points="10,0.5 370,0.5 379.5,10 379.5,590 370,599.5 10,599.5 0.5,590 0.5,10"
-          fill="none"
-          stroke="#E8C87A"
-          strokeOpacity="0.85"
-          strokeWidth="1.2"
-          vectorEffect="non-scaling-stroke"
-          className="menu-card-border-trace"
-        />
-      </svg>
-
-      {/* Blueprint-style gold corner tick marks */}
-      <span
-        className="pointer-events-none absolute top-2.5 left-2.5 h-3 w-3 border-t border-l border-[#C9A24B]/55 transition-colors duration-300 group-hover/card:border-[#E8C87A]"
-        aria-hidden="true"
-      />
-      <span
-        className="pointer-events-none absolute top-2.5 right-2.5 h-3 w-3 border-t border-r border-[#C9A24B]/55 transition-colors duration-300 group-hover/card:border-[#E8C87A]"
-        aria-hidden="true"
-      />
-      <span
-        className="pointer-events-none absolute bottom-2.5 left-2.5 h-3 w-3 border-b border-l border-[#C9A24B]/55 transition-colors duration-300 group-hover/card:border-[#E8C87A]"
-        aria-hidden="true"
-      />
-      <span
-        className="pointer-events-none absolute bottom-2.5 right-2.5 h-3 w-3 border-b border-r border-[#C9A24B]/55 transition-colors duration-300 group-hover/card:border-[#E8C87A]"
-        aria-hidden="true"
-      />
 
       {/* Cusped Mughal Arch Image Top (compact 130px mobile, 320px desktop) */}
       <div className="relative mx-auto mt-1 mb-3.5 sm:mt-2 sm:mb-7 h-[130px] w-full max-w-[110px] sm:h-[260px] sm:max-w-[216px] lg:h-[320px] lg:max-w-[264px] shrink-0">
         {/* Top apex gold finial accent */}
         <span
-          className="pointer-events-none absolute -top-3.5 left-1/2 z-20 -translate-x-1/2 text-[12px] text-[#C9A24B] transition-transform duration-500 group-hover/card:scale-125"
+          className="pointer-events-none absolute -top-3.5 left-1/2 z-20 -translate-x-1/2 text-[12px] text-[#C9A24B]"
           aria-hidden="true"
         >
           ✦
@@ -129,7 +66,7 @@ export default function MenuDishCard({ dish, colIndex = 0 }) {
         <svg
           viewBox="0 0 100 100"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute -inset-[8px] h-[calc(100%+16px)] w-[calc(100%+16px)] overflow-visible transition-all duration-500 group-hover/card:drop-shadow-[0_0_10px_rgba(201,162,75,0.4)]"
+          className="pointer-events-none absolute -inset-[8px] h-[calc(100%+16px)] w-[calc(100%+16px)] overflow-visible"
           aria-hidden="true"
         >
           <path
@@ -142,25 +79,6 @@ export default function MenuDishCard({ dish, colIndex = 0 }) {
           />
         </svg>
 
-        {/* Expanding arch ripple pulse on click */}
-        {clickFlashKey > 0 && (
-          <svg
-            key={`arch-ripple-${clickFlashKey}`}
-            viewBox="0 0 100 100"
-            preserveAspectRatio="none"
-            className="menu-arch-click-ripple pointer-events-none absolute inset-0 h-full w-full overflow-visible"
-            aria-hidden="true"
-          >
-            <path
-              d={ARCH_STROKE_PATH_D}
-              fill="none"
-              stroke="#E8C87A"
-              strokeWidth="1.5"
-              vectorEffect="non-scaling-stroke"
-            />
-          </svg>
-        )}
-
         {/* SVG clipPath definition */}
         <svg width="0" height="0" className="absolute" aria-hidden="true">
           <defs>
@@ -170,17 +88,17 @@ export default function MenuDishCard({ dish, colIndex = 0 }) {
           </defs>
         </svg>
 
-        {/* Clipped Vivid Dish Image with 12s Ken Burns + 1.08 hover zoom */}
+        {/* Clipped Vivid Dish Image with subtle 1.03x hover zoom over 0.6s */}
         <div
           className="relative h-full w-full overflow-hidden bg-[#070c1c]"
           style={{ clipPath: `url(#${clipId})` }}
         >
-          <div className="h-full w-full transition-transform duration-700 ease-out group-hover/card:scale-[1.08]">
+          <div className="h-full w-full transition-transform duration-[600ms] ease-out group-hover/card:scale-[1.03]">
             <img
               src={dish.image}
               alt={dish.name}
               loading="lazy"
-              className="menu-arch-ken-burns h-full w-full object-cover"
+              className="h-full w-full object-cover object-center"
               style={{ filter: 'brightness(1.08) saturate(1.15)' }}
             />
           </div>
@@ -200,19 +118,13 @@ export default function MenuDishCard({ dish, colIndex = 0 }) {
             className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-[#070c1c]/20 to-transparent"
             aria-hidden="true"
           />
-
-          {/* Soft diagonal gold light sweep once on hover */}
-          <div
-            className="arch-sheen-sweep pointer-events-none absolute -inset-y-10 -left-1/2 w-1/2 bg-gradient-to-r from-transparent via-[#F5E6C8]/40 to-transparent"
-            aria-hidden="true"
-          />
         </div>
 
         {/* Exact 1.5px gold gradient stroke tracing cusped arch */}
         <svg
           viewBox="0 0 100 100"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 h-full w-full overflow-visible transition-all duration-500 group-hover/card:drop-shadow-[0_0_12px_rgba(232,200,122,0.55)]"
+          className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
           aria-hidden="true"
         >
           <defs>
@@ -226,7 +138,7 @@ export default function MenuDishCard({ dish, colIndex = 0 }) {
             d={ARCH_STROKE_PATH_D}
             fill="none"
             stroke={`url(#${gradId})`}
-            strokeWidth={isFlashing ? '2.2' : '1.5'}
+            strokeWidth="1.5"
             vectorEffect="non-scaling-stroke"
           />
         </svg>
@@ -349,30 +261,15 @@ export default function MenuDishCard({ dish, colIndex = 0 }) {
           </div>
         </div>
 
-        {/* Full-width ADD button: 11px mobile, 8px x 10px compact padding */}
+        {/* Full-width solid gold Add button */}
         <a
           href={waUrl}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => {
-            setAddRippleKey((k) => k + 1);
-            triggerClickGlow();
-          }}
-          className="group/btn font-cinzel relative flex w-full items-center justify-center overflow-hidden rounded-[2px] border border-[#C9A24B]/65 bg-transparent px-2.5 py-2 sm:px-4 sm:py-3 text-[11px] sm:text-[14px] lg:text-[15px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.25em] whitespace-nowrap text-[#C9A24B] transition-colors duration-300 hover:border-[#C9A24B] hover:text-[#0A1128]"
+          className="dish-add-btn font-cinzel flex w-full items-center justify-center rounded-[8px] bg-[#D4A94A] p-[10px] text-center text-[12px] font-semibold uppercase tracking-[1px] whitespace-nowrap text-[#0B0E17] transition-colors duration-300 hover:bg-[#C29639]"
           style={{ fontFamily: "'Cinzel', Georgia, serif" }}
         >
-          <span
-            className="pointer-events-none absolute inset-0 origin-left scale-x-0 bg-[#C9A24B] transition-transform duration-300 ease-out group-hover/btn:scale-x-100"
-            aria-hidden="true"
-          />
-          {addRippleKey > 0 && (
-            <span
-              key={addRippleKey}
-              className="stepper-ripple-ring pointer-events-none absolute inset-0 bg-[#F5E6C8]/35"
-              aria-hidden="true"
-            />
-          )}
-          <span className="relative z-10">ADD · RESERVE →</span>
+          Add
         </a>
       </div>
     </article>

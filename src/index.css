@@ -734,12 +734,9 @@
   animation: satFallRight 950ms cubic-bezier(0.34, 1.56, 0.64, 1) 1.4s forwards;
 }
 
-.sat-float-7s {
-  animation: satFloat5px 7s ease-in-out 2s infinite;
-}
-
+.sat-float-7s,
 .sat-float-9s {
-  animation: satFloat5px 9s ease-in-out 2.4s infinite;
+  animation: none;
 }
 
 .sat-land-glow-left {
@@ -851,27 +848,12 @@
   }
 }
 
-@keyframes starTwinkle {
-  0%, 100% {
-    opacity: 0.25;
-    transform: scale(0.75);
-  }
-  50% {
-    opacity: 0.95;
-    transform: scale(1.15);
-  }
-}
-
 .oct-ripple-pulse {
   animation: octRippleOut 950ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .oct-ambient-breathe {
   animation: octAmbientBreathe 6s ease-in-out infinite;
-}
-
-.oct-star-twinkle {
-  animation: starTwinkle var(--twinkle-dur, 4s) ease-in-out var(--twinkle-delay, 0s) infinite;
 }
 
 /* Bulk-order clipped-corner royal card animations */
@@ -1029,16 +1011,10 @@
   animation: octagonSpinCCW 60s linear infinite;
 }
 
-.arch-float-7s {
-  animation: archFloatLoop 7s ease-in-out infinite;
-}
-
-.arch-float-9s {
-  animation: archFloatLoop 9s ease-in-out infinite;
-}
-
+.arch-float-7s,
+.arch-float-9s,
 .arch-float-11s {
-  animation: archFloatLoop 11s ease-in-out infinite;
+  animation: none;
 }
 
 .arch-stroke-draw {
@@ -1120,12 +1096,12 @@
   transform: scaleX(1);
 }
 
-/* Scroll Reveal: Fade in + rise 20px, staggered via --reveal-delay */
+/* Scroll Reveal: Single entrance — fade in + rise 12px, once, 0.8s, slow ease */
 .royal-reveal {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-    transform 650ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  transform: translateY(12px);
+  transition: opacity 800ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .royal-reveal.is-visible {
@@ -1144,19 +1120,19 @@
   transform: scaleX(1);
 }
 
-/* Gold Glow Hover on Cards */
+/* Subtle Hover on Cards (2px max lift, no border glow-pulse) */
 .royal-card-surface {
   background-color: rgba(16, 26, 58, 0.9);
   border: 1px solid rgba(201, 162, 75, 0.28);
-  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 350ms ease,
-    border-color 350ms ease;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 600ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .royal-card-surface:hover {
-  transform: translateY(-4px);
-  border-color: rgba(201, 162, 75, 0.8);
-  box-shadow: 0 14px 36px rgba(10, 17, 40, 0.65), 0 0 28px rgba(201, 162, 75, 0.25);
+  transform: translateY(-2px);
+  border-color: rgba(201, 162, 75, 0.55);
+  box-shadow: 0 10px 26px rgba(10, 17, 40, 0.55);
 }
 
 /* Lining numerals for prices */
@@ -1167,63 +1143,30 @@
 /* Mughal Mehrab Arch shape for Dish Cards */
 .dish-arch-outer {
   border-radius: 50% 50% 10px 10px / 35% 35% 10px 10px;
-  transition: box-shadow 350ms ease-out, border-color 350ms ease-out;
+  transition: border-color 600ms ease-out;
 }
 
 .group:hover .dish-arch-outer {
-  border-color: rgba(201, 162, 75, 0.85);
-  box-shadow: 0 0 24px rgba(201, 162, 75, 0.28);
+  border-color: rgba(201, 162, 75, 0.75);
 }
 
 .dish-arch-inner {
   border-radius: 50% 50% 6px 6px / 35% 35% 6px 6px;
 }
 
-/* Dish card cascade entrance (60ms stagger) */
+/* Dish card children stay static — whole card uses single 0.8s entrance */
 .dish-cascade {
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 450ms ease-out var(--cascade-delay, 0ms),
-    transform 450ms ease-out var(--cascade-delay, 0ms);
-}
-
-.is-visible .dish-cascade {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
-/* Card hairline divider drawing outward from center */
+/* Card hairline divider */
 .card-divider-draw {
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform 600ms ease-out 200ms;
-}
-
-.is-visible .card-divider-draw {
   transform: scaleX(1);
 }
 
-/* Badge one-time 700ms gold shimmer sweep */
-@keyframes badgeShimmerPass {
-  0% {
-    background-position: -140% 0;
-  }
-  100% {
-    background-position: 160% 0;
-  }
-}
-
 .is-visible .badge-shimmer-once {
-  background-image: linear-gradient(
-    110deg,
-    rgba(10, 17, 40, 0.65) 0%,
-    rgba(10, 17, 40, 0.65) 35%,
-    rgba(201, 162, 75, 0.35) 50%,
-    rgba(10, 17, 40, 0.65) 65%,
-    rgba(10, 17, 40, 0.65) 100%
-  );
-  background-size: 250% 100%;
-  animation: badgeShimmerPass 700ms ease-out 180ms 1 forwards;
+  /* Shimmer removed for calm luxury feel */
 }
 
 /* Stepper kg pop animation (200ms) */
@@ -1379,21 +1322,11 @@
 }
 
 .menu-card-border-trace {
-  stroke-dasharray: 1600;
-  stroke-dashoffset: 1600;
-  transition: stroke 300ms ease, stroke-opacity 300ms ease;
-}
-
-.group\/card:hover .menu-card-border-trace {
-  animation: menuCardBorderTrace 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  display: none;
 }
 
 .arch-sheen-sweep {
-  opacity: 0;
-}
-
-.group\/card:hover .arch-sheen-sweep {
-  animation: archDiagonalSheen 850ms ease-out forwards;
+  display: none;
 }
 
 .stepper-ripple-ring {
@@ -1437,19 +1370,12 @@
 }
 
 .menu-arch-ken-burns {
-  animation: menuArchKenBurns12s 12s ease-in-out infinite alternate;
+  animation: none;
 }
 
-.group\/card:hover .menu-arch-ken-burns {
-  animation-play-state: paused;
-}
-
-.menu-card-click-flash {
-  animation: menuCardClickFlash 500ms ease-out forwards;
-}
-
+.menu-card-click-flash,
 .menu-arch-click-ripple {
-  animation: menuArchClickRipple 550ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: none;
 }
 
 .menu-chapter-title-rise {
@@ -1617,39 +1543,6 @@
   }
 }
 
-@keyframes topDiamondTwinkle {
-  0%, 100% {
-    opacity: 0.55;
-    transform: scale(0.85);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.2);
-  }
-}
-
-@keyframes navStarPulse {
-  0%, 100% {
-    opacity: 0.75;
-    transform: translateX(-50%) scale(0.9);
-  }
-  50% {
-    opacity: 1;
-    transform: translateX(-50%) scale(1.2);
-  }
-}
-
-@keyframes logoGlowBreathe6s {
-  0%, 100% {
-    opacity: 0.04;
-    transform: scale(0.96);
-  }
-  50% {
-    opacity: 0.1;
-    transform: scale(1.06);
-  }
-}
-
 .top-bar-shine-6s {
   animation: topBarShine5s 6s ease-in-out infinite;
 }
@@ -1734,12 +1627,12 @@
 }
 
 .royal-crown-tilt {
-  transition: transform 300ms ease, filter 300ms ease;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .royal-crown-tilt:hover,
 .group:hover .royal-crown-tilt {
-  animation: crownHoverTilt3s 3s ease-in-out infinite;
+  animation: none;
 }
 
 .crown-drop-enter {
@@ -1860,24 +1753,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 10px !important;
   }
-}
-
-.top-diamond-twinkle-a {
-  display: inline-block;
-  animation: topDiamondTwinkle 2.8s ease-in-out infinite;
-}
-
-.top-diamond-twinkle-b {
-  display: inline-block;
-  animation: topDiamondTwinkle 2.8s ease-in-out 1.4s infinite;
-}
-
-.nav-active-star-pulse {
-  animation: navStarPulse 2.6s ease-in-out infinite;
-}
-
-.logo-glow-breathe-6s {
-  animation: logoGlowBreathe6s 6s ease-in-out infinite;
 }
 
 /* Hero falling embers, rising bokeh orbs & pill slide burst */
@@ -2056,15 +1931,282 @@
 }
 
 .home-badge-shimmer-6s {
-  animation: homeBadgeShimmer6s 6s ease-in-out infinite;
+  animation: none;
 }
 
 .home-cat-sheen-sweep {
-  opacity: 0;
+  display: none;
 }
 
-.group:hover .home-cat-sheen-sweep {
-  animation: archDiagonalSheen 750ms ease-out forwards;
+/* Home page ONLY — Shahi Intikhaab light royal cream (#F7F2E7) with visible 7% #C9A34A jaali pattern */
+.home-page .signature-page {
+  position: relative;
+  overflow: hidden;
+  background-color: #F7F2E7;
+  box-shadow: inset 0 18px 24px -18px rgba(10, 17, 40, 0.35),
+    inset 0 -18px 24px -18px rgba(10, 17, 40, 0.35);
+}
+
+.home-page .signature-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='44' height='44' viewBox='0 0 44 44' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C9A34A' stroke-width='0.9' stroke-opacity='0.14'%3E%3Cpolygon points='22,2 42,22 22,42 2,22'/%3E%3Cpolygon points='22,10 34,22 22,34 10,22'/%3E%3Ccircle cx='22' cy='22' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 44px 44px;
+  background-repeat: repeat;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.home-page .signature-page > * {
+  position: relative;
+  z-index: 1;
+}
+
+.home-page .signature-page .royal-card-surface {
+  background-color: #101A30;
+  background-image: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(201, 162, 75, 0.05) 0%,
+    transparent 65%
+  );
+  border: 1px solid rgba(201, 162, 75, 0.45);
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(10, 17, 40, 0.28);
+}
+
+.home-page .signature-page .royal-card-surface:hover {
+  transform: translateY(-2px);
+  border-color: #C9A24B;
+  box-shadow: 0 16px 34px rgba(10, 17, 40, 0.3);
+}
+
+.home-page .signature-page .gold-line,
+.home-page .signature-page .divider,
+.home-page .signature-page .royal-divider-line {
+  border-color: #C9A24B;
+  background: linear-gradient(90deg, transparent, #C9A24B, transparent);
+}
+
+.home-page .signature-page .ornament-line-left {
+  background: linear-gradient(to right, transparent, #C9A24B);
+}
+
+.home-page .signature-page .ornament-line-right {
+  background: linear-gradient(to left, transparent, #C9A24B);
+}
+
+.home-page .signature-page .subtitle,
+.home-page .signature-page .font-caps-gold {
+  color: #8A6A28;
+  letter-spacing: 3px;
+}
+
+.home-page .signature-page h2,
+.home-page .signature-page h2.font-flourish {
+  color: #B8860B;
+  background: none;
+  -webkit-text-fill-color: #B8860B;
+  text-shadow: none;
+}
+
+.home-page .home-cat-img-box {
+  background: #F4EDE0;
+}
+
+/* Menu Page & Sections — near-black velvet ink (#0B0E17), top gold radial glow */
+.menu-section {
+  background: #0B0E17;
+  position: relative;
+}
+
+.menu-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% -10%, rgba(212, 169, 74, 0.14), transparent 55%);
+  pointer-events: none;
+}
+
+.menu-section h2 {
+  color: #D4A94A;
+  background: none;
+  -webkit-text-fill-color: #D4A94A;
+  text-shadow: none;
+}
+
+.menu-section .quote {
+  color: #EAD9C2;
+  opacity: 0.85;
+}
+
+.menu-section .divider {
+  width: 90px;
+  height: 1px;
+  background: #C9A24B;
+  margin: 14px auto;
+}
+
+.menu-card {
+  background: #12162A;
+  border: 1px solid rgba(212, 169, 74, 0.4);
+  border-radius: 12px;
+  box-shadow: 0 10px 26px rgba(5, 8, 20, 0.4);
+}
+
+.dish-card {
+  background: #0D1B3E;
+  border: 1px solid rgba(212, 169, 74, 0.45);
+  border-radius: 12px;
+  box-shadow: 0 10px 26px rgba(13, 27, 62, 0.25);
+}
+
+.dish-add-btn {
+  width: 100%;
+  padding: 10px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+/* Home Gold Invitation Banner — rich #C9A34A tone, subtle jaali texture, navy ink */
+.royal-reveal:has(.home-gold-invite) {
+  transform: translateY(10px) scale(0.97);
+}
+
+.royal-reveal.is-visible:has(.home-gold-invite) {
+  transform: translateY(0) scale(1);
+}
+
+.home-gold-invite {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #D3AD54 0%, #C9A34A 55%, #B88F38 100%);
+  border-top: 1px solid rgba(245, 230, 200, 0.45);
+  border-bottom: 1px solid rgba(245, 230, 200, 0.45);
+}
+
+.home-gold-invite::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230A1128' stroke-width='0.8' stroke-opacity='0.06'%3E%3Cpolygon points='50,6 94,50 50,94 6,50'/%3E%3Cpolygon points='50,22 78,50 50,78 22,50'/%3E%3Ccircle cx='50' cy='50' r='8'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  pointer-events: none;
+}
+
+@keyframes homeCrownSparkleOnce {
+  0% {
+    opacity: 0.6;
+    filter: brightness(1);
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.35) drop-shadow(0 0 6px rgba(245, 230, 200, 0.8));
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+    transform: scale(1);
+  }
+}
+
+.home-crown-sparkle {
+  animation: homeCrownSparkleOnce 900ms ease-out 0.25s 1 forwards;
+}
+
+@keyframes inviteCtaGlowPulse {
+  0%, 100% {
+    box-shadow: 0 6px 18px rgba(10, 17, 40, 0.28), 0 0 0 rgba(245, 230, 200, 0);
+  }
+  50% {
+    box-shadow: 0 8px 22px rgba(10, 17, 40, 0.35), 0 0 16px rgba(245, 230, 200, 0.45);
+  }
+}
+
+.home-gold-invite-cta {
+  background: #0A1128;
+  color: #E8C87A;
+  border: 1px solid rgba(245, 230, 200, 0.55);
+  text-decoration: none;
+  animation: inviteCtaGlowPulse 4.5s ease-in-out infinite;
+  transition: background-color 300ms ease, color 300ms ease, box-shadow 300ms ease, transform 300ms ease;
+}
+
+.home-gold-invite-cta:hover {
+  background: #121E42;
+  color: #F5E6C8;
+  box-shadow: 0 10px 26px rgba(10, 17, 40, 0.45), 0 0 20px rgba(245, 230, 200, 0.55);
+  transform: translateY(-1px);
+}
+
+/* Menu Page Bulk & Party Orders Strip — slim, royal navy-to-maroon gradient, faint jaali */
+.menu-bulk-strip {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg, #0A1128 0%, #16183A 55%, #3A1424 100%);
+  border-top: 1px solid rgba(201, 162, 75, 0.32);
+  border-bottom: 1px solid rgba(201, 162, 75, 0.32);
+}
+
+.menu-bulk-strip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C9A24B' stroke-width='0.8' stroke-opacity='0.04'%3E%3Cpolygon points='36,4 84,4 116,36 116,84 84,116 36,116 4,84 4,36'/%3E%3Cpolygon points='60,12 108,60 60,108 12,60'/%3E%3Ccircle cx='60' cy='60' r='16'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  pointer-events: none;
+}
+
+.menu-bulk-reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 600ms ease-out, transform 600ms ease-out;
+}
+
+.menu-bulk-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes bulkBorderSweepOnce {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.menu-bulk-border-shimmer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 1px;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(232, 200, 122, 0.85), transparent);
+  pointer-events: none;
+  animation: bulkBorderSweepOnce 1.2s ease-out 0.25s 1 forwards;
+}
+
+@keyframes bulkCtaGlowPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 rgba(201, 162, 75, 0);
+  }
+  50% {
+    box-shadow: 0 0 14px rgba(201, 162, 75, 0.22);
+  }
+}
+
+.menu-bulk-cta-glow {
+  animation: bulkCtaGlowPulse 4.5s ease-in-out infinite;
 }
 
 /* Menu Page 3% gold mandala/damask watermark */

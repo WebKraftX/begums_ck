@@ -109,7 +109,7 @@ export function SectionScrollDivider() {
   );
 }
 
-export function SectionHeading({ flourish, label, subtitle, bannerImage, note }) {
+export function SectionHeading({ flourish, label, subtitle, bannerImage, unCroppedBanner, note }) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
 
@@ -133,6 +133,65 @@ export function SectionHeading({ flourish, label, subtitle, bannerImage, note })
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
+
+  if (bannerImage && unCroppedBanner) {
+    return (
+      <div ref={ref} className={`mb-12 ${visible ? 'is-visible' : ''}`}>
+        <div className="mb-6 text-center">
+          <div
+            className={`section-title-drift mb-2 flex items-center justify-center gap-4 sm:gap-5 ${
+              visible ? 'is-visible' : ''
+            }`}
+          >
+            <span className="ornament-rotate-once text-sm text-[#C9A24B]" aria-hidden="true">
+              ✦
+            </span>
+            <span
+              className="ornament-line-left h-px w-10 bg-gradient-to-r from-transparent to-[#C9A24B]/80 sm:w-20"
+              aria-hidden="true"
+            />
+            <h2
+              className={`font-flourish section-title-shimmer text-[34px] font-semibold tracking-wide sm:text-[38px] ${
+                visible ? 'is-visible' : ''
+              }`}
+            >
+              {flourish}
+            </h2>
+            <span
+              className="ornament-line-right h-px w-10 bg-gradient-to-l from-transparent to-[#C9A24B]/80 sm:w-20"
+              aria-hidden="true"
+            />
+            <span className="ornament-rotate-once text-sm text-[#C9A24B]" aria-hidden="true">
+              ✦
+            </span>
+          </div>
+
+          <p className="font-caps-gold text-[13px] font-semibold sm:text-[14px]">
+            {label}
+          </p>
+
+          {subtitle && (
+            <p
+              className="mx-auto mt-2 max-w-[65ch] text-lg italic text-[#F5E6C8]/90 sm:text-xl"
+              style={{ fontFamily: '"Cormorant Garamond", Georgia, serif' }}
+            >
+              &ldquo;{subtitle}&rdquo;
+            </p>
+          )}
+        </div>
+
+        {/* Full Uncropped 16:9 Banner Image (no cutting or cropping) */}
+        <div className="mx-auto w-[95%] overflow-hidden rounded-2xl border border-[#C9A24B]/45 bg-[#0A1128] shadow-[0_12px_36px_rgba(10,17,40,0.65)] sm:w-[94%]">
+          <img
+            src={bannerImage}
+            alt={label}
+            loading="lazy"
+            className="block h-auto w-full object-contain"
+          />
+        </div>
+      </div>
+    );
+  }
 
   if (bannerImage) {
     return (
@@ -217,9 +276,6 @@ export function SectionHeading({ flourish, label, subtitle, bannerImage, note })
         className={`section-title-slide mb-3 flex items-center justify-center gap-4 sm:gap-6 ${visible ? 'is-visible' : ''
           }`}
       >
-        <span className="animate-ornament-pulse text-sm text-[#C9A24B]" aria-hidden="true">
-          ✦
-        </span>
         <span
           className="ornament-line-left h-px w-10 bg-gradient-to-r from-transparent to-[#C9A24B]/70 sm:w-20"
           aria-hidden="true"
@@ -234,9 +290,6 @@ export function SectionHeading({ flourish, label, subtitle, bannerImage, note })
           className="ornament-line-right h-px w-10 bg-gradient-to-l from-transparent to-[#C9A24B]/70 sm:w-20"
           aria-hidden="true"
         />
-        <span className="animate-ornament-pulse text-sm text-[#C9A24B]" aria-hidden="true">
-          ✦
-        </span>
       </div>
 
       <p className="font-caps-gold text-[13px] font-semibold sm:text-[14px]">

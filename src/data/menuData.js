@@ -7,7 +7,8 @@ export const MENU_SECTIONS = [
     flourish: 'Murgh & Gosht · Shuruaat',
     label: 'STARTERS',
     subtitle: 'Where the daawat begins — fire, smoke and spice',
-    bannerImage: '/images/chicken-kebab.jpg',
+    bannerImage: '/images/fire-and-flavour.jpg',
+    unCroppedBanner: true,
     items: [
       {
         id: 'chicken-kebab',
@@ -47,10 +48,10 @@ export const MENU_SECTIONS = [
         name: 'Boneless Palwa Chosh',
         price: 2900,
         description:
-          'A rare Nizami heirloom — rich boneless mutton prepared the old royal way.',
+          'A rare Nizami heirloom — tender boneless mutton seared in ghee with cracked pepper and royal spices.',
         story: 'Once served only in the royal zenana',
         badge: 'Nizami Heirloom',
-        image: '/images/boneless-talawa-gosh.jpg',
+        image: '/images/boneless-palwa-chosh.jpg',
         protein: 'Mutton',
       },
     ],
@@ -100,7 +101,7 @@ export const MENU_SECTIONS = [
         description:
           'A deep-flavoured, slow-cooked Nizami delicacy for true connoisseurs.',
         story: "A grandfather's recipe, unchanged",
-        image: '/images/maragh-mutton.jpg',
+        image: '/images/mutton-pasinpey.jpg',
         protein: 'Mutton',
       },
       {
@@ -223,9 +224,9 @@ export const CHAPTER_MENU = [
         price: 2900,
         unit: '/kg',
         description:
-          'A rare Nizami heirloom — rich boneless mutton prepared the old royal way.',
+          'A rare Nizami heirloom — tender boneless mutton seared in ghee with cracked pepper and royal spices.',
         badge: 'Nizami Heirloom',
-        image: '/images/boneless-talawa-gosh.jpg',
+        image: '/images/boneless-palwa-chosh.jpg',
       },
     ],
   },
@@ -271,7 +272,7 @@ export const CHAPTER_MENU = [
         unit: '/kg',
         description:
           'A deep-flavoured, slow-cooked Nizami delicacy for true connoisseurs.',
-        image: '/images/maragh-mutton.jpg',
+        image: '/images/mutton-pasinpey.jpg',
       },
       {
         id: 'mutton-maragh',

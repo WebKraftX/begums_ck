@@ -37,10 +37,9 @@ export function CompactDishCard({ dish, cascadeDelay = 0 }) {
   return (
     <article
       ref={cardRef}
-      className={`royal-card-surface group relative flex h-full flex-col overflow-hidden rounded-sm !border-[#C9A24B]/20 !bg-transparent p-4 transition-all duration-500 hover:!border-[#C9A24B]/80 ${
-        visible ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'
+      className={`royal-card-surface group relative flex h-full flex-col overflow-hidden rounded-sm !border-[#C9A24B]/20 !bg-transparent p-4 transition-[opacity,transform,border-color] duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:!border-[#C9A24B]/55 ${
+        visible ? 'translate-y-0 opacity-100' : 'translate-y-[12px] opacity-0'
       }`}
-      style={{ transitionDelay: `${cascadeDelay}ms` }}
     >
       {/* Gold L-shaped corner ornaments */}
       <span
@@ -59,7 +58,7 @@ export function CompactDishCard({ dish, cascadeDelay = 0 }) {
             src={dish.image}
             alt={dish.name}
             loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
+            className="h-full w-full object-cover transition-transform duration-[600ms] ease-out group-hover:scale-[1.03]"
           />
           {dish.badge && (
             <span
@@ -247,8 +246,8 @@ export default function DishCard({ dish, reverse = false }) {
   return (
     <article
       ref={cardRef}
-      className={`royal-card-surface group relative flex h-full flex-col overflow-hidden rounded-sm !border-[#C9A24B]/20 !bg-transparent p-4 transition-all duration-300 hover:!border-[#C9A24B]/80 ${
-        visible ? 'is-visible' : ''
+      className={`royal-card-surface group relative flex h-full flex-col overflow-hidden rounded-sm !border-[#C9A24B]/20 !bg-transparent p-4 transition-[opacity,transform,border-color] duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:!border-[#C9A24B]/55 ${
+        visible ? 'translate-y-0 opacity-100 is-visible' : 'translate-y-[12px] opacity-0'
       }`}
     >
       {/* Gold L-shaped corner ornaments (top-left & bottom-right) */}
@@ -275,7 +274,7 @@ export default function DishCard({ dish, reverse = false }) {
                 src={dish.image}
                 alt={dish.name}
                 loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
+                className="h-full w-full object-cover transition-transform duration-[600ms] ease-out group-hover:scale-[1.03]"
               />
             </div>
           </div>
@@ -295,7 +294,7 @@ export default function DishCard({ dish, reverse = false }) {
             >
               {dish.badge && (
                 <span
-                  className="badge-shimmer-once border border-[#C9A24B]/80 bg-[#0A1128]/65 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C9A24B] backdrop-blur-sm"
+                  className="border border-[#C9A24B]/80 bg-[#0A1128]/65 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C9A24B] backdrop-blur-sm"
                   style={{ fontFamily: '"Cinzel", Georgia, serif' }}
                 >
                   {dish.badge}

@@ -110,12 +110,15 @@ function ReviewCard({ review, index, isBreathing }) {
 
   return (
     <article
-      className={`group relative flex flex-col rounded-[12px] border border-white/[0.08] bg-white/[0.03] p-4 sm:p-6 backdrop-blur-sm transition-all duration-500 ease-out hover:-translate-y-1 hover:border-[#C9A24B]/30 hover:shadow-[0_14px_34px_rgba(5,8,20,0.55)] ${review.offsetClass
-        } ${isBreathing ? '-translate-y-[2px] border-[#C9A24B]/20' : ''}`}
+      className={`group relative flex flex-col rounded-[12px] border bg-[#F7F3EA] p-4 sm:p-6 shadow-[0_12px_32px_rgba(4,7,18,0.45)] transition-all duration-500 ease-out hover:-translate-y-1 ${
+        review.editorHighlight
+          ? 'border-[#C9A24B]/80 ring-1 ring-[#C9A24B]/30 hover:border-[#C9A24B]'
+          : 'border-[#E5DEC9] hover:border-[#C9A24B]/60'
+      } ${review.offsetClass} ${isBreathing ? '-translate-y-[2px]' : ''}`}
     >
-      {/* Subtle 8% gold quote watermark in bottom-right corner */}
+      {/* Subtle gold quote watermark in bottom-right corner */}
       <span
-        className="pointer-events-none absolute right-5 bottom-3 select-none font-cormorant text-[56px] leading-none text-[#C9A24B]/[0.08]"
+        className="pointer-events-none absolute right-5 bottom-3 select-none font-cormorant text-[56px] leading-none text-[#C9A24B]/[0.14]"
         style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
         aria-hidden="true"
       >
@@ -126,7 +129,7 @@ function ReviewCard({ review, index, isBreathing }) {
       {review.editorHighlight && (
         <div className="mb-3.5 flex">
           <span
-            className="font-cinzel inline-flex items-center gap-1.5 rounded-full border border-[#C9A24B]/45 bg-[#C9A24B]/10 px-3 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#E8C87A]"
+            className="font-cinzel inline-flex items-center gap-1.5 rounded-full border border-[#C9A24B]/60 bg-[#C9A24B]/15 px-3 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7A5915]"
             style={{ fontFamily: "'Cinzel', Georgia, serif" }}
           >
             <span aria-hidden="true">⭐</span>
@@ -136,10 +139,10 @@ function ReviewCard({ review, index, isBreathing }) {
       )}
 
       {/* Header row: Colored initial avatar + Name & metadata + Multicolor Google G */}
-      <div className="mb-4 flex items-start justify-between gap-3">
+      <div className="mb-3.5 flex items-start justify-between gap-3">
         <div className="flex items-center gap-3.5 min-w-0">
           <div
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[17px] font-medium text-[#F5E6C8] shadow-inner"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[17px] font-medium text-white shadow-sm"
             style={{
               backgroundColor: review.avatarBg,
               fontFamily: "'Jost', sans-serif",
@@ -150,13 +153,13 @@ function ReviewCard({ review, index, isBreathing }) {
           </div>
           <div className="min-w-0">
             <h3
-              className="truncate text-[17px] font-medium leading-tight text-[#F5E6C8]"
+              className="truncate text-[16px] sm:text-[17px] font-semibold leading-tight text-[#1A1D26]"
               style={{ fontFamily: "'Jost', sans-serif" }}
             >
               {review.name}
             </h3>
             <p
-              className="mt-1 truncate text-[11px] sm:text-[13px] font-normal text-[#F5E6C8]/55"
+              className="mt-1 truncate text-[11px] sm:text-[12.5px] font-normal text-[#5F6368]"
               style={{ fontFamily: "'Jost', sans-serif" }}
             >
               {review.credential}
@@ -167,16 +170,16 @@ function ReviewCard({ review, index, isBreathing }) {
         <GoogleGLogo size={20} />
       </div>
 
-      {/* 5 Gold Stars — sequential pop on card entrance */}
+      {/* 5 Google Amber Stars (#F4A825) — sequential pop on card entrance */}
       <div
-        className="mb-3.5 flex items-center gap-1"
+        className="mb-3 flex items-center gap-0.5"
         aria-label="5 out of 5 stars"
       >
         {[0, 1, 2, 3, 4].map((starIdx) => (
           <svg
             key={starIdx}
             viewBox="0 0 20 20"
-            className="review-star-pop h-4 w-4 text-[#C9A24B]"
+            className="review-star-pop h-4 w-4 text-[#F4A825]"
             style={{
               '--rev-star-delay': `${180 + (index % 3) * 100 + starIdx * 70}ms`,
             }}
@@ -188,9 +191,9 @@ function ReviewCard({ review, index, isBreathing }) {
         ))}
       </div>
 
-      {/* Review Text: Jost 300, 13.5px mobile / 16px desktop */}
+      {/* Review Text: Jost 400, dark ink on ivory */}
       <div
-        className="relative z-10 text-[13.5px] sm:text-[16px] font-light leading-[1.6] sm:leading-[1.65] text-[#F5E6C8]/85"
+        className="relative z-10 flex-1 text-[13.5px] sm:text-[15.5px] font-normal leading-[1.6] sm:leading-[1.65] text-[#2D313B]"
         style={{ fontFamily: "'Jost', sans-serif" }}
       >
         <div
@@ -198,7 +201,7 @@ function ReviewCard({ review, index, isBreathing }) {
             }`}
         >
           <p>
-            <strong className="font-medium text-[#F5E6C8]">
+            <strong className="font-semibold text-[#11131A]">
               {review.leadPhrase}
             </strong>{' '}
             {fullBody}
@@ -209,11 +212,20 @@ function ReviewCard({ review, index, isBreathing }) {
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
-            className="mt-2 inline-block cursor-pointer text-[13px] font-medium text-[#C9A24B] transition-colors hover:text-[#E8C87A]"
+            className="mt-2 inline-block cursor-pointer text-[13px] font-semibold text-[#8A6218] transition-colors hover:text-[#6B4A0F]"
           >
             {expanded ? 'Show less' : 'Read more'}
           </button>
         )}
+      </div>
+
+      {/* Verified Google Review trust footer */}
+      <div
+        className="relative z-10 mt-4 flex items-center gap-1.5 border-t border-[#E5DEC9]/90 pt-3 text-[11px] font-medium text-[#5F6368]"
+        style={{ fontFamily: "'Jost', sans-serif" }}
+      >
+        <GoogleGLogo size={13} />
+        <span>Verified Google Review</span>
       </div>
     </article>
   );
@@ -426,6 +438,13 @@ export default function GoogleReviewsCarousel() {
               </span>
             ))}
           </h2>
+
+          <p
+            className="mt-2 text-[14px] sm:text-[15px] font-normal text-[#F5E6C8]/75"
+            style={{ fontFamily: "'Jost', sans-serif" }}
+          >
+            Based on 200+ Google reviews from real guests
+          </p>
 
           {/* 3 Mini Stat Chips below (staggered fade-in + hover lift) */}
           <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">

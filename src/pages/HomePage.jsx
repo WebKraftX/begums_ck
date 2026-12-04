@@ -42,23 +42,6 @@ const HOME_CATEGORIES = [
   },
 ];
 
-const STRIP_EMBERS = [
-  { left: '16%', bottom: '12%', dur: '6.5s', delay: '0s' },
-  { left: '38%', bottom: '8%', dur: '7.5s', delay: '1.8s' },
-  { left: '64%', bottom: '14%', dur: '6.8s', delay: '3.2s' },
-  { left: '84%', bottom: '10%', dur: '7.2s', delay: '0.9s' },
-];
-
-const STRIP_SEGMENTS = [
-  { text: 'From intimate', gold: false },
-  { text: 'family gatherings', gold: true },
-  { text: 'to grand', gold: false },
-  { text: 'wedding daawats', gold: true },
-  { text: '— bulk orders for', gold: false },
-  { text: '10 to 500 guests,', gold: true },
-  { text: 'sealed handis delivered to your door.', gold: false },
-];
-
 export default function HomePage() {
   const categories = HOME_CATEGORIES.map((cat) => {
     const chapter = CHAPTER_MENU.find((c) => c.id === cat.id);
@@ -69,156 +52,125 @@ export default function HomePage() {
   });
 
   return (
-    <div>
+    <div className="home-page">
       {/* Full-Bleed Cinematic 3-Depth Hero */}
       <HeroSection />
 
-      {/* Bulk Orders / Daawat Strip */}
-      <section
-        aria-label="Bulk Orders and Royal Daawat Catering"
-        className="relative z-10 w-full overflow-hidden border-y border-[#C9A24B]/30 bg-[#101A3A]/90"
-      >
-        {/* 4 tiny rising ember particles inside the strip */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          {STRIP_EMBERS.map((e, i) => (
-            <span
-              key={i}
-              className="strip-ember-rise absolute h-[2.5px] w-[2.5px] rounded-full bg-[#E8C87A]/80"
-              style={{
-                left: e.left,
-                bottom: e.bottom,
-                boxShadow: '0 0 6px rgba(232,200,122,0.8)',
-                '--se-dur': e.dur,
-                '--se-delay': e.delay,
-              }}
-            />
-          ))}
-        </div>
+      {/* Bulk Orders Gold Invitation Banner */}
+      <RevealBlock>
+        <section
+          aria-label="Bulk Orders and Celebrations"
+          className="home-gold-invite relative z-10 w-full"
+        >
+          <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center px-4 py-5 text-center sm:px-8 sm:py-6">
+            {/* Top label with crown */}
+            <p
+              className="font-cinzel inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#0A1128]/90"
+              style={{ fontFamily: "'Cinzel', Georgia, serif" }}
+            >
+              <RoyalCrown size={14} className="home-crown-sparkle text-[#0A1128]" glow={false} />
+              <span>BULK ORDERS · 10–500 GUESTS</span>
+            </p>
 
-        <RevealBlock className="relative z-10 mx-auto flex min-h-[90px] max-w-7xl flex-col items-center justify-between gap-5 px-6 py-5 text-center lg:flex-row lg:gap-8 lg:px-10 lg:text-left">
-          {/* Left ornament: tapered lines around ✦ */}
-          <div
-            className="hidden shrink-0 items-center gap-2.5 text-[#C9A24B]/80 xl:flex"
-            aria-hidden="true"
-          >
-            <span className="ornament-line-left h-[1px] w-7 bg-gradient-to-r from-transparent to-[#C9A24B]/70" />
-            <span className="text-[12px]">✦</span>
-            <span className="ornament-line-right h-[1px] w-7 bg-gradient-to-l from-transparent to-[#C9A24B]/70" />
+            {/* Heading */}
+            <h3
+              className="font-cormorant mt-1.5 text-[26px] sm:text-[34px] font-bold leading-tight text-[#0A1128]"
+              style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
+            >
+              Feast Together. Celebrate Together.
+            </h3>
+
+            {/* Thin decorative ornament line under the heading */}
+            <div className="my-2 flex items-center justify-center gap-2.5" aria-hidden="true">
+              <span className="h-[1px] w-12 bg-gradient-to-r from-transparent to-[#0A1128]/55" />
+              <span className="text-[10px] text-[#0A1128]/70">❖</span>
+              <span className="h-[1px] w-12 bg-gradient-to-l from-transparent to-[#0A1128]/55" />
+            </div>
+
+            {/* One-line subtext */}
+            <p
+              className="max-w-3xl text-[13.5px] sm:text-[15.5px] font-medium leading-[1.45] text-[#0A1128]/85"
+              style={{ fontFamily: "'Jost', sans-serif" }}
+            >
+              Weddings, Parties, family gatherings — cooked fresh, delivered hot, served like royalty.
+            </p>
+
+            {/* Deep navy CTA with gold text & slow glow pulse */}
+            <Link
+              to="/contact"
+              className="home-gold-invite-cta font-cinzel mt-3.5 inline-flex items-center justify-center rounded-[8px] px-6 py-2.5 text-[11.5px] sm:text-[12px] font-semibold uppercase tracking-[0.16em]"
+              style={{ fontFamily: "'Cinzel', Georgia, serif" }}
+            >
+              Plan Your Bulk Order →
+            </Link>
           </div>
+        </section>
+      </RevealBlock>
 
-          {/* Centered flowing sentence — word-by-word reveal with gold shimmer */}
-          <p className="font-cormorant flex-1 text-center text-[19px] leading-[1.55] text-[#F5E6C8] italic sm:text-[21px]">
-            {STRIP_SEGMENTS.map((seg, segIdx) => {
-              const words = seg.text.split(' ');
-              const baseDelay = segIdx * 110;
-              return (
-                <React.Fragment key={segIdx}>
-                  {words.map((word, wIdx) => (
-                    <span
-                      key={`${segIdx}-${wIdx}`}
-                      className={`strip-word-fade inline-block ${seg.gold
-                        ? 'font-cinzel not-italic text-[13px] sm:text-[14px] font-semibold uppercase tracking-[0.14em] daawat-keyword-shimmer'
-                        : ''
-                        }`}
-                      style={{ '--sw-delay': `${baseDelay + wIdx * 35}ms` }}
-                    >
-                      {word}
-                      {'\u00A0'}
-                    </span>
-                  ))}
-                </React.Fragment>
-              );
-            })}
-          </p>
+      {/* Signature of the Kitchen Strip — Warm Ivory Background with Navy Cards */}
+      <section className="signature-page relative z-10 w-full">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-8 sm:py-20">
+          <SectionHeading
+            flourish="Shahi Intikhaab"
+            label="SIGNATURE OF THE KITCHEN"
+          />
 
-          {/* Right ghost gold CTA with hover shine sweep + idle glow pulse */}
-          <Link
-            to="/contact"
-            className="btn-gold-sheen btn-gold-breath-4s shrink-0 inline-flex items-center justify-center rounded-[3px] border border-[#C9A24B]/65 px-5 py-2.5 font-cinzel text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C9A24B] transition-all duration-300 hover:border-[#C9A24B] hover:bg-[#C9A24B]/10 hover:text-[#F5E6C8]"
-          >
-            <span className="relative z-10">Plan Your Daawat →</span>
-          </Link>
-        </RevealBlock>
-      </section>
-
-      {/* Signature of the Kitchen Strip */}
-      <section className="relative z-10 mx-auto max-w-7xl px-4 py-10 sm:px-8 sm:py-20">
-        <SectionHeading
-          flourish="Shahi Intikhaab"
-          label="SIGNATURE OF THE KITCHEN"
-        />
-
-        <div className="home-category-grid grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:gap-6">
-          {categories.map((cat, idx) => (
-            <RevealBlock key={cat.id} delay={idx * 100} className="h-full">
-              <Link
-                to={`/menu#${cat.id}`}
-                className="royal-card-surface group flex h-full flex-col overflow-hidden rounded-sm border border-[#C9A24B]/25 bg-[#101A3A]/55 p-2.5 sm:p-4 transition-all duration-500 ease-out hover:-translate-y-1.5 hover:border-[#C9A24B]/70 hover:shadow-[0_14px_34px_rgba(7,12,28,0.75),0_0_22px_rgba(201,162,75,0.18)]"
-              >
-                <div className="relative mb-2.5 sm:mb-4 h-[160px] sm:h-auto sm:aspect-[4/5] w-full overflow-hidden rounded-sm border border-[#C9A24B]/25">
+          <div className="home-category-grid grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:gap-6">
+            {categories.map((cat) => (
+              <RevealBlock key={cat.id} className="h-full">
+                <Link
+                  to={`/menu#${cat.id}`}
+                  className="royal-card-surface group flex h-full flex-col overflow-hidden p-2.5 sm:p-4 transition-[transform,border-color,box-shadow] duration-[600ms] ease-out hover:-translate-y-[2px]"
+                >
+                <div className="home-cat-img-box relative mb-2.5 sm:mb-4 h-[160px] sm:h-auto sm:aspect-[4/5] w-full overflow-hidden rounded-t-lg rounded-b-sm border border-[#C9A24B]/25 bg-[#0A1128]">
                   <img
                     src={cat.image}
                     alt={cat.name}
                     loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-[600ms] ease-out group-hover:scale-[1.06]"
-                    style={{ filter: 'brightness(1.08) saturate(1.15)' }}
-                  />
-                  {/* Diagonal gold light sweep once on hover */}
-                  <div
-                    className="home-cat-sheen-sweep pointer-events-none absolute -inset-y-10 -left-1/2 w-1/2 bg-gradient-to-r from-transparent via-[#F5E6C8]/40 to-transparent"
-                    aria-hidden="true"
+                    className="h-full w-full object-cover object-center transition-transform duration-[600ms] ease-out group-hover:scale-[1.03]"
                   />
                   <span
-                    className="font-cinzel home-badge-shimmer-6s absolute top-2 left-2 sm:top-3 sm:left-3 inline-flex items-center gap-1 border border-[#C9A24B] bg-[#0A1128]/75 px-1.5 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#F5E6C8] backdrop-blur-md"
+                    className="font-cinzel absolute top-2 left-2 sm:top-3 sm:left-3 z-10 inline-flex items-center border border-[#C9A24B] bg-[#0A1128]/90 px-1.5 py-0.5 sm:px-2 sm:py-0.5 text-[8px] sm:text-[9.5px] font-medium uppercase tracking-[0.1em] sm:tracking-[0.14em] whitespace-nowrap text-[#E8C87A] backdrop-blur-md"
                     style={{ fontFamily: "'Cinzel', Georgia, serif" }}
                   >
-                    {cat.id === 'dum-biryani' && (
-                      <RoyalCrown size={10} className="text-[#C9A24B]" />
-                    )}
-                    <span>{cat.badge}</span>
+                    {cat.badge}
                   </span>
                 </div>
 
                 <h3
-                  className="font-cormorant mb-1 sm:mb-2 text-[20px] font-semibold leading-[1.2] text-[#F5E6C8] sm:text-[30px]"
+                  className="font-cormorant mb-1 sm:mb-2 text-[20px] font-semibold leading-[1.2] text-[#E8C87A] sm:text-[28px]"
                   style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
                 >
                   {cat.name}
                 </h3>
                 <p
-                  className="font-jost mb-3 sm:mb-4 line-clamp-2 min-h-[36px] sm:min-h-[48px] text-[12.5px] font-light leading-[1.45] text-[#F5E6C8]/70 sm:text-[15px]"
+                  className="font-jost mb-3 sm:mb-4 line-clamp-2 min-h-[36px] sm:min-h-[48px] text-[12.5px] font-light leading-[1.45] text-[#F5E6C8]/80 sm:text-[14.5px]"
                   style={{ fontFamily: "'Jost', sans-serif" }}
                 >
                   {cat.description}
                 </p>
 
-                <div className="mt-auto flex items-baseline justify-between gap-1 border-t border-[#C9A24B]/20 pt-2.5 sm:pt-3.5">
+                <div className="mt-auto flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between border-t border-[#C9A24B]/25 pt-2.5 sm:pt-3.5">
                   <span
-                    className="font-cinzel font-lining-nums text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#C9A24B]"
+                    className="font-cinzel font-lining-nums text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.16em] text-[#C9A24B]/85"
                     style={{ fontFamily: "'Cinzel', Georgia, serif" }}
                   >
-                    {cat.count}{' '}
-                    <span className="text-[9px] sm:text-[10px] font-normal text-[#F5E6C8]/75">
-                      {cat.count === 1 ? 'DISH' : 'DISHES'}
-                    </span>
+                    {cat.count} {cat.count === 1 ? 'DISH' : 'DISHES'}
                   </span>
                   <span
-                    className="font-cinzel relative inline-flex items-center gap-1 pb-0.5 text-[10px] sm:text-[12px] font-medium uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#C9A24B]"
+                    className="home-view-menu-btn font-cinzel inline-flex w-full sm:w-auto items-center justify-center gap-1.5 rounded-full border border-[#C9A24B] px-3 py-1.5 text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.1em] sm:tracking-[0.14em] whitespace-nowrap text-[#E8C87A] transition-colors duration-300 group-hover:bg-[#C9A24B]/20"
                     style={{ fontFamily: "'Cinzel', Georgia, serif" }}
                   >
-                    <span>VIEW MENU</span>
+                    <span>View Menu</span>
                     <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">
                       →
                     </span>
-                    <span
-                      className="pointer-events-none absolute bottom-0 left-0 h-[1px] w-full origin-left scale-x-0 bg-[#C9A24B] transition-transform duration-300 group-hover:scale-x-100"
-                      aria-hidden="true"
-                    />
                   </span>
                 </div>
               </Link>
             </RevealBlock>
           ))}
+        </div>
         </div>
       </section>
 
