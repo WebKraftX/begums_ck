@@ -127,7 +127,7 @@ export const MENU_SECTIONS = [
     items: [
       {
         id: 'chicken-dum-biryani',
-        name: 'Chicken Dum Biryani',
+        name: 'Chicken Dum Biryani (Basmati Rice)',
         price: 1200,
         description:
           'Saffron basmati & chicken on slow dum. Served with raita, mirchi salan & zafrani keer.',
@@ -138,7 +138,7 @@ export const MENU_SECTIONS = [
       },
       {
         id: 'mutton-dum-biryani',
-        name: 'Mutton Dum Biryani',
+        name: 'Mutton Dum Biryani (Basmati Rice)',
         price: 2700,
         description:
           'Prime mutton & saffron basmati on dum. Served with raita, mirchi salan & zafrani keer.',
@@ -296,7 +296,7 @@ export const CHAPTER_MENU = [
     items: [
       {
         id: 'chicken-dum-biryani',
-        name: 'Chicken Dum Biryani',
+        name: 'Chicken Dum Biryani (Basmati Rice)',
         price: 1200,
         unit: '/kg',
         description:
@@ -307,7 +307,7 @@ export const CHAPTER_MENU = [
       },
       {
         id: 'mutton-dum-biryani',
-        name: 'Mutton Dum Biryani',
+        name: 'Mutton Dum Biryani (Basmati Rice)',
         price: 2700,
         unit: '/kg',
         description:

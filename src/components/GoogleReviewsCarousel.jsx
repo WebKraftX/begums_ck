@@ -125,19 +125,6 @@ function ReviewCard({ review, index, isBreathing }) {
         ❝
       </span>
 
-      {/* Optional Editor's Highlight tag */}
-      {review.editorHighlight && (
-        <div className="mb-3.5 flex">
-          <span
-            className="font-cinzel inline-flex items-center gap-1.5 rounded-full border border-[#C9A24B]/60 bg-[#C9A24B]/15 px-3 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7A5915]"
-            style={{ fontFamily: "'Cinzel', Georgia, serif" }}
-          >
-            <span aria-hidden="true">⭐</span>
-            <span>Editor&apos;s Highlight</span>
-          </span>
-        </div>
-      )}
-
       {/* Header row: Colored initial avatar + Name & metadata + Multicolor Google G */}
       <div className="mb-3.5 flex items-start justify-between gap-3">
         <div className="flex items-center gap-3.5 min-w-0">

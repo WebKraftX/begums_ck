@@ -14,7 +14,7 @@ export default function MenuDishCard({ dish }) {
   const [addRippleKey, setAddRippleKey] = useState(0);
   const [visible, setVisible] = useState(false);
   const cardRef = useRef(null);
-  const uid = useId().replace(/:/g, '');
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const clipId = `mughalArch-${uid}`;
   const gradId = `mughalGrad-${uid}`;
 
@@ -97,7 +97,8 @@ export default function MenuDishCard({ dish }) {
             <img
               src={dish.image}
               alt={dish.name}
-              loading="lazy"
+              loading="eager"
+              decoding="async"
               className="h-full w-full object-cover object-center"
               style={{ filter: 'brightness(1.08) saturate(1.15)' }}
             />
