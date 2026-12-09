@@ -563,10 +563,9 @@ export default function GoogleReviewsCarousel() {
             href={GOOGLE_SEARCH_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-gold-sheen font-cinzel inline-flex items-center gap-2.5 rounded-sm border border-[#C9A24B]/65 bg-transparent px-7 py-3 text-[12px] font-semibold uppercase tracking-[0.22em] text-[#C9A24B] transition-all duration-300 hover:border-[#C9A24B] hover:bg-[#C9A24B] hover:text-[#0A1128]"
+            className="btn-gold-sheen font-cinzel inline-flex items-center justify-center rounded-sm border border-[#C9A24B]/65 bg-transparent px-4 sm:px-7 py-3 text-[10.5px] sm:text-[12px] font-semibold uppercase tracking-[0.1em] sm:tracking-[0.22em] whitespace-nowrap text-[#C9A24B] transition-all duration-300 hover:border-[#C9A24B] hover:bg-[#C9A24B] hover:text-[#0A1128]"
             style={{ fontFamily: "'Cinzel', Georgia, serif" }}
           >
-            <span aria-hidden="true">★</span>
             <span>READ ALL REVIEWS ON GOOGLE</span>
           </a>
         </div>

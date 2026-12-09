@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Phone } from 'lucide-react';
 import { CHAPTER_MENU, WHATSAPP_NUMBER } from '../data/menuData';
 import MenuDishCard from '../components/MenuDishCard';
@@ -134,26 +134,54 @@ function ChapterHeader({ title, subtitle, count, note }) {
         </p>
       )}
 
-      {/* Dish count */}
-      <p
-        className="font-cinzel mt-3 hidden sm:inline-flex items-center gap-2.5 text-[13px] font-medium uppercase tracking-[0.3em] text-[#C9A24B]"
-        style={{ fontFamily: "'Cinzel', Georgia, serif" }}
-      >
-        <span>
-          {count} {count === 1 ? 'DISH' : 'DISHES'}
-        </span>
-      </p>
+      {/* Dish count on its own centered line */}
+      <div className="mt-3 hidden sm:flex justify-center">
+        <p
+          className="font-cinzel inline-flex items-center gap-2.5 text-[13px] font-medium uppercase tracking-[0.3em] text-[#C9A24B]"
+          style={{ fontFamily: "'Cinzel', Georgia, serif" }}
+        >
+          <span>
+            {count} {count === 1 ? 'DISH' : 'DISHES'}
+          </span>
+        </p>
+      </div>
     </div>
   );
 }
 
+const PROTEIN_LABELS = {
+  chicken: 'Chicken',
+  mutton: 'Mutton',
+  sweet: 'Sweets',
+};
+
 export default function MenuPage() {
-  const [activeId, setActiveId] = useState(CHAPTER_MENU[0].id);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const proteinParam = searchParams.get('protein');
+  const activeProtein = ['chicken', 'mutton', 'sweet'].includes(proteinParam)
+    ? proteinParam
+    : null;
+
+  const filteredChapters = useMemo(() => {
+    if (!activeProtein) return CHAPTER_MENU;
+    return CHAPTER_MENU.map((sec) => ({
+      ...sec,
+      items: sec.items.filter((dish) => dish.protein === activeProtein),
+    })).filter((sec) => sec.items.length > 0);
+  }, [activeProtein]);
+
+  const [activeId, setActiveId] = useState(
+    () => filteredChapters[0]?.id || CHAPTER_MENU[0].id
+  );
   const [showFloatingWA, setShowFloatingWA] = useState(false);
   const [underlineStyle, setUnderlineStyle] = useState({ left: 0, width: 0 });
   const firstSectionRef = useRef(null);
   const navRef = useRef(null);
   const tabRefs = useRef({});
+
+  useEffect(() => {
+    setActiveId(filteredChapters[0]?.id || CHAPTER_MENU[0].id);
+  }, [filteredChapters]);
 
   // Scroll-spy for sticky category nav + floating WA pill
   useEffect(() => {
@@ -165,8 +193,8 @@ export default function MenuPage() {
       }
 
       const scrollOffset = 210;
-      let current = CHAPTER_MENU[0].id;
-      for (const sec of CHAPTER_MENU) {
+      let current = filteredChapters[0]?.id || CHAPTER_MENU[0].id;
+      for (const sec of filteredChapters) {
         const el = document.getElementById(sec.id);
         if (el) {
           const top = el.getBoundingClientRect().top;
@@ -181,7 +209,7 @@ export default function MenuPage() {
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [filteredChapters]);
 
   // Measure active category button for sliding 300ms gold underline
   useEffect(() => {
@@ -197,7 +225,7 @@ export default function MenuPage() {
     updateUnderline();
     window.addEventListener('resize', updateUnderline);
     return () => window.removeEventListener('resize', updateUnderline);
-  }, [activeId]);
+  }, [activeId, filteredChapters]);
 
   const scrollToCategory = (id) => {
     const el = document.getElementById(id);
@@ -239,6 +267,20 @@ export default function MenuPage() {
         >
           Every handi serves 6–8 guests · By pre-order only (24 hours ahead)
         </p>
+
+        {/* Dismissible Protein Filter Pill when navigated from Home cards */}
+        {activeProtein && (
+          <div className="mt-4 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setSearchParams({})}
+              className="font-cinzel inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#C9A24B] bg-[#12162A] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E8C87A] transition-colors duration-200 hover:bg-[#C9A24B] hover:text-[#0B0E17]"
+              style={{ fontFamily: "'Cinzel', Georgia, serif" }}
+            >
+              <span>Showing {PROTEIN_LABELS[activeProtein]} only — ✕ Show All</span>
+            </button>
+          </div>
+        )}
       </header>
 
       {/* Sticky Category Nav Bar (14px links, bold gold active, backdrop blur, sliding underline) */}
@@ -260,7 +302,7 @@ export default function MenuPage() {
             style={{ scrollbarWidth: 'none' }}
             aria-label="Menu Categories"
           >
-            {CHAPTER_MENU.map((cat, idx) => {
+            {filteredChapters.map((cat, idx) => {
               const isActive = activeId === cat.id;
               return (
                 <React.Fragment key={cat.id}>
@@ -308,7 +350,7 @@ export default function MenuPage() {
 
       {/* Chapter Sections */}
       <div className="relative z-10 mx-auto max-w-[1320px] px-4 pb-20 sm:px-6 sm:pb-24">
-        {CHAPTER_MENU.map((section, sectionIdx) => {
+        {filteredChapters.map((section, sectionIdx) => {
           const total = section.items.length;
           const remainder = total % 3;
 

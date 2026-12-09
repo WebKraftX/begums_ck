@@ -1,55 +1,189 @@
-import React from 'react';
+import React, { useId } from 'react';
 import { Link } from 'react-router-dom';
 import { Crown } from 'lucide-react';
-import { CHAPTER_MENU } from '../data/menuData';
+import { CHAPTER_DISHES } from '../data/menuData';
 import { GoldDivider, RevealBlock, SectionHeading } from '../components/RoyalOrnaments';
 import HeroSection from '../components/HeroSection';
 import GoogleReviewsCarousel from '../components/GoogleReviewsCarousel';
 import RoyalCrown from '../components/RoyalCrown';
 
+const ARCH_CLIP_PATH_D =
+  'M 0.03,1 L 0.03,0.40 C 0.03,0.28 0.10,0.21 0.18,0.20 C 0.22,0.12 0.30,0.08 0.37,0.10 C 0.42,0.04 0.50,0.015 0.50,0.015 C 0.50,0.015 0.58,0.04 0.63,0.10 C 0.70,0.08 0.78,0.12 0.82,0.20 C 0.90,0.21 0.97,0.28 0.97,0.40 L 0.97,1 Z';
+
+const ARCH_STROKE_PATH_D =
+  'M 3,100 L 3,40 C 3,28 10,21 18,20 C 22,12 30,8 37,10 C 42,4 50,1.5 50,1.5 C 50,1.5 58,4 63,10 C 70,8 78,12 82,20 C 90,21 97,28 97,40 L 97,100 Z';
+
 const HOME_CATEGORIES = [
   {
-    id: 'starters',
-    name: 'Starters',
-    badge: 'SMOKE & FIRE',
-    image: '/images/chicken-kebab.jpg',
+    id: 'chicken',
+    name: 'Chicken',
+    badge: 'The Royal Bird',
+    image: '/images/butter-chicken.jpg',
     description:
-      'Charcoal-seared kebabs, pepper-crusted chops, and fiery Hyderabadi starters steeped overnight in saffron and royal spices.',
+      'Charcoal-kissed kebabs, velvet handi gravies, and saffron dum biryanis — a full royal journey in every course.',
   },
   {
-    id: 'gravies',
-    name: 'Mughlai Gravies',
-    badge: 'ROYAL HANDIS',
+    id: 'mutton',
+    name: 'Mutton',
+    badge: 'The Crown Jewel',
     image: '/images/mutton-nihari.jpg',
     description:
-      'Velvety makhani, slow-dum koormas, and overnight-simmered marrow nihari finished with saffron and whole garam masala.',
+      'Overnight-simmered nihari, fiery rogan josh, and aged-basmati mutton dum biryani fit for a nawab.',
   },
   {
-    id: 'dum-biryani',
-    name: 'Biryani & Rice',
-    badge: 'CROWN SIGNATURE',
-    image: '/images/mutton-biryani.jpg',
-    description:
-      'Aged basmati layered with marinated chicken and saffron — sealed and slow-cooked on dum.',
-  },
-  {
-    id: 'desserts',
-    name: 'Desserts',
-    badge: 'SHAHI MEETHA',
+    id: 'sweet',
+    name: 'Sweets',
+    badge: 'Shahi Meetha',
     image: '/images/qubani-ka-meetha.jpg',
     description:
-      'Slow-reduced saffron kheer and royal stewed apricots crowned with malai, crafted the Nizami way.',
+      'Slow-reduced saffron kheer and malai-stewed apricots — a golden ending to the royal table.',
   },
 ];
 
+function HomeCategoryCard({ cat }) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
+  const clipId = `homeArch-${uid}`;
+  const gradId = `homeArchGrad-${uid}`;
+
+  return (
+    <RevealBlock className="h-full">
+      <Link
+        to={`/menu?protein=${cat.id}`}
+        className="royal-card-surface group flex h-full flex-col overflow-hidden p-4 sm:p-6 transition-[transform,border-color,box-shadow] duration-[600ms] ease-out hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(10,17,40,0.36),0_0_18px_rgba(201,162,75,0.22)]"
+      >
+        {/* Mughal Arch-Shaped Image Frame */}
+        <div className="relative mx-auto mt-1 mb-5 h-[200px] w-full max-w-[175px] sm:h-[250px] sm:max-w-[215px] shrink-0">
+          <span
+            className="pointer-events-none absolute -top-3.5 left-1/2 z-20 -translate-x-1/2 text-[12px] text-[#C9A24B]"
+            aria-hidden="true"
+          >
+            ✦
+          </span>
+
+          {/* Offset outer hairline arch */}
+          <svg
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute -inset-[7px] h-[calc(100%+14px)] w-[calc(100%+14px)] overflow-visible"
+            aria-hidden="true"
+          >
+            <path
+              d={ARCH_STROKE_PATH_D}
+              fill="none"
+              stroke="#C9A24B"
+              strokeOpacity="0.35"
+              strokeWidth="1"
+              vectorEffect="non-scaling-stroke"
+            />
+          </svg>
+
+          <svg width="0" height="0" className="absolute" aria-hidden="true">
+            <defs>
+              <clipPath id={clipId} clipPathUnits="objectBoundingBox">
+                <path d={ARCH_CLIP_PATH_D} />
+              </clipPath>
+            </defs>
+          </svg>
+
+          <div
+            className="relative h-full w-full overflow-hidden bg-[#070c1c]"
+            style={{ clipPath: `url(#${clipId})` }}
+          >
+            <img
+              src={cat.image}
+              alt={cat.name}
+              loading="eager"
+              decoding="async"
+              className="h-full w-full object-cover object-center transition-transform duration-[600ms] ease-out group-hover:scale-[1.03]"
+            />
+          </div>
+
+          <svg
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#C9A24B" />
+                <stop offset="50%" stopColor="#E8C87A" />
+                <stop offset="100%" stopColor="#C9A24B" />
+              </linearGradient>
+            </defs>
+            <path
+              d={ARCH_STROKE_PATH_D}
+              fill="none"
+              stroke={`url(#${gradId})`}
+              strokeWidth="1.5"
+              vectorEffect="non-scaling-stroke"
+            />
+          </svg>
+
+          {/* Overlapping royal badge pill */}
+          <span className="absolute -bottom-2.5 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#C9A24B]/80 bg-[#0A1128]/95 px-3 py-0.5 shadow-[0_4px_12px_rgba(7,12,28,0.9)]">
+            <span className="font-cursive-gold text-[15px] sm:text-[17px] leading-[1.15] pr-0.5">
+              {cat.badge}
+            </span>
+          </span>
+        </div>
+
+        <h3
+          className="font-cormorant mt-1 text-center text-[24px] font-semibold leading-[1.2] text-[#E8C87A] sm:text-[30px]"
+          style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
+        >
+          {cat.name}
+        </h3>
+
+        {/* Small gold ornamental divider between title and description */}
+        <div className="my-2.5 flex items-center justify-center gap-2.5" aria-hidden="true">
+          <span className="text-[10px] text-[#C9A24B]/80">✦</span>
+          <span className="h-px w-14 bg-gradient-to-r from-[#C9A24B]/40 via-[#C9A24B] to-[#C9A24B]/40" />
+          <span className="text-[10px] text-[#C9A24B]/80">✦</span>
+        </div>
+
+        <p
+          className="font-jost mb-4 line-clamp-3 min-h-[54px] text-center text-[13px] font-light leading-[1.5] text-[#F5E6C8]/80 sm:text-[14.5px]"
+          style={{ fontFamily: "'Jost', sans-serif" }}
+        >
+          {cat.description}
+        </p>
+
+        <div className="mt-auto flex w-full flex-col items-center gap-2.5 sm:flex-row sm:items-center sm:justify-between border-t border-[#C9A24B]/25 pt-3.5">
+          <span
+            className="font-cinzel font-lining-nums text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C9A24B]/85"
+            style={{ fontFamily: "'Cinzel', Georgia, serif" }}
+          >
+            {cat.count} {cat.count === 1 ? 'DISH' : 'DISHES'}
+          </span>
+          <div className="flex w-full sm:w-auto flex-col items-center sm:items-end gap-1">
+            <span
+              className="home-view-menu-btn font-cinzel inline-flex w-full sm:w-auto items-center justify-center gap-1.5 rounded-full border border-[#C9A24B] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] whitespace-nowrap text-[#E8C87A] transition-colors duration-300 group-hover:bg-[#C9A24B]/20"
+              style={{ fontFamily: "'Cinzel', Georgia, serif" }}
+            >
+              <span>EXPLORE</span>
+              <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">
+                →
+              </span>
+            </span>
+            <span
+              className="text-[10px] tracking-[0.06em] text-[#F5E6C8]/55"
+              style={{ fontFamily: "'Jost', sans-serif" }}
+            >
+              Opens full menu
+            </span>
+          </div>
+        </div>
+      </Link>
+    </RevealBlock>
+  );
+}
+
 export default function HomePage() {
-  const categories = HOME_CATEGORIES.map((cat) => {
-    const chapter = CHAPTER_MENU.find((c) => c.id === cat.id);
-    return {
-      ...cat,
-      count: chapter ? chapter.items.length : 0,
-    };
-  });
+  const categories = HOME_CATEGORIES.map((cat) => ({
+    ...cat,
+    count: CHAPTER_DISHES.filter((d) => d.protein === cat.id).length,
+  }));
 
   return (
     <div className="home-page">
@@ -115,62 +249,11 @@ export default function HomePage() {
             label="SIGNATURE OF THE KITCHEN"
           />
 
-          <div className="home-category-grid grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:gap-6">
+          <div className="home-category-grid mx-auto grid max-w-5xl grid-cols-1 gap-5 sm:grid-cols-3 sm:gap-6">
             {categories.map((cat) => (
-              <RevealBlock key={cat.id} className="h-full">
-                <Link
-                  to={`/menu#${cat.id}`}
-                  className="royal-card-surface group flex h-full flex-col overflow-hidden p-2.5 sm:p-4 transition-[transform,border-color,box-shadow] duration-[600ms] ease-out hover:-translate-y-[2px]"
-                >
-                <div className="home-cat-img-box relative mb-2.5 sm:mb-4 h-[160px] sm:h-auto sm:aspect-[4/5] w-full overflow-hidden rounded-t-lg rounded-b-sm border border-[#C9A24B]/25 bg-[#0A1128]">
-                  <img
-                    src={cat.image}
-                    alt={cat.name}
-                    loading="lazy"
-                    className="h-full w-full object-cover object-center transition-transform duration-[600ms] ease-out group-hover:scale-[1.03]"
-                  />
-                  <span
-                    className="font-cinzel absolute top-2 left-2 sm:top-3 sm:left-3 z-10 inline-flex items-center border border-[#C9A24B] bg-[#0A1128]/90 px-1.5 py-0.5 sm:px-2 sm:py-0.5 text-[8px] sm:text-[9.5px] font-medium uppercase tracking-[0.1em] sm:tracking-[0.14em] whitespace-nowrap text-[#E8C87A] backdrop-blur-md"
-                    style={{ fontFamily: "'Cinzel', Georgia, serif" }}
-                  >
-                    {cat.badge}
-                  </span>
-                </div>
-
-                <h3
-                  className="font-cormorant mb-1 sm:mb-2 text-[20px] font-semibold leading-[1.2] text-[#E8C87A] sm:text-[28px]"
-                  style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
-                >
-                  {cat.name}
-                </h3>
-                <p
-                  className="font-jost mb-3 sm:mb-4 line-clamp-2 min-h-[36px] sm:min-h-[48px] text-[12.5px] font-light leading-[1.45] text-[#F5E6C8]/80 sm:text-[14.5px]"
-                  style={{ fontFamily: "'Jost', sans-serif" }}
-                >
-                  {cat.description}
-                </p>
-
-                <div className="mt-auto flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between border-t border-[#C9A24B]/25 pt-2.5 sm:pt-3.5">
-                  <span
-                    className="font-cinzel font-lining-nums text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.16em] text-[#C9A24B]/85"
-                    style={{ fontFamily: "'Cinzel', Georgia, serif" }}
-                  >
-                    {cat.count} {cat.count === 1 ? 'DISH' : 'DISHES'}
-                  </span>
-                  <span
-                    className="home-view-menu-btn font-cinzel inline-flex w-full sm:w-auto items-center justify-center gap-1.5 rounded-full border border-[#C9A24B] px-3 py-1.5 text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.1em] sm:tracking-[0.14em] whitespace-nowrap text-[#E8C87A] transition-colors duration-300 group-hover:bg-[#C9A24B]/20"
-                    style={{ fontFamily: "'Cinzel', Georgia, serif" }}
-                  >
-                    <span>View Menu</span>
-                    <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">
-                      →
-                    </span>
-                  </span>
-                </div>
-              </Link>
-            </RevealBlock>
-          ))}
-        </div>
+              <HomeCategoryCard key={cat.id} cat={cat} />
+            ))}
+          </div>
         </div>
       </section>
 

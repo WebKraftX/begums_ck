@@ -197,6 +197,8 @@ export const CHAPTER_MENU = [
           'Tender chicken steeped overnight in saffron and royal spices, flame-grilled over charcoal.',
         badge: 'House Special',
         image: '/images/chicken-kebab.jpg',
+        protein: 'chicken',
+        subCategory: 'starter',
       },
       {
         id: 'chilli-chicken-dry',
@@ -207,6 +209,8 @@ export const CHAPTER_MENU = [
           'Wok-tossed in bold Hyderabadi peppers and aromatic spices, finished with a smoky char.',
         badge: 'Spicy Delight',
         image: '/images/chilli-chicken-dry.jpg',
+        protein: 'chicken',
+        subCategory: 'starter',
       },
       {
         id: 'pepper-mutton-chops',
@@ -217,6 +221,8 @@ export const CHAPTER_MENU = [
           'Crushed black pepper and smoked spices slow-roasted into prime chops.',
         badge: "Chef's Crown",
         image: '/images/pepper-mutton-chops.jpg',
+        protein: 'mutton',
+        subCategory: 'starter',
       },
       {
         id: 'boneless-palwa-chosh',
@@ -227,6 +233,8 @@ export const CHAPTER_MENU = [
           'A rare Nizami heirloom — tender boneless mutton seared in ghee with cracked pepper and royal spices.',
         badge: 'Nizami Heirloom',
         image: '/images/boneless-palwa-chosh.jpg',
+        protein: 'mutton',
+        subCategory: 'starter',
       },
     ],
   },
@@ -245,6 +253,8 @@ export const CHAPTER_MENU = [
         description:
           'Velvety makhani gravy, tandoor-smoked chicken, cream and kasuri methi.',
         image: '/images/butter-chicken.jpg',
+        protein: 'chicken',
+        subCategory: 'gravy',
       },
       {
         id: 'chicken-hyderabadi-koorma',
@@ -254,6 +264,8 @@ export const CHAPTER_MENU = [
         description:
           'Fried onions, yogurt and whole garam masala, finished on slow dum.',
         image: '/images/chicken-koorma.jpg',
+        protein: 'chicken',
+        subCategory: 'gravy',
       },
       {
         id: 'mutton-nihari',
@@ -264,6 +276,8 @@ export const CHAPTER_MENU = [
           'Overnight-simmered marrow-rich stew touched with saffron and mace.',
         badge: 'Royal Signature',
         image: '/images/mutton-nihari.jpg',
+        protein: 'mutton',
+        subCategory: 'gravy',
       },
       {
         id: 'mutton-pasinpey',
@@ -273,6 +287,8 @@ export const CHAPTER_MENU = [
         description:
           'A deep-flavoured, slow-cooked Nizami delicacy for true connoisseurs.',
         image: '/images/mutton-pasinpey.jpg',
+        protein: 'mutton',
+        subCategory: 'gravy',
       },
       {
         id: 'mutton-maragh',
@@ -282,6 +298,8 @@ export const CHAPTER_MENU = [
         description:
           'Silky, peppery Hyderabadi marag — warm, comforting and restorative.',
         image: '/images/maragh-mutton.jpg',
+        protein: 'mutton',
+        subCategory: 'gravy',
       },
     ],
   },
@@ -304,6 +322,8 @@ export const CHAPTER_MENU = [
         story: 'Dough-sealed, opened at your table',
         badge: 'Feast Favourite',
         image: '/images/chicken-biryani.jpg',
+        protein: 'chicken',
+        subCategory: 'biryani',
       },
       {
         id: 'mutton-dum-biryani',
@@ -315,6 +335,8 @@ export const CHAPTER_MENU = [
         story: 'Dough-sealed, opened at your table',
         badge: 'Royal Signature',
         image: '/images/mutton-biryani.jpg',
+        protein: 'mutton',
+        subCategory: 'biryani',
       },
     ],
   },
@@ -333,6 +355,8 @@ export const CHAPTER_MENU = [
         description:
           'Slow-reduced milk, aged basmati, saffron, dry fruits and rose.',
         image: '/images/zafrani-kheer.jpg',
+        protein: 'sweet',
+        subCategory: 'dessert',
       },
       {
         id: 'qubani-ka-meetha',
@@ -342,6 +366,8 @@ export const CHAPTER_MENU = [
         description:
           "The Nizam's favourite — royal apricot stew crowned with malai.",
         image: '/images/qubani-ka-meetha.jpg',
+        protein: 'sweet',
+        subCategory: 'dessert',
       },
     ],
   },
@@ -355,6 +381,8 @@ export const SIGNATURE_DISH_IDS = [
 ];
 
 export const ALL_DISHES = MENU_SECTIONS.flatMap((section) => section.items);
+
+export const CHAPTER_DISHES = CHAPTER_MENU.flatMap((section) => section.items);
 
 export const formatINR = (amount) =>
   new Intl.NumberFormat('en-IN', {
