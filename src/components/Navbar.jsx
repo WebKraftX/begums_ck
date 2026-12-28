@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import React, { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { Menu as MenuIcon, X } from 'lucide-react';
 import RoyalCrown from './RoyalCrown';
 import { PHONE_DISPLAY } from '../data/menuData';
@@ -25,6 +25,45 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+  const tapCountRef = useRef(0);
+  const lastTapRef = useRef(0);
+  const tapTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (tapTimerRef.current) clearTimeout(tapTimerRef.current);
+    };
+  }, []);
+
+  const handleLogoClick = (e) => {
+    const now = Date.now();
+    // Ignore duplicate double-click synthetic events within 60ms
+    if (now - lastTapRef.current < 60) {
+      return;
+    }
+
+    if (now - lastTapRef.current > 3000) {
+      tapCountRef.current = 0;
+    }
+
+    tapCountRef.current += 1;
+    lastTapRef.current = now;
+
+    if (tapTimerRef.current) clearTimeout(tapTimerRef.current);
+    tapTimerRef.current = setTimeout(() => {
+      tapCountRef.current = 0;
+    }, 3000);
+
+    if (tapCountRef.current >= 5) {
+      e.preventDefault();
+      tapCountRef.current = 0;
+      if (tapTimerRef.current) clearTimeout(tapTimerRef.current);
+      navigate('/admin');
+    } else if (location.pathname === '/') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
   useEffect(() => {
     setMobileOpen(false);
@@ -99,6 +138,7 @@ export default function Navbar() {
           {/* Brand Left: Logo */}
           <Link
             to="/"
+            onClick={handleLogoClick}
             className="relative flex items-center"
             aria-label="Begum's Authentic Hyderabadi Kitchen Home"
           >

@@ -7,13 +7,14 @@ const ARCH_CLIP_PATH_D =
 const ARCH_STROKE_PATH_D =
   'M 3,100 L 3,40 C 3,28 10,21 18,20 C 22,12 30,8 37,10 C 42,4 50,1.5 50,1.5 C 50,1.5 58,4 63,10 C 70,8 78,12 82,20 C 90,21 97,28 97,40 L 97,100 Z';
 
-export default function MenuDishCard({ dish }) {
+export default function MenuDishCard({ dish, onAddToOrder }) {
   const [count, setCount] = useState(1);
   const [popKey, setPopKey] = useState(0);
   const [rippleKey, setRippleKey] = useState(0);
-  const [addRippleKey, setAddRippleKey] = useState(0);
+  const [justAdded, setJustAdded] = useState(false);
   const [visible, setVisible] = useState(false);
   const cardRef = useRef(null);
+  const addedTimerRef = useRef(null);
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const clipId = `mughalArch-${uid}`;
   const gradId = `mughalGrad-${uid}`;
@@ -36,6 +37,7 @@ export default function MenuDishCard({ dish }) {
     observer.observe(el);
     return () => {
       observer.disconnect();
+      if (addedTimerRef.current) clearTimeout(addedTimerRef.current);
     };
   }, []);
 
@@ -263,15 +265,31 @@ export default function MenuDishCard({ dish }) {
         </div>
 
         {/* Full-width solid gold Add button */}
-        <a
-          href={waUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="dish-add-btn font-cinzel flex w-full items-center justify-center rounded-[8px] bg-[#D4A94A] p-[10px] text-center text-[12px] font-semibold uppercase tracking-[1px] whitespace-nowrap text-[#0B0E17] transition-colors duration-300 hover:bg-[#C29639]"
-          style={{ fontFamily: "'Cinzel', Georgia, serif" }}
-        >
-          Add
-        </a>
+        {onAddToOrder ? (
+          <button
+            type="button"
+            onClick={() => {
+              onAddToOrder(dish, count);
+              setJustAdded(true);
+              if (addedTimerRef.current) clearTimeout(addedTimerRef.current);
+              addedTimerRef.current = setTimeout(() => setJustAdded(false), 1200);
+            }}
+            className="dish-add-btn font-cinzel flex w-full cursor-pointer items-center justify-center rounded-[8px] bg-[#D4A94A] p-[10px] text-center text-[12px] font-semibold uppercase tracking-[1px] whitespace-nowrap text-[#0B0E17] transition-colors duration-300 hover:bg-[#C29639]"
+            style={{ fontFamily: "'Cinzel', Georgia, serif" }}
+          >
+            {justAdded ? 'Added ✓' : 'Add'}
+          </button>
+        ) : (
+          <a
+            href={waUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="dish-add-btn font-cinzel flex w-full items-center justify-center rounded-[8px] bg-[#D4A94A] p-[10px] text-center text-[12px] font-semibold uppercase tracking-[1px] whitespace-nowrap text-[#0B0E17] transition-colors duration-300 hover:bg-[#C29639]"
+            style={{ fontFamily: "'Cinzel', Georgia, serif" }}
+          >
+            Add
+          </a>
+        )}
       </div>
     </article>
   );

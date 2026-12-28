@@ -1,9 +1,22 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Phone } from 'lucide-react';
-import { CHAPTER_MENU, WHATSAPP_NUMBER } from '../data/menuData';
+import { Phone, X } from 'lucide-react';
+import { CHAPTER_MENU, WHATSAPP_NUMBER, formatINR } from '../data/menuData';
+import {
+  confirmOrderSent,
+  createOrder,
+  fetchDishes,
+  fetchNextOrderNumber,
+} from '../utils/api';
 import MenuDishCard from '../components/MenuDishCard';
 import RoyalCrown from '../components/RoyalCrown';
+
+const SUB_CAT_TO_CHAPTER = {
+  starter: 'starters',
+  gravy: 'gravies',
+  biryani: 'dum-biryani',
+  dessert: 'desserts',
+};
 
 function BulkOrderStrip({ waUrl }) {
   const ref = useRef(null);
@@ -79,7 +92,7 @@ function BulkOrderStrip({ waUrl }) {
               WhatsApp
             </a>
             <a
-              href="tel:+919916578655"
+              href="tel:+919916578600"
               className="inline-flex items-center gap-1.5 rounded-[6px] border border-[#C9A24B]/35 px-3 py-2 text-[11px] font-medium uppercase tracking-[0.12em] text-[#EAD9C2]/90 transition-colors duration-300 hover:border-[#C9A24B] hover:text-[#E8C87A]"
               style={{ fontFamily: "'Cinzel', Georgia, serif" }}
               aria-label="Call Begum's for bulk orders"
@@ -162,13 +175,153 @@ export default function MenuPage() {
     ? proteinParam
     : null;
 
+  const [chapters, setChapters] = useState(CHAPTER_MENU);
+  const [orderItems, setOrderItems] = useState([]);
+  const [orderModalOpen, setOrderModalOpen] = useState(false);
+  const [customerName, setCustomerName] = useState('');
+  const [customerPhone, setCustomerPhone] = useState('');
+  const [submittingOrder, setSubmittingOrder] = useState(false);
+  const [orderError, setOrderError] = useState('');
+  const [previewOrderNumber, setPreviewOrderNumber] = useState('');
+  const [pendingSentOrder, setPendingSentOrder] = useState(null); // { id, order_number }
+  const [showSentPrompt, setShowSentPrompt] = useState(false);
+  const [confirmingSent, setConfirmingSent] = useState(false);
+  const [sentNotice, setSentNotice] = useState('');
+
+  // Show "Did you send your order on WhatsApp?" when customer returns to tab
+  useEffect(() => {
+    if (!pendingSentOrder) return undefined;
+    const handleReturn = () => {
+      if (document.visibilityState === 'visible') {
+        setShowSentPrompt(true);
+      }
+    };
+    window.addEventListener('focus', handleReturn);
+    document.addEventListener('visibilitychange', handleReturn);
+    const fallbackTimer = setTimeout(() => setShowSentPrompt(true), 1200);
+    return () => {
+      window.removeEventListener('focus', handleReturn);
+      document.removeEventListener('visibilitychange', handleReturn);
+      clearTimeout(fallbackTimer);
+    };
+  }, [pendingSentOrder]);
+
+  // Load dishes live from MongoDB API (falls back to CHAPTER_MENU if API is offline)
+  useEffect(() => {
+    let active = true;
+    fetchDishes()
+      .then((apiDishes) => {
+        if (!active || !Array.isArray(apiDishes) || apiDishes.length === 0) return;
+        const grouped = CHAPTER_MENU.map((chap) => {
+          const matching = apiDishes
+            .filter((d) => SUB_CAT_TO_CHAPTER[d.sub_category] === chap.id)
+            .map((d) => ({
+              id: d.id,
+              name: d.name,
+              price: d.price,
+              unit: d.unit ?? '/kg',
+              description: d.description,
+              badge: d.badge || undefined,
+              image: d.image_url,
+              protein: d.category === 'sweets' ? 'sweet' : d.category,
+              subCategory: d.sub_category,
+            }));
+          return {
+            ...chap,
+            items: matching.length > 0 ? matching : chap.items,
+          };
+        });
+        setChapters(grouped);
+      })
+      .catch(() => {
+        // Keep initial CHAPTER_MENU fallback silently
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const filteredChapters = useMemo(() => {
-    if (!activeProtein) return CHAPTER_MENU;
-    return CHAPTER_MENU.map((sec) => ({
-      ...sec,
-      items: sec.items.filter((dish) => dish.protein === activeProtein),
-    })).filter((sec) => sec.items.length > 0);
-  }, [activeProtein]);
+    if (!activeProtein) return chapters;
+    return chapters
+      .map((sec) => ({
+        ...sec,
+        items: sec.items.filter((dish) => dish.protein === activeProtein),
+      }))
+      .filter((sec) => sec.items.length > 0);
+  }, [activeProtein, chapters]);
+
+  const handleAddToOrder = (dish, qty) => {
+    setOrderItems((prev) => {
+      const existing = prev.find((it) => it.dish.id === dish.id);
+      if (existing) {
+        return prev.map((it) =>
+          it.dish.id === dish.id ? { ...it, qty: it.qty + qty } : it
+        );
+      }
+      return [...prev, { dish, qty }];
+    });
+  };
+
+  const handleUpdateOrderQty = (dishId, delta) => {
+    setOrderItems((prev) =>
+      prev
+        .map((it) => (it.dish.id === dishId ? { ...it, qty: it.qty + delta } : it))
+        .filter((it) => it.qty > 0)
+    );
+  };
+
+  const orderTotalQty = useMemo(
+    () => orderItems.reduce((sum, it) => sum + it.qty, 0),
+    [orderItems]
+  );
+  const orderTotalAmount = useMemo(
+    () => orderItems.reduce((sum, it) => sum + it.dish.price * it.qty, 0),
+    [orderItems]
+  );
+
+  const handleSubmitWhatsAppOrder = async (e) => {
+    e.preventDefault();
+    if (!customerName.trim() || orderItems.length === 0) return;
+    setSubmittingOrder(true);
+    setOrderError('');
+
+    try {
+      const created = await createOrder({
+        customer_name: customerName.trim(),
+        phone: customerPhone.trim(),
+        items: orderItems.map((it) => ({
+          dish_id: it.dish.id,
+          dish_name: it.dish.name,
+          qty: it.qty,
+          price: it.dish.price,
+          unit: it.dish.unit ?? '/kg',
+        })),
+      });
+
+      const lines = [
+        `Order ${created.order_number}`,
+        `Name: ${created.customer_name}`,
+        ...created.items.map(
+          (it) => `${it.qty}× ${it.dish_name} — ${formatINR(it.price * it.qty)}`
+        ),
+        `Total: ${formatINR(created.total)}`,
+      ];
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+        lines.join('\n')
+      )}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      setPendingSentOrder({ id: created.id, order_number: created.order_number });
+      setOrderModalOpen(false);
+    } catch (err) {
+      setOrderError(
+        err.message || 'Unable to save order right now. Please try again.'
+      );
+    } finally {
+      setSubmittingOrder(false);
+    }
+  };
 
   const [activeId, setActiveId] = useState(
     () => filteredChapters[0]?.id || CHAPTER_MENU[0].id
@@ -380,7 +533,11 @@ export default function MenuPage() {
 
                     return (
                       <div key={dish.id} className={placementClass}>
-                        <MenuDishCard dish={dish} colIndex={idx % 3} />
+                        <MenuDishCard
+                          dish={dish}
+                          colIndex={idx % 3}
+                          onAddToOrder={handleAddToOrder}
+                        />
                       </div>
                     );
                   })}
@@ -391,8 +548,245 @@ export default function MenuPage() {
         })}
       </div>
 
+      {/* Sticky Bottom Order Tray when dishes are selected */}
+      {orderItems.length > 0 && (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#C9A24B]/45 bg-[#0A1128]/95 px-4 py-3 backdrop-blur-md shadow-[0_-10px_30px_rgba(5,8,20,0.75)]">
+          <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3 text-sm text-[#F5E6C8]">
+              <span className="font-semibold text-[#E8C87A]">
+                {orderTotalQty} {orderTotalQty === 1 ? 'Item' : 'Items'}
+              </span>
+              <span className="text-[#C9A24B]/60">·</span>
+              <span className="font-lining-nums font-semibold text-[#E8C87A]">
+                {formatINR(orderTotalAmount)}
+              </span>
+              <button
+                type="button"
+                onClick={() => setOrderItems([])}
+                className="ml-2 cursor-pointer text-xs text-[#F5E6C8]/65 underline hover:text-[#F5E6C8]"
+              >
+                Clear
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                setOrderError('');
+                setPreviewOrderNumber('');
+                setOrderModalOpen(true);
+                fetchNextOrderNumber()
+                  .then((num) => setPreviewOrderNumber(num))
+                  .catch(() => {});
+              }}
+              className="font-cinzel cursor-pointer rounded-[8px] bg-[#D4A94A] px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0B0E17] transition-colors hover:bg-[#C29639]"
+              style={{ fontFamily: "'Cinzel', Georgia, serif" }}
+            >
+              Place Order
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* WhatsApp Order Confirmation Modal */}
+      {orderModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#050814]/80 px-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="wa-order-title"
+        >
+          <div className="w-full max-w-md rounded-[12px] border border-[#C9A24B]/50 bg-[#12162A] p-6 text-[#F5E6C8] shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#C9A24B]/20 pb-3">
+              <div>
+                <h2
+                  id="wa-order-title"
+                  className="font-cormorant text-[26px] font-semibold text-[#E8C87A]"
+                  style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
+                >
+                  Review Your Order
+                </h2>
+                {previewOrderNumber && (
+                  <p className="mt-0.5 text-lg font-bold tracking-wider text-[#F5E6C8]">
+                    {previewOrderNumber}
+                  </p>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => setOrderModalOpen(false)}
+                className="cursor-pointer rounded-full p-1 text-[#F5E6C8]/70 hover:text-[#E8C87A]"
+                aria-label="Close"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <ul className="mt-4 max-h-48 space-y-2.5 overflow-y-auto pr-1 text-sm">
+              {orderItems.map((it) => (
+                <li
+                  key={it.dish.id}
+                  className="flex items-center justify-between gap-2 border-b border-[#C9A24B]/10 pb-2"
+                >
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate font-medium text-[#F5E6C8]">{it.dish.name}</p>
+                    <p className="text-xs text-[#C9A24B]">
+                      {formatINR(it.dish.price * it.qty)}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => handleUpdateOrderQty(it.dish.id, -1)}
+                      className="h-6 w-6 cursor-pointer rounded-full border border-[#C9A24B]/50 text-xs text-[#E8C87A]"
+                    >
+                      −
+                    </button>
+                    <span className="w-4 text-center text-xs font-semibold">{it.qty}</span>
+                    <button
+                      type="button"
+                      onClick={() => handleUpdateOrderQty(it.dish.id, 1)}
+                      className="h-6 w-6 cursor-pointer rounded-full border border-[#C9A24B]/50 text-xs text-[#E8C87A]"
+                    >
+                      +
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-3 flex items-center justify-between text-base font-semibold text-[#E8C87A]">
+              <span>Total</span>
+              <span className="font-lining-nums">{formatINR(orderTotalAmount)}</span>
+            </div>
+
+            <form onSubmit={handleSubmitWhatsAppOrder} className="mt-5 space-y-3">
+              <div>
+                <label
+                  htmlFor="wa-customer-name"
+                  className="mb-1 block text-xs uppercase tracking-[0.14em] text-[#C9A24B]"
+                >
+                  Your Name *
+                </label>
+                <input
+                  id="wa-customer-name"
+                  type="text"
+                  required
+                  value={customerName}
+                  onChange={(e) => setCustomerName(e.target.value)}
+                  placeholder="Enter your name"
+                  className="w-full rounded-[8px] border border-[#C9A24B]/40 bg-[#0A1128] px-3.5 py-2.5 text-sm text-[#F5E6C8] outline-none focus:border-[#C9A24B]"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="wa-customer-phone"
+                  className="mb-1 block text-xs uppercase tracking-[0.14em] text-[#C9A24B]"
+                >
+                  Phone (optional)
+                </label>
+                <input
+                  id="wa-customer-phone"
+                  type="tel"
+                  value={customerPhone}
+                  onChange={(e) => setCustomerPhone(e.target.value)}
+                  placeholder="+91 ..."
+                  className="w-full rounded-[8px] border border-[#C9A24B]/40 bg-[#0A1128] px-3.5 py-2.5 text-sm text-[#F5E6C8] outline-none focus:border-[#C9A24B]"
+                />
+              </div>
+
+              {orderError && (
+                <p className="rounded-md border border-red-400/40 bg-red-950/50 px-3 py-2 text-xs text-red-200">
+                  {orderError}
+                </p>
+              )}
+
+              <button
+                type="submit"
+                disabled={submittingOrder || orderItems.length === 0}
+                className="font-cinzel mt-2 w-full cursor-pointer rounded-[8px] bg-[#D4A94A] px-4 py-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0B0E17] transition-colors hover:bg-[#C29639] disabled:opacity-60"
+                style={{ fontFamily: "'Cinzel', Georgia, serif" }}
+              >
+                {submittingOrder ? 'Preparing Order...' : 'Confirm & Send on WhatsApp'}
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Dignified "Did you send your order on WhatsApp?" prompt */}
+      {pendingSentOrder && showSentPrompt && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#050814]/80 px-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+        >
+          <div className="w-full max-w-sm rounded-[12px] border border-[#C9A24B]/50 bg-[#12162A] p-6 text-center text-[#F5E6C8] shadow-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C9A24B]">
+              {pendingSentOrder.order_number}
+            </p>
+            <h3
+              className="font-cormorant mt-1 text-[24px] font-semibold text-[#E8C87A]"
+              style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
+            >
+              Did you send your order on WhatsApp?
+            </h3>
+            <p className="mt-2 text-xs leading-relaxed text-[#F5E6C8]/75">
+              Tap Yes once you&apos;ve sent the message so our kitchen begins preparing your
+              order.
+            </p>
+            <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
+              <button
+                type="button"
+                disabled={confirmingSent}
+                onClick={async () => {
+                  setConfirmingSent(true);
+                  try {
+                    await confirmOrderSent(pendingSentOrder.id);
+                    setSentNotice(
+                      `Order ${pendingSentOrder.order_number} confirmed and sent to the kitchen.`
+                    );
+                    setOrderItems([]);
+                    setCustomerName('');
+                    setCustomerPhone('');
+                  } catch {
+                    // Ignore if already confirmed/expired
+                  } finally {
+                    setConfirmingSent(false);
+                    setPendingSentOrder(null);
+                    setShowSentPrompt(false);
+                    setTimeout(() => setSentNotice(''), 4500);
+                  }
+                }}
+                className="font-cinzel flex-1 cursor-pointer rounded-[8px] bg-[#D4A94A] px-4 py-2.5 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#0B0E17] hover:bg-[#C29639] disabled:opacity-60"
+                style={{ fontFamily: "'Cinzel', Georgia, serif" }}
+              >
+                {confirmingSent ? 'Confirming...' : 'Yes, I Sent It'}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setPendingSentOrder(null);
+                  setShowSentPrompt(false);
+                }}
+                className="font-cinzel flex-1 cursor-pointer rounded-[8px] border border-[#C9A24B]/45 px-4 py-2.5 text-[11.5px] font-medium uppercase tracking-[0.12em] text-[#F5E6C8]/85 hover:border-[#C9A24B]"
+                style={{ fontFamily: "'Cinzel', Georgia, serif" }}
+              >
+                No / Not Yet
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {sentNotice && (
+        <div className="fixed right-4 bottom-4 z-50 rounded-[8px] border border-[#C9A24B]/60 bg-[#12162A] px-4 py-3 text-xs font-medium text-[#E8C87A] shadow-xl">
+          {sentNotice}
+        </div>
+      )}
+
       {/* Floating Gold "Reserve on WhatsApp" Pill Bottom-Right (compact 44px, no icon) */}
-      {showFloatingWA && (
+      {showFloatingWA && orderItems.length === 0 && (
         <a
           href={waGeneralUrl}
           target="_blank"

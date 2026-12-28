@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { MapPin } from 'lucide-react';
 import { ALL_DISHES, PHONE_DISPLAY, WHATSAPP_NUMBER, formatINR } from '../data/menuData';
 import { GoldDivider } from './RoyalOrnaments';
 
@@ -12,7 +13,7 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Brand + Halal Note */}
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-3">
             <Link to="/" className="inline-flex items-center gap-3">
               <img
                 src="/images/begums-logo.png"
@@ -36,7 +37,7 @@ export default function Footer() {
           </div>
 
           {/* Menu Summary Two Columns (Chicken / Mutton lists with prices) */}
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-4">
             <h3
               className="mb-4 text-[13px] font-semibold uppercase tracking-[0.3em] text-[#C9A24B]"
               style={{ fontFamily: '"Cinzel", Georgia, serif' }}
@@ -81,7 +82,7 @@ export default function Footer() {
           </div>
 
           {/* Contact & Days */}
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-2">
             <h3
               className="mb-4 text-[13px] font-semibold uppercase tracking-[0.3em] text-[#C9A24B]"
               style={{ fontFamily: '"Cinzel", Georgia, serif' }}
@@ -124,16 +125,47 @@ export default function Footer() {
               </p>
             </div>
           </div>
+
+          {/* Find Us */}
+          <div className="lg:col-span-3">
+            <h3
+              className="mb-4 text-[13px] font-semibold uppercase tracking-[0.3em] text-[#C9A24B]"
+              style={{ fontFamily: '"Cinzel", Georgia, serif' }}
+            >
+              Find Us
+            </h3>
+            <div className="flex items-start gap-2.5 text-[14px] sm:text-[15px] font-normal leading-relaxed text-[#F5E6C8]/90">
+              <MapPin size={16} className="mt-1 shrink-0 text-[#C9A24B]" aria-hidden="true" />
+              <p className="leading-relaxed">
+                House 6/11, Grape Gardens, Behind Crystal Girls School, Near Atfaa School, Austin
+                Town, Neelasandra, Bengaluru, Karnataka 560047
+              </p>
+            </div>
+          </div>
         </div>
 
         <GoldDivider className="my-7" />
 
-        <p
-          className="text-center text-[12px] font-normal text-[#F5E6C8]/70"
+        <div
+          className="flex flex-col items-center justify-between gap-2 text-center text-[12px] font-normal text-[#F5E6C8]/70 lg:flex-row lg:text-left"
           style={{ fontFamily: "'Jost', sans-serif" }}
         >
-          © Begum&apos;s Authentic Hyderabadi Kitchen
-        </p>
+          <p>© Begum&apos;s Authentic Hyderabadi Kitchen</p>
+          <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[#F5E6C8]/75">
+            <a
+              href={`tel:${PHONE_DISPLAY.replace(/\s+/g, '')}`}
+              className="hover:text-[#C9A24B]"
+            >
+              {PHONE_DISPLAY}
+            </a>
+            <span className="text-[#C9A24B]/60">·</span>
+            <span>Pre-order · 24 hrs ahead</span>
+            <span className="text-[#C9A24B]/60">·</span>
+            <span>
+              House 6/11, Grape Gardens, Austin Town, Neelasandra, Bengaluru 560047
+            </span>
+          </p>
+        </div>
       </div>
     </footer>
   );

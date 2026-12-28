@@ -24,20 +24,25 @@
     color: #F5E6C8;
     font-family: "Jost", sans-serif;
     scroll-behavior: smooth;
+    overscroll-behavior-y: none;
+    overflow-x: clip;
+    height: auto;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
     margin: 0;
-    min-height: 100vh;
+    height: auto;
+    min-height: 100dvh;
+    overscroll-behavior-y: none;
     background: linear-gradient(160deg, #0A1128 0%, #101A3A 55%, #0A1128 100%);
     color: rgba(245, 230, 200, 0.85);
     font-family: "Jost", sans-serif;
     font-weight: 400;
     font-size: 17px;
     line-height: 1.8;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   /* Subtle dark damask texture overlay without pure black or pure white */

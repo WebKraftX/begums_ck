@@ -8,7 +8,7 @@ export const BRAND_INFO = {
   location: "Bangalore, India",
   founders: "Tahera Kirmani & Kumail Kirmani",
   since: "Heritage Heirloom Recipes",
-  phone: "+91 99165 78655", // Standard Bangalore concierge desk
+  phone: "+91 9916578600", // Standard Bangalore concierge desk
   email: "dastarkhwan@begumskitchen.in",
   openingHours: "Cooked on order only · Pre-order based",
   poetry: {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Clock, MessageCircle, Phone, Sparkles } from 'lucide-react';
+import { Clock, MapPin, MessageCircle, Phone, Sparkles } from 'lucide-react';
 import { PHONE_DISPLAY, WHATSAPP_NUMBER } from '../data/menuData';
 import { GoldDivider, RevealBlock } from '../components/RoyalOrnaments';
 
@@ -82,6 +82,24 @@ export default function ContactPage() {
                   </h3>
                   <p className="text-[16px] font-normal leading-[1.8] text-[#F5E6C8]/85">
                     Cooked on order only · Pre-order based
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <MapPin size={18} className="mt-1 shrink-0 text-[#C9A24B]" />
+                <div>
+                  <h3
+                    className="text-xl font-semibold text-[#F5E6C8]"
+                    style={{ fontFamily: '"Cormorant Garamond", Georgia, serif' }}
+                  >
+                    Address
+                  </h3>
+                  <p className="text-[16px] font-normal leading-relaxed text-[#F5E6C8]/90">
+                    House 6/11, Grape Gardens, Austin Town, Neelasandra, Bengaluru 560047
+                  </p>
+                  <p className="mt-1 text-[13px] font-normal leading-relaxed text-[#F5E6C8]/65">
+                    Landmark: Behind Crystal Girls School, near Atfaa School
                   </p>
                 </div>
               </div>

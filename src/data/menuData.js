@@ -1,5 +1,5 @@
-export const WHATSAPP_NUMBER = '919916578655';
-export const PHONE_DISPLAY = '+91 99165 78655';
+export const WHATSAPP_NUMBER = '919916578600';
+export const PHONE_DISPLAY = '+91 9916578600';
 
 export const MENU_SECTIONS = [
   {
