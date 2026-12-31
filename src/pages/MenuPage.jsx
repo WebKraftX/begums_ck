@@ -282,45 +282,77 @@ export default function MenuPage() {
 
   const handleSubmitWhatsAppOrder = async (e) => {
     e.preventDefault();
-    if (!customerName.trim() || orderItems.length === 0) return;
+    const cleanName = customerName.trim();
+    const cleanPhone = customerPhone.replace(/\D/g, '').slice(0, 10);
+    if (!cleanName || orderItems.length === 0) return;
+    if (cleanPhone.length !== 10) {
+      setOrderError('Please enter a valid 10-digit mobile number.');
+      return;
+    }
+
     setSubmittingOrder(true);
     setOrderError('');
 
+    // Pre-open window synchronously on user gesture so mobile browsers do not block WhatsApp
+    const waWindow = window.open('', '_blank');
+
+    const payloadItems = orderItems.map((it) => ({
+      dish_id: it.dish.id,
+      dish_name: it.dish.name,
+      qty: it.qty,
+      price: it.dish.price,
+      unit: it.dish.unit ?? '/kg',
+    }));
+
+    let created = null;
     try {
-      const created = await createOrder({
-        customer_name: customerName.trim(),
-        phone: customerPhone.trim(),
-        items: orderItems.map((it) => ({
-          dish_id: it.dish.id,
-          dish_name: it.dish.name,
-          qty: it.qty,
-          price: it.dish.price,
-          unit: it.dish.unit ?? '/kg',
-        })),
+      created = await createOrder({
+        customer_name: cleanName,
+        phone: cleanPhone,
+        items: payloadItems,
       });
-
-      const lines = [
-        `Order ${created.order_number}`,
-        `Name: ${created.customer_name}`,
-        ...created.items.map(
-          (it) => `${it.qty}× ${it.dish_name} — ${formatINR(it.price * it.qty)}`
-        ),
-        `Total: ${formatINR(created.total)}`,
-      ];
-
-      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-        lines.join('\n')
-      )}`;
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
-      setPendingSentOrder({ id: created.id, order_number: created.order_number });
-      setOrderModalOpen(false);
-    } catch (err) {
-      setOrderError(
-        err.message || 'Unable to save order right now. Please try again.'
-      );
-    } finally {
-      setSubmittingOrder(false);
+    } catch {
+      // Fall back gracefully if backend API is unavailable (e.g. static deployment)
+      created = null;
     }
+
+    const orderNumber =
+      created?.order_number ||
+      previewOrderNumber ||
+      `BB-${String(Date.now()).slice(-4)}`;
+    const orderName = created?.customer_name || cleanName;
+    const itemsForMsg = created?.items || payloadItems;
+    const totalForMsg = created?.total ?? orderTotalAmount;
+
+    const lines = [
+      `Order ${orderNumber}`,
+      `Name: ${orderName}`,
+      `Phone: +91 ${cleanPhone}`,
+      ...itemsForMsg.map(
+        (it) => `${it.qty}× ${it.dish_name} — ${formatINR(it.price * it.qty)}`
+      ),
+      `Total: ${formatINR(totalForMsg)}`,
+    ];
+
+    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+      lines.join('\n')
+    )}`;
+
+    if (waWindow && !waWindow.closed) {
+      waWindow.location.href = waUrl;
+    } else {
+      window.location.href = waUrl;
+    }
+
+    if (created?.id) {
+      setPendingSentOrder({ id: created.id, order_number: created.order_number });
+    } else {
+      setOrderItems([]);
+      setCustomerName('');
+      setCustomerPhone('');
+    }
+    setOrderModalOpen(false);
+    setSubmittingOrder(false);
   };
 
   const [activeId, setActiveId] = useState(
@@ -683,14 +715,20 @@ export default function MenuPage() {
                   htmlFor="wa-customer-phone"
                   className="mb-1 block text-xs uppercase tracking-[0.14em] text-[#C9A24B]"
                 >
-                  Phone (optional)
+                  Phone *
                 </label>
                 <input
                   id="wa-customer-phone"
                   type="tel"
+                  required
+                  inputMode="numeric"
+                  maxLength={10}
+                  pattern="[0-9]{10}"
                   value={customerPhone}
-                  onChange={(e) => setCustomerPhone(e.target.value)}
-                  placeholder="+91 ..."
+                  onChange={(e) =>
+                    setCustomerPhone(e.target.value.replace(/\D/g, '').slice(0, 10))
+                  }
+                  placeholder="10-digit mobile number"
                   className="w-full rounded-[8px] border border-[#C9A24B]/40 bg-[#0A1128] px-3.5 py-2.5 text-sm text-[#F5E6C8] outline-none focus:border-[#C9A24B]"
                 />
               </div>

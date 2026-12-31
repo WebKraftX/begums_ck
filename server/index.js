@@ -47,6 +47,17 @@ app.get('/api/health', (_req, res) => {
   res.json({ ok: true, db: mongoose.connection.readyState === 1 });
 });
 
+// Fail fast instead of waiting 10s for Mongoose buffering when DB is disconnected
+app.use('/api', (req, res, next) => {
+  if (req.path === '/health') return next();
+  if (mongoose.connection.readyState !== 1) {
+    return res.status(503).json({
+      error: 'Database unavailable (check MongoDB Atlas IP whitelist)',
+    });
+  }
+  return next();
+});
+
 // Public read-only dishes for the customer menu
 app.get('/api/dishes', async (_req, res) => {
   try {
