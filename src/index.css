@@ -2350,3 +2350,9 @@
     transition: none !important;
   }
 }
+
+/* Hide Edge/IE built-in password reveal icon so only our custom eye icon shows */
+input[type='password']::-ms-reveal,
+input[type='password']::-ms-clear {
+  display: none;
+}

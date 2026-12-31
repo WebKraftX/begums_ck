@@ -47,13 +47,23 @@ app.get('/api/health', (_req, res) => {
   res.json({ ok: true, db: mongoose.connection.readyState === 1 });
 });
 
-// Fail fast instead of waiting 10s for Mongoose buffering when DB is disconnected
-app.use('/api', (req, res, next) => {
+// Ensure DB on Vercel serverless cold start; fail fast locally when DB is disconnected
+app.use('/api', async (req, res, next) => {
   if (req.path === '/health') return next();
   if (mongoose.connection.readyState !== 1) {
-    return res.status(503).json({
-      error: 'Database unavailable (check MongoDB Atlas IP whitelist)',
-    });
+    if (process.env.VERCEL) {
+      try {
+        await ensureDbConnected();
+      } catch (err) {
+        return res.status(503).json({
+          error: err?.message || 'Database connection failed',
+        });
+      }
+    } else {
+      return res.status(503).json({
+        error: 'Database unavailable (check MongoDB Atlas IP whitelist)',
+      });
+    }
   }
   return next();
 });
@@ -324,7 +334,7 @@ app.patch('/api/orders/:id', requireOwnerAuth, async (req, res) => {
   }
 });
 
-if (process.env.NODE_ENV === 'production') {
+if (process.env.NODE_ENV === 'production' && !process.env.VERCEL) {
   const distPath = path.resolve(__dirname, '../dist');
   app.use(express.static(distPath));
   app.get('*', (_req, res) => {
@@ -357,19 +367,23 @@ async function ensureDbConnected() {
   return connectPromise;
 }
 
-ensureDbConnected().catch((error) => {
-  console.log('MongoDB Error:', error.message || error);
-  setTimeout(() => {
-    ensureDbConnected().catch(() => {});
-  }, 15000);
-});
+if (!process.env.VERCEL) {
+  ensureDbConnected().catch((error) => {
+    console.log('MongoDB Error:', error.message || error);
+    setTimeout(() => {
+      ensureDbConnected().catch(() => {});
+    }, 15000);
+  });
 
-setInterval(() => {
-  if (mongoose.connection.readyState === 1) {
-    expireStalePendingOrders().catch(() => {});
-  }
-}, 60 * 1000);
+  setInterval(() => {
+    if (mongoose.connection.readyState === 1) {
+      expireStalePendingOrders().catch(() => {});
+    }
+  }, 60 * 1000);
 
-app.listen(PORT, () => {
-  console.log(`Begum's API server running on http://localhost:${PORT}`);
-});
+  app.listen(PORT, () => {
+    console.log(`Begum's API server running on http://localhost:${PORT}`);
+  });
+}
+
+export default app;
